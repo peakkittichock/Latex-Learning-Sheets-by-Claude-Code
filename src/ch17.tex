@@ -1,0 +1,301 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 17 — คลื่นเสียง}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{17.\arabic{equation}}
+\renewcommand{\thesection}{17.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 17}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries คลื่นเสียง}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Sound Waves}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{17.1} & การเปลี่ยนแปลงความดันในคลื่นเสียง \\[4pt]
+      \textbf{17.2} & ความเร็วคลื่นเสียง \\[4pt]
+      \textbf{17.3} & ความเข้มของคลื่นเสียงคาบ \\[4pt]
+      \textbf{17.4} & ปรากฏการณ์ดอปเพลอร์ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+คลื่นเสียงเป็นคลื่นตามยาว (longitudinal wave) ที่แผ่ในตัวกลางโดยการอัดและขยายของอนุภาค
+บทนี้ศึกษาความดันเสียง ความเร็วเสียง ความเข้มเสียง และปรากฏการณ์ดอปเพลอร์
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{การเปลี่ยนแปลงความดันในคลื่นเสียง}
+
+\begin{definebox}[สมการความดันและการกระจัดในคลื่นเสียง]
+คลื่นเสียงเดินทางในทิศ $+x$ แสดงเป็นการกระจัดของอนุภาค:
+\[ s(x,t) = s_{max}\cos(kx - \omega t) \]
+ความดันที่เปลี่ยนแปลง (pressure variation):
+\[ \Delta P = \Delta P_{max}\sin(kx - \omega t) \]
+โดย $\Delta P_{max} = \rho v \omega s_{max}$
+
+หมายเหตุ: การกระจัดและความดันต่างเฟสกัน $90°$
+\end{definebox}
+
+\section{ความเร็วคลื่นเสียง}
+
+\begin{definebox}[ความเร็วเสียงในตัวกลางต่างๆ]
+\textbf{ในของแข็งและของเหลว:} $v = \sqrt{\dfrac{B}{\rho}}$ \quad ($B$ = bulk modulus)
+
+\textbf{ในอากาศในอุดมคติ:} $v = \sqrt{\dfrac{\gamma P_0}{\rho}} = \sqrt{\dfrac{\gamma RT}{M}}$
+
+สำหรับอากาศ ($\gamma = 1.40$, $M = 0.02897$ kg/mol) ที่อุณหภูมิ $T$ (เคลวิน):
+\[ v \approx 331\sqrt{\frac{T}{273\ \text{K}}}\ \text{m/s} \approx (331 + 0.606\,T_C)\ \text{m/s} \]
+ที่ $T_C = 20.0°$C: $v \approx 343$ m/s
+\end{definebox}
+
+\begin{examplebox}[17.1 — ความเร็วเสียงในอากาศ]
+จงหาความเร็วเสียงในอากาศที่อุณหภูมิ (a) $0°$C และ (b) $100°$C
+
+\begin{solutionbox}
+(a) $T_C = 0°$C: $v = 331 + 0.606(0) = \mathbf{331\ \text{m/s}}$
+
+(b) $T_C = 100°$C: $v = 331 + 0.606(100) = 331 + 60.6 = \mathbf{392\ \text{m/s}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{ความเข้มของคลื่นเสียงคาบ}
+
+\begin{definebox}[ความเข้มเสียงและระดับเสียง]
+\textbf{ความเข้ม (Intensity):} กำลังต่อหน่วยพื้นที่ตั้งฉาก
+\[ I = \frac{P_{avg}}{A} = \frac{(\Delta P_{max})^2}{2\rho v} \quad \text{(W/m}^2\text{)} \]
+
+สำหรับแหล่งกำเนิดจุด กระจายทรงกลม:
+\[ I = \frac{P_{avg}}{4\pi r^2} \]
+
+\textbf{ระดับเสียง (Sound Level):}
+\[ \beta = 10\log_{10}\left(\frac{I}{I_0}\right)\ \text{dB} \]
+$I_0 = 1.00 \times 10^{-12}$ W/m$^2$ (ขีดเริ่มได้ยิน)
+\end{definebox}
+
+\begin{examplebox}[17.2 — ระดับเสียง]
+ลำโพงส่งกำลัง $P_{avg} = 80.0$ mW ออกรอบทิศ
+จงหาความเข้มและระดับเสียงที่ระยะ $r = 3.00$ m
+
+\begin{solutionbox}
+\[ I = \frac{P_{avg}}{4\pi r^2} = \frac{0.0800}{4\pi(3.00)^2} = \frac{0.0800}{113} = 7.08\times10^{-4}\ \text{W/m}^2 \]
+\[ \beta = 10\log_{10}\left(\frac{7.08\times10^{-4}}{1.00\times10^{-12}}\right) = 10\log_{10}(7.08\times10^8) \approx \mathbf{88.5\ \text{dB}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[17.3 — ความเข้มจากแอมพลิจูดความดัน]
+คลื่นเสียงในอากาศ ($\rho = 1.20$ kg/m$^3$, $v = 343$ m/s)
+มี $\Delta P_{max} = 0.200$ Pa
+จงหาความเข้มและระดับเสียง
+
+\begin{solutionbox}
+\[ I = \frac{(\Delta P_{max})^2}{2\rho v} = \frac{(0.200)^2}{2(1.20)(343)} = \frac{0.0400}{823} = 4.86\times10^{-5}\ \text{W/m}^2 \]
+\[ \beta = 10\log_{10}\left(\frac{4.86\times10^{-5}}{10^{-12}}\right) = 10\log_{10}(4.86\times10^7) \approx \mathbf{76.9\ \text{dB}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{ปรากฏการณ์ดอปเพลอร์}
+
+\begin{definebox}[ปรากฏการณ์ดอปเพลอร์ (Doppler Effect)]
+เมื่อแหล่งกำเนิดหรือผู้ฟังเคลื่อนที่สัมพัทธ์กัน ความถี่ที่ได้ยิน $f'$ ต่างจาก $f_s$:
+\[ f' = f_s\left(\frac{v + v_O}{v - v_S}\right) \]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $v$ = ความเร็วเสียง, $v_O$ = ความเร็วผู้ฟัง, $v_S$ = ความเร็วแหล่งกำเนิด
+  \item $v_O$: ใช้ $+$ เมื่อผู้ฟังเคลื่อนเข้าหาแหล่งกำเนิด, $-$ เมื่อออกจาก
+  \item $v_S$: ใช้ $-$ เมื่อแหล่งกำเนิดเคลื่อนเข้าหาผู้ฟัง, $+$ เมื่อออกจาก
+\end{itemize}
+\end{definebox}
+
+\begin{examplebox}[17.4 — รถพยาบาล]
+รถพยาบาลวิ่งด้วย $v_S = 33.0$ m/s ส่งเสียง $f_s = 400$ Hz
+ผู้ฟังยืนนิ่ง ความเร็วเสียง $v = 343$ m/s
+จงหาความถี่ที่ได้ยิน (a) เมื่อรถวิ่งเข้าหา (b) เมื่อรถวิ่งออกห่าง
+
+\begin{solutionbox}
+(a) รถเข้าหา ($v_S$ ลดตัวส่วน): $v_O = 0$, ใช้ $v - v_S$ ตัวส่วน
+\[ f'_a = 400\left(\frac{343 + 0}{343 - 33.0}\right) = 400\left(\frac{343}{310}\right) = \mathbf{443\ \text{Hz}} \]
+
+(b) รถออกห่าง ($v_S$ เพิ่มตัวส่วน):
+\[ f'_b = 400\left(\frac{343}{343 + 33.0}\right) = 400\left(\frac{343}{376}\right) = \mathbf{365\ \text{Hz}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[17.5 — ผู้ฟังเคลื่อนที่]
+ผู้ฟังวิ่งด้วย $v_O = 2.00$ m/s เข้าหาลำโพงที่อยู่นิ่งส่งเสียง $f_s = 500$ Hz
+$v = 343$ m/s
+จงหาความถี่ที่ได้ยิน
+
+\begin{solutionbox}
+ผู้ฟังเคลื่อนเข้าหา ($+v_O$), แหล่งกำเนิดนิ่ง ($v_S = 0$):
+\[ f' = 500\left(\frac{343 + 2.00}{343 - 0}\right) = 500\left(\frac{345}{343}\right) = \mathbf{502.9\ \text{Hz}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[เสียงและดอปเพลอร์]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ระดับเสียงเพิ่ม 10 dB = ความเข้มเพิ่ม 10 เท่า (ไม่ใช่ 10 dB = 10 เท่า)
+  \item สูตรดอปเพลอร์: เครื่องหมาย $+/-$ ของ $v_O$ และ $v_S$ สับสนได้ง่าย ตรวจสอบผลว่าสมเหตุสมผล
+  \item เสียงเคลื่อนในตัวกลาง ไม่ใช่ในสุญญากาศ (ต่างจากแสง)
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E17.1]
+จงหาความเร็วเสียงในอากาศที่ $T_C = 37.0°$C (อุณหภูมิร่างกาย)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E17.2]
+ลำโพงส่งกำลัง $P = 50.0$ mW กระจายทรงกลม
+จงหาความเข้มและระดับเสียงที่ระยะ $r = 5.00$ m
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E17.3]
+คลื่นเสียงมีระดับเสียง $\beta_1 = 70.0$ dB และ $\beta_2 = 80.0$ dB
+อัตราส่วนความเข้ม $I_2/I_1$ เป็นเท่าใด
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E17.4]
+รถไฟวิ่งด้วย $v_S = 40.0$ m/s ส่งเสียงหวูด $f_s = 320$ Hz, $v = 343$ m/s
+จงหาความถี่ที่ได้ยินเมื่อรถวิ่งเข้าหาและออกห่าง
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E17.5]
+คลื่นเสียง $\Delta P_{max} = 0.500$ Pa ในอากาศ ($\rho = 1.20$ kg/m$^3$, $v = 343$ m/s)
+จงหาความเข้ม $I$ และระดับเสียง $\beta$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E17.6]
+ผู้ฟังและแหล่งกำเนิดเคลื่อนที่เข้าหากันด้วยความเร็ว $v_O = 10.0$ m/s และ $v_S = 20.0$ m/s
+$f_s = 600$ Hz, $v = 343$ m/s
+จงหาความถี่ที่ได้ยิน
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P17.1]
+เครื่องบิน (Mach $M = 1.50$) บินในอากาศ $v_{sound} = 340$ m/s
+จงหาความเร็วเครื่องบินและมุมของคลื่นกระแทก (shock wave) Mach cone
+($\sin\theta = 1/M$)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P17.2]
+ลำโพงสองตัวอยู่ห่างกัน $d = 3.00$ m ส่งกำลังรวม $P = 0.800$ W
+จงหาความเข้มและระดับเสียง ณ จุดที่อยู่ห่างจากลำโพงตัวที่ 1 เป็น $r_1 = 4.00$ m
+และห่างจากตัวที่ 2 เป็น $r_2 = 5.00$ m (สมมติกระจายทรงกลมอิสระทั้งคู่ กำลังตัวละ 0.400 W)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P17.3]
+รถบรรทุกวิ่งด้วย $v_S = 108$ km/h ส่งเสียงแตรที่ $f_s = 280$ Hz, $v = 343$ m/s
+จงหาความถี่ที่รถอีกคันซึ่งวิ่งสวนมาด้วย $v_O = 72.0$ km/h ได้ยิน
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P17.4]
+คลื่นเสียงมีแอมพลิจูดความดัน $\Delta P_{max} = 0.100$ Pa ในอากาศ
+($\rho = 1.20$ kg/m$^3$, $v = 343$ m/s, $f = 500$ Hz)
+จงหา (a) $I$ (b) $\beta$ (c) $s_{max}$ (แอมพลิจูดการกระจัด)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P17.5]
+ระดับเสียงในห้องฉุกเฉิน = 82.0 dB
+ห้องใส่อุปกรณ์เพิ่มอีก 10 ชิ้น แต่ละชิ้นส่งเสียงที่ $I = 3.00 \times 10^{-6}$ W/m$^2$
+จงหาระดับเสียงรวมใหม่
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P17.6]
+นักดำน้ำได้ยินเสียงเรือ ความถี่ปรากฏ $f' = 450$ Hz เมื่อเรือวิ่งเข้าหา
+และ $f' = 410$ Hz เมื่อเรือวิ่งออกห่าง
+จงหาความถี่จริง $f_s$ และความเร็วเรือ ($v_{water} = 1500$ m/s)
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P17.1: $v = 510$ m/s; $\theta = 41.8°$ \\
+P17.2: $I_{total} \approx 2.86 \times 10^{-3}$ W/m$^2$; $\beta \approx 94.6$ dB \\
+P17.3: $v_S = 30.0$ m/s, $v_O = 20.0$ m/s; $f' \approx 354$ Hz \\
+P17.4: (a) $I = 1.22 \times 10^{-5}$ W/m$^2$ \quad (b) $\beta \approx 70.9$ dB \quad (c) $s_{max} \approx 9.47 \times 10^{-8}$ m \\
+P17.5: $I_0' = 10^{-3.80} \approx 1.585 \times 10^{-4}$ W/m$^2$; รวม $\approx 1.885 \times 10^{-4}$ W/m$^2$; $\beta \approx 82.8$ dB \\
+P17.6: $f_s = 429$ Hz; $v_S \approx 37.3$ m/s
+\end{tcolorbox}
+
+\end{document}

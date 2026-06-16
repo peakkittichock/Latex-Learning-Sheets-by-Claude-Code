@@ -1,0 +1,661 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta, calc}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 10 — การหมุนของวัตถุแข็งเกร็ง}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white}, colbacktitle=primaryblue,
+  title={#1}, top=6pt, bottom=6pt, left=8pt, right=8pt, boxrule=0.6pt
+}
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white}, colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt, boxrule=0.5pt
+}
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt, boxrule=0.6pt
+}
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt, boxrule=0.5pt
+}
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt, boxrule=0.4pt
+}
+\newtcolorbox{exercisebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=sectionblue,
+  fonttitle=\bfseries\color{white}, colbacktitle=sectionblue,
+  title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt, boxrule=0.6pt
+}
+\newtcolorbox{problembox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=primaryblue,
+  fonttitle=\bfseries\color{white}, colbacktitle=primaryblue,
+  title={โจทย์\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt, boxrule=0.6pt
+}
+
+% ── Scratch space ─────────────────────────────────────────────────────────────
+\newcommand{\scratch}[1][6]{%
+  \vskip 5pt%
+  \foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}%
+  \vskip 6pt%
+}
+
+% ── Line breaking ─────────────────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Numbering ────────────────────────────────────────────────────────────────
+\renewcommand{\theequation}{10.\arabic{equation}}
+\renewcommand{\thesection}{10.\arabic{section}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{scale=4, angle=45, opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 10}\\[0.5em]
+  {\fontsize{17}{24}\selectfont\bfseries การหมุนของวัตถุแข็งเกร็งรอบแกนตรึง}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Rotation of a Rigid Object About a Fixed Axis}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced, colback=lightblue, colframe=primaryblue,
+    width=0.78\linewidth, boxrule=0.7pt, left=14pt, right=14pt,
+    top=12pt, bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{10.1} & ตำแหน่ง ความเร็ว และความเร่งเชิงมุม \\[4pt]
+      \textbf{10.2} & จลนศาสตร์เชิงมุม: ความเร่งเชิงมุมคงตัว \\[4pt]
+      \textbf{10.3} & ความสัมพันธ์ระหว่างปริมาณเชิงมุมและเชิงเส้น \\[4pt]
+      \textbf{10.4} & ทอร์ก \\[4pt]
+      \textbf{10.5} & โมเมนต์ความเฉื่อยและ $\sum\tau = I\alpha$ \\[4pt]
+      \textbf{10.6} & การคำนวณโมเมนต์ความเฉื่อย \\[4pt]
+      \textbf{10.7} & พลังงานจลน์เชิงมุมและงานของทอร์ก \\[4pt]
+      \textbf{10.8} & การกลิ้ง \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{tcolorbox}[enhanced, breakable, colback=primaryblue!10,
+  colframe=primaryblue, title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue, top=6pt, bottom=6pt]
+บทนี้ขยายกลศาสตร์จากการเคลื่อนที่เชิงเส้นมาสู่\textbf{การหมุน}
+ปริมาณเชิงมุม $\theta$, $\omega$, $\alpha$ สอดคล้องกับ $x$, $v$, $a$ เชิงเส้น
+กุญแจสำคัญคือ\textbf{โมเมนต์ความเฉื่อย} $I$ (มวลของการหมุน)
+และ\textbf{ทอร์ก} $\tau$ (แรงของการหมุน) นำไปสู่ $\sum\tau = I\alpha$
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ตำแหน่ง ความเร็ว และความเร่งเชิงมุม}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[ปริมาณเชิงมุม — Eq. 10.1–10.5]
+\textbf{ตำแหน่งเชิงมุม:} $\theta$ (rad) \quad
+นิยาม: $s = r\theta$ โดย $s$ คือความยาวส่วนโค้ง, $r$ คือรัศมี
+
+\textbf{ความเร็วเชิงมุมเฉลี่ยและขณะหนึ่ง:}
+\[ \bar{\omega} = \frac{\Delta\theta}{\Delta t} \qquad
+   \omega = \frac{d\theta}{dt} \quad (\text{rad/s}) \]
+
+\textbf{ความเร่งเชิงมุมเฉลี่ยและขณะหนึ่ง:}
+\[ \bar{\alpha} = \frac{\Delta\omega}{\Delta t} \qquad
+   \alpha = \frac{d\omega}{dt} \quad (\text{rad/s}^2) \]
+
+หมุน\textbf{ทวนเข็มนาฬิกา} $\Rightarrow \omega > 0$ (ตามกฎมือขวา)
+\end{definebox}
+
+% Angular position diagram — Fig 10.1
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.1]
+  % circle (rigid body)
+  \draw[thick, gray!40] (0,0) circle (2.2cm);
+  \fill (0,0) circle (2pt);
+  % reference line (x-axis)
+  \draw[thick, gray] (0,0) -- (2.5,0)
+    node[right, font=\small] {เส้นอ้างอิง};
+  % radius to point P
+  \draw[thick, primaryblue] (0,0) -- ({2.2*cos(50)},{2.2*sin(50)});
+  \fill[primaryblue] ({2.2*cos(50)},{2.2*sin(50)}) circle (4pt)
+    node[right, font=\small] {$P$};
+  % arc s
+  \draw[thick, red, ->] ({2.2*cos(10)},{2.2*sin(10)})
+    arc[start angle=10, end angle=50, radius=2.2cm]
+    node[midway, right, font=\small, red] {$s$};
+  % angle theta
+  \draw[->] (0.7,0) arc[start angle=0, end angle=50, radius=0.7]
+    node[midway, right, font=\small] {$\theta$};
+  % radius label
+  \node[font=\small, primaryblue] at (0.55,0.8) {$r$};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}
+$1\ \text{rad} = $ มุมที่ทำให้โค้ง $s$ เท่ากับรัศมี $r$
+
+$360° = 2\pi\ \text{rad} \approx 6.28\ \text{rad}$ \quad
+$1\ \text{rad} \approx 57.3°$ \quad
+$1\ \text{rev} = 2\pi\ \text{rad}$
+\end{keybox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{จลนศาสตร์เชิงมุม: ความเร่งเชิงมุมคงตัว}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[สมการจลนศาสตร์เชิงมุม ($\alpha$ = คงตัว) — Eq. 10.6–10.9]
+\begin{align*}
+  \omega_f &= \omega_i + \alpha t \\
+  \theta_f &= \theta_i + \omega_i t + \tfrac{1}{2}\alpha t^2 \\
+  \omega_f^2 &= \omega_i^2 + 2\alpha(\theta_f - \theta_i) \\
+  \theta_f &= \theta_i + \tfrac{1}{2}(\omega_i + \omega_f)t
+\end{align*}
+\end{definebox}
+
+\textbf{การเปรียบเทียบกับจลนศาสตร์เชิงเส้น (Table 10.1):}
+
+\begin{center}
+\begin{tabular}{@{}ll@{\quad}ll@{}}
+\toprule
+เชิงเส้น & & เชิงมุม & \\
+\midrule
+$x$ & ตำแหน่ง & $\theta$ & ตำแหน่งเชิงมุม \\
+$v$ & ความเร็ว & $\omega$ & ความเร็วเชิงมุม \\
+$a$ & ความเร่ง & $\alpha$ & ความเร่งเชิงมุม \\
+$v_f = v_i + at$ & & $\omega_f = \omega_i + \alpha t$ & \\
+$x_f = x_i + v_i t + \tfrac{1}{2}at^2$ & & $\theta_f = \theta_i + \omega_i t + \tfrac{1}{2}\alpha t^2$ & \\
+$v_f^2 = v_i^2 + 2a\Delta x$ & & $\omega_f^2 = \omega_i^2 + 2\alpha\Delta\theta$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{examplebox}[10.1 — มอเตอร์เร่งความเร็ว]
+มอเตอร์หมุนจาก $\omega_i = 200$ rpm เร่งสม่ำเสมอในเวลา $t = 3.00$ s
+ถึง $\omega_f = 600$ rpm จงหา $\alpha$ (rad/s$^2$) และมุมที่หมุน (rad)
+
+\begin{solutionbox}
+แปลงหน่วย ($\times\tfrac{2\pi}{60}$):
+$\omega_i = 20.9$ rad/s, \quad $\omega_f = 62.8$ rad/s
+
+\[ \alpha = \frac{\omega_f - \omega_i}{t} = \frac{62.8 - 20.9}{3.00} \approx \mathbf{13.97\ \text{rad/s}^2} \]
+\begin{align*}
+  \theta &= \omega_i t + \tfrac{1}{2}\alpha t^2
+           = (20.9)(3.00) + \tfrac{1}{2}(13.97)(9.00) \\
+         &= 62.7 + 62.8 = \mathbf{125.5\ \text{rad}} \approx 20.0\ \text{รอบ}
+\end{align*}
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ความสัมพันธ์ระหว่างปริมาณเชิงมุมและเชิงเส้น}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[ความสัมพันธ์เชิงมุม-เชิงเส้น — Eq. 10.10–10.13]
+สำหรับอนุภาคที่รัศมี $r$ จากแกนหมุน:
+\begin{align*}
+  s &= r\theta \quad\text{(ความยาวส่วนโค้ง)} \\
+  v_t &= r\omega \quad\text{(ความเร็วเชิงเส้นสัมผัส)} \\
+  a_t &= r\alpha \quad\text{(ความเร่งสัมผัส)} \\
+  a_c &= \frac{v_t^2}{r} = r\omega^2 \quad\text{(ความเร่งสู่ศูนย์กลาง)}
+\end{align*}
+ความเร่งรวม: $a = \sqrt{a_t^2 + a_c^2}$
+\end{definebox}
+
+\begin{pitfallbox}[จุดต่างกันมีความเร็วเชิงเส้นต่างกัน]
+ทุกจุดในวัตถุแข็งเกร็งมี $\omega$ เท่ากัน
+แต่มี $v_t = r\omega$ ต่างกันตามรัศมี $r$
+จุดที่ห่างจากแกนหมุนมากกว่าจะเคลื่อนที่เร็วกว่า
+\end{pitfallbox}
+
+\begin{examplebox}[10.2 — จุดบนล้อหมุน]
+ล้อรัศมี $R = 0.500$ m หมุนด้วย $\omega = 3.00$ rad/s
+และมีความเร่งเชิงมุม $\alpha = 0.600$ rad/s$^2$
+จงหา $v_t$, $a_t$, $a_c$, และ $a$ รวม ที่ขอบล้อ
+
+\begin{solutionbox}
+\begin{align*}
+  v_t &= R\omega = (0.500)(3.00) = \mathbf{1.50\ \text{m/s}} \\
+  a_t &= R\alpha = (0.500)(0.600) = \mathbf{0.300\ \text{m/s}^2} \\
+  a_c &= R\omega^2 = (0.500)(3.00)^2 = \mathbf{4.50\ \text{m/s}^2} \\
+  a   &= \sqrt{a_t^2 + a_c^2} = \sqrt{(0.300)^2 + (4.50)^2} \approx \mathbf{4.51\ \text{m/s}^2}
+\end{align*}
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ทอร์ก}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{ทอร์ก (torque)} คือความสามารถของแรงในการทำให้วัตถุหมุน
+ทอร์กขึ้นกับทั้งขนาดแรง ระยะจากแกน และมุมที่แรงกระทำ
+
+\begin{definebox}[ทอร์ก — Eq. 10.14]
+\[ \tau = rF\sin\phi = r_\perp F = rF_\perp \]
+โดย $r$ = ระยะจากแกนถึงจุดที่แรงกระทำ,
+$\phi$ = มุมระหว่าง $\vec{r}$ กับ $\vec{F}$,
+$r_\perp = r\sin\phi$ = \textbf{moment arm} (ระยะตั้งฉากจากแกนถึงแนวแรง)
+
+หน่วย: N$\cdot$m \quad ทอร์กเป็นบวกถ้าทำให้หมุนทวนเข็มนาฬิกา
+\end{definebox}
+
+% Torque / moment arm diagram — Fig 10.9
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.1]
+  % pivot
+  \fill (0,0) circle (4pt);
+  \node[below left, font=\small] at (0,0) {แกนหมุน $O$};
+  % position vector r
+  \draw[thick, primaryblue, ->] (0,0) -- (3.0, 1.5)
+    node[above right, font=\small] {$r$};
+  % force F at end of r
+  \fill[primaryblue] (3.0, 1.5) circle (3pt);
+  \draw[thick, red, ->] (3.0, 1.5) -- (4.2, 3.5)
+    node[right, font=\small] {$\vec{F}$};
+  % angle phi
+  \draw (3.6,1.8) arc[start angle=27, end angle=62, radius=0.7]
+    node[midway, right, font=\small] {$\phi$};
+  % moment arm r_perp (dashed line from O perpendicular to line of F)
+  % line of action of F extended back to O
+  \draw[dashed, gray] (0,0) -- (3.0,1.5);
+  % perpendicular from O to line of action of F
+  % line of action: from (3,1.5) in direction (1.2,2.0), parametric: (3+1.2t, 1.5+2.0t)
+  % foot of perpendicular from (0,0): t = -(3*1.2 + 1.5*2.0)/(1.2^2+2.0^2) = -(3.6+3.0)/5.44 = -6.6/5.44
+  % t ~ -1.213; foot: (3+1.2*(-1.213), 1.5+2.0*(-1.213)) = (1.544, -0.926)
+  \draw[dashed, gray, thick] (0,0) -- (1.54,-0.93);
+  \draw[<->, thick, green!60!black] (0,-0.15) -- (1.54,-1.08)
+    node[midway, below right, font=\small] {$r_\perp = r\sin\phi$};
+  % extend line of action
+  \draw[dashed, gray] (1.54,-0.93) -- (4.2,3.5);
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[10.3 — คานยกของ]
+แรง $F_1 = 50.0$ N ตั้งฉากปลายคาน ระยะ $d_1 = 2.00$ m จากแกน
+แรง $F_2 = 80.0$ N ทำมุม $\phi = 60.0°$ กับคาน ระยะ $d_2 = 1.20$ m จากแกน
+จงหาทอร์กสุทธิรอบแกน (กำหนดทวนเข็มนาฬิกา = บวก)
+
+\begin{solutionbox}
+$\tau_1 = F_1 d_1 \sin 90° = (50.0)(2.00)(1) = +100\,\mathrm{N{\cdot}m}$ (ทวนเข็ม)
+
+$\tau_2 = -F_2 d_2 \sin 60° = -(80.0)(1.20)(0.866) = -83.1\,\mathrm{N{\cdot}m}$ (ตามเข็ม)
+
+\[ \sum\tau = 100 - 83.1 = \mathbf{+16.9\,\mathrm{N{\cdot}m}} \quad\text{(ทวนเข็มนาฬิกา)} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{โมเมนต์ความเฉื่อยและ $\sum\tau = I\alpha$}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{การพิสูจน์ $\sum\tau = I\alpha$:}
+พิจารณาวัตถุแข็งเกร็งประกอบจากอนุภาค $i$ มวล $m_i$ อยู่ที่รัศมี $r_i$
+กฎข้อสองสำหรับแต่ละอนุภาคในทิศสัมผัส:
+\[ F_{ti} = m_i a_{ti} = m_i r_i \alpha \]
+ทอร์กของอนุภาค $i$ รอบแกน:
+\[ \tau_i = r_i F_{ti} = m_i r_i^2 \alpha \]
+รวมทุกอนุภาค (แรงภายในหักล้างกันเป็นคู่ตามกฎข้อสาม):
+\[ \sum\tau_{\text{ext}} = \left(\sum_i m_i r_i^2\right)\alpha = I\alpha \]
+
+\begin{definebox}[โมเมนต์ความเฉื่อยและกฎสำหรับการหมุน — Eq. 10.15 และ 10.18]
+\textbf{โมเมนต์ความเฉื่อย:}
+\[ I = \sum_i m_i r_i^2 = \int r^2\,dm \quad (\mathrm{kg\cdot m^2}) \]
+\textbf{กฎข้อสองสำหรับการหมุน:}
+\[ \sum\tau_{\text{ext}} = I\alpha \]
+\end{definebox}
+
+\begin{examplebox}[10.4 — บล็อกกับล้อรอก]
+บล็อกมวล $m = 0.500$ kg ผูกเชือกพันรอบรอกทรงกระบอกทึบ
+มวล $M = 2.00$ kg รัศมี $R = 0.200$ m บล็อกตกอิสระ
+จงหาความเร่งและแรงดึงเชือก
+
+\begin{solutionbox}
+$I_{\text{pulley}} = \tfrac{1}{2}MR^2 = \tfrac{1}{2}(2.00)(0.04) = 0.0400\,\mathrm{kg\cdot m^2}$
+
+\textbf{บล็อก} (กฎข้อสองเชิงเส้น): $mg - T = ma$ \hfill ...(1)
+
+\textbf{รอก} (กฎข้อสองเชิงมุม, เงื่อนไขไม่ลื่น $a = R\alpha$):
+\[ TR = I\alpha = I\frac{a}{R} \implies T = \frac{Ia}{R^2} = \frac{0.0400\,a}{0.0400} = a \hfill\text{...(2)} \]
+
+แทน (2) ใน (1): $mg = a(m + \tfrac{I}{R^2}) = a(0.500 + 1.00) = 1.50\,a$
+\[ a = \frac{mg}{m + I/R^2} = \frac{(0.500)(9.80)}{1.50} \approx \mathbf{3.27\ \text{m/s}^2} \]
+\[ T = \frac{Ia}{R^2} = a \approx \mathbf{3.27\ \text{N}} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การคำนวณโมเมนต์ความเฉื่อย}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[Parallel-Axis Theorem — Eq. 10.18]
+ถ้าทราบ $I_{\text{CM}}$ รอบแกนผ่านจุดศูนย์กลางมวล
+โมเมนต์ความเฉื่อยรอบแกนขนานที่ห่างออกไป $d$:
+\[ I = I_{\text{CM}} + Md^2 \]
+\end{definebox}
+
+\textbf{ค่า $I_{\text{CM}}$ ของวัตถุสม่ำเสมอ (Serway Table 10.2):}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+วัตถุ & แกนหมุน (ผ่าน CM) & $I_{\text{CM}}$ \\
+\midrule
+แท่งบาง ($M$, $L$) & ตั้งฉากกลาง & $\dfrac{1}{12}ML^2$ \\[6pt]
+แท่งบาง ($M$, $L$) & ผ่านปลาย & $\dfrac{1}{3}ML^2$ \\[6pt]
+วงแหวนบาง ($M$, $R$) & ผ่านศูนย์กลาง & $MR^2$ \\[6pt]
+แผ่นวงกลมทึบ ($M$, $R$) & ผ่านศูนย์กลาง & $\dfrac{1}{2}MR^2$ \\[6pt]
+ทรงกลมทึบ ($M$, $R$) & ผ่านศูนย์กลาง & $\dfrac{2}{5}MR^2$ \\[6pt]
+ทรงกลมกลวงบาง ($M$, $R$) & ผ่านศูนย์กลาง & $\dfrac{2}{3}MR^2$ \\[4pt]
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}
+\textbf{ตัวอย่างการใช้ parallel-axis theorem:}
+แท่งบางมวล $M$ ยาว $L$ หมุนรอบปลายข้างหนึ่ง:
+\[ I_{\text{end}} = I_{\text{CM}} + M\!\left(\frac{L}{2}\right)^2
+   = \frac{1}{12}ML^2 + \frac{1}{4}ML^2 = \frac{1}{3}ML^2 \]
+\end{keybox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{พลังงานจลน์เชิงมุมและงานของทอร์ก}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{การพิสูจน์ $K_{\text{rot}} = \frac{1}{2}I\omega^2$:}
+วัตถุแข็งเกร็งหมุนด้วย $\omega$ — อนุภาค $i$ มีความเร็ว $v_i = r_i\omega$
+พลังงานจลน์รวม:
+\[
+  K = \sum_i \tfrac{1}{2}m_i v_i^2
+    = \sum_i \tfrac{1}{2}m_i(r_i\omega)^2
+    = \tfrac{1}{2}\!\left(\sum_i m_i r_i^2\right)\!\omega^2
+    = \tfrac{1}{2}I\omega^2
+\]
+
+\begin{definebox}[พลังงานจลน์เชิงมุมและงานของทอร์ก — Eq. 10.24 และ 10.25]
+\textbf{พลังงานจลน์เชิงมุม:}
+\[ K_{\text{rot}} = \tfrac{1}{2}I\omega^2 \]
+\textbf{ทฤษฎีบทงาน-พลังงาน:}
+\[ W_{\text{net}} = \Delta K_{\text{rot}} = \tfrac{1}{2}I\omega_f^2 - \tfrac{1}{2}I\omega_i^2 \]
+\textbf{งานของทอร์กคงตัว:} $W = \tau\,\Delta\theta$
+
+\textbf{กำลัง:} $P = \tau\omega$
+\end{definebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การกลิ้ง}
+% ══════════════════════════════════════════════════════════════════════════════
+
+วัตถุทรงกลม/ทรงกระบอกกลิ้งโดยไม่ลื่น:
+จุดสัมผัสพื้นมีความเร็วเป็นศูนย์ ดังนั้น:
+\[ v_{\text{contact}} = v_{\text{CM}} - R\omega = 0
+   \implies \boxed{v_{\text{CM}} = R\omega} \quad a_{\text{CM}} = R\alpha \]
+
+% Rolling diagram
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % ground
+  \draw[thick] (-2.0, 0) -- (4.5, 0);
+  % circle (cylinder cross section)
+  \draw[thick, primaryblue] (1.5, 1.2) circle (1.2cm);
+  \fill (1.5,1.2) circle (3pt);
+  % vCM arrow
+  \draw[->, thick, red] (1.5, 1.2) -- (3.0, 1.2)
+    node[above, font=\small] {$v_{\text{CM}}$};
+  % omega
+  \draw[->, thick, green!60!black] (1.5,1.2) arc[start angle=180, end angle=90, radius=0.5]
+    node[above, font=\small] {$\omega$};
+  % contact point
+  \fill[orange] (1.5, 0) circle (3pt)
+    node[below, font=\small, orange] {จุดสัมผัส ($v=0$)};
+  % top point
+  \fill[primaryblue] (1.5, 2.4) circle (3pt)
+    node[above, font=\small] {$v_{\text{top}} = 2v_{\text{CM}}$};
+  % R label
+  \draw[dashed, gray] (1.5,1.2) -- (1.5,0);
+  \node[right, font=\small, gray] at (1.5, 0.6) {$R$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definebox}[พลังงานจลน์ของวัตถุกลิ้ง — Eq. 10.27]
+\[ K_{\text{total}} = K_{\text{trans}} + K_{\text{rot}}
+   = \tfrac{1}{2}Mv_{\text{CM}}^2 + \tfrac{1}{2}I_{\text{CM}}\omega^2 \]
+\end{definebox}
+
+\begin{examplebox}[10.5 — ทรงกลมกลิ้งลงทางลาด]
+ทรงกลมทึบมวล $M$ รัศมี $R$ กลิ้งจากหยุดนิ่งลงทางลาดสูง $h$
+\textbf{(ก)} จงหาความเร็ว CM ที่ปลายทาง
+\textbf{(ข)} เปรียบเทียบกับบล็อกที่ไหลลงทางลาดลื่น ($v = \sqrt{2gh}$)
+
+\begin{solutionbox}
+\textbf{(ก)} การอนุรักษ์พลังงาน (แรงเสียดทานไม่ทำงาน เพราะจุดสัมผัสหยุดนิ่ง):
+\[
+  Mgh = \tfrac{1}{2}Mv_{\text{CM}}^2 + \tfrac{1}{2}I_{\text{CM}}\omega^2
+\]
+ใช้ $I_{\text{CM}} = \tfrac{2}{5}MR^2$ และ $\omega = v_{\text{CM}}/R$:
+\[
+  Mgh = \tfrac{1}{2}Mv^2 + \tfrac{1}{2}\!\cdot\!\tfrac{2}{5}MR^2\!\cdot\!\frac{v^2}{R^2}
+      = \tfrac{1}{2}Mv^2\!\left(1 + \tfrac{2}{5}\right) = \tfrac{7}{10}Mv^2
+\]
+\[ \boxed{v_{\text{CM}} = \sqrt{\frac{10gh}{7}} \approx \sqrt{1.43\,gh}} \]
+
+\textbf{(ข)} บล็อกลื่น: $v = \sqrt{2gh} = \sqrt{2.00\,gh}$
+
+ทรงกลมกลิ้งช้ากว่า เพราะพลังงานส่วนหนึ่งไปเป็น $K_{\text{rot}}$
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 2 — EXERCISES
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E10.1]
+ล้อจักรยานรัศมี $R = 0.350$ m หมุนด้วย $\omega = 4.00$ rad/s จงหา:
+
+\textbf{(ก)} ความเร็วเชิงเส้นของจุดบนขอบ \\
+\textbf{(ข)} ความเร่งสู่ศูนย์กลางของจุดบนขอบ \\
+\textbf{(ค)} ถ้าล้อเร่ง $\alpha = 2.00$ rad/s$^2$ จงหา $a_t$ และ $a$ รวม
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E10.2]
+ล้อหมุนจาก $\omega_i = 10.0$ rad/s ชะลอด้วย $\alpha = -2.00$ rad/s$^2$
+
+\textbf{(ก)} นานเท่าใดจึงหยุด \\
+\textbf{(ข)} ล้อหมุนไปกี่รอบก่อนหยุด
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E10.3]
+แรง $F = 30.0$ N กระทำที่ขอบล้อรัศมี $R = 0.500$ m ตั้งฉากกับรัศมี
+
+\textbf{(ก)} จงหาทอร์กรอบแกน \\
+\textbf{(ข)} ถ้า $I = 2.00$ kg$\cdot$m$^2$ จงหา $\alpha$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E10.4]
+แกนบาง $L = 2.00$ m มวล $M = 3.00$ kg หมุนรอบปลายข้างหนึ่ง
+
+\textbf{(ก)} จงหา $I$ รอบปลาย (ใช้ parallel-axis theorem) \\
+\textbf{(ข)} ทอร์กที่ทำให้เกิด $\alpha = 4.00$ rad/s$^2$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E10.5]
+ทรงกระบอกทึบมวล $M = 5.00$ kg รัศมี $R = 0.200$ m หมุนด้วย $\omega = 6.00$ rad/s
+จงหาพลังงานจลน์เชิงมุม
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E10.6]
+ทรงกลมทึบมวล $M = 2.00$ kg รัศมี $R = 0.100$ m กลิ้งด้วย $v_{\text{CM}} = 5.00$ m/s
+จงหาพลังงานจลน์รวม (เชิงเส้น + เชิงมุม)
+\end{exercisebox}
+\scratch
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 3 — HOMEWORK PROBLEMS
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P10.1]
+มอเตอร์สตาร์ตจากหยุดนิ่ง เร่งสม่ำเสมอถึง $\omega = 3600$ rpm ใน $t = 2.00$ s
+
+\textbf{(ก)} $\alpha$ ในหน่วย rad/s$^2$ \\
+\textbf{(ข)} มุมที่หมุน (rad และ รอบ) ใน $2.00$ s
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P10.2]
+วัตถุมวล $m = 2.00$ kg ผูกเชือกม้วนรอบทรงกระบอกทึบมวล $M = 4.00$ kg
+รัศมี $R = 0.300$ m วัตถุตกอิสระ
+จงหาความเร่งของวัตถุและแรงดึงเชือก
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P10.3]
+แกนสม่ำเสมอ $L = 1.50$ m มวล $M = 2.00$ kg หมุนรอบแกนผ่านปลายข้างหนึ่ง
+ในแนวดิ่ง เริ่มจากแนวระดับ (ปล่อยจากหยุดนิ่ง)
+
+\textbf{(ก)} ทอร์กของแรงโน้มถ่วงที่ตำแหน่งเริ่มต้น \\
+\textbf{(ข)} $\alpha$ ที่ตำแหน่งเริ่มต้น \\
+\textbf{(ค)} $\omega$ เมื่อแกนอยู่ในแนวดิ่ง (ใช้การอนุรักษ์พลังงาน)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P10.4]
+ทรงกระบอกทึบรัศมี $R = 0.150$ m กลิ้งลงทางลาดมุม $\theta = 30.0°$
+ยาว $L = 2.00$ m จากหยุดนิ่ง ไม่มีการลื่น จงหา:
+
+\textbf{(ก)} ความเร่งของ CM \\
+\textbf{(ข)} ความเร็ว CM ที่ปลายทางลาด \\
+\textbf{(ค)} แรงเสียดทานที่กระทำ (ทิศทางและขนาด)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P10.5]
+ระบบ Atwood กับรอกมีมวล: มวล $m_1 = 4.00$ kg และ $m_2 = 2.00$ kg
+แขวนสองข้างของรอกทรงกระบอกทึบมวล $M = 3.00$ kg รัศมี $R = 0.250$ m
+จงหาความเร่งของระบบและแรงดึงเชือกทั้งสองเส้น
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P10.6]
+ทรงกลมกลวงบาง (thin spherical shell) มวล $M$, $I_{\text{CM}} = \tfrac{2}{3}MR^2$
+กลิ้งจากหยุดนิ่งลงทางลาดสูง $h$
+จงหาความเร็ว CM ที่ปลายทาง และเปรียบเทียบกับทรงกลมทึบ
+\end{problembox}
+\scratch[8]
+
+\vspace{0.5cm}
+\begin{keybox}
+\textbf{เฉลยตัวเลข:} \\
+P10.1: (ก) $\alpha \approx 188$ rad/s$^2$ \quad (ข) $\theta \approx 377$ rad $\approx 60.0$ รอบ \\
+P10.2: $a = \dfrac{mg}{m + M/2} = \dfrac{(2.00)(9.80)}{4.00} = 4.90$ m/s$^2$;\quad $T \approx 9.80$ N \\
+P10.3: (ก) $\tau = \tfrac{1}{2}MgL = 14.7$ N$\cdot$m \quad (ข) $\alpha = 9.80$ rad/s$^2$
+       \quad (ค) $\omega \approx 5.42$ rad/s \\
+P10.4: (ก) $a_{\text{CM}} = \tfrac{2}{3}g\sin 30° \approx 3.27$ m/s$^2$
+       \quad (ข) $v \approx 3.61$ m/s \quad (ค) $f \approx 3.27$ N ขึ้นทางลาด \\
+P10.5: $a \approx 2.62$ m/s$^2$;\quad $T_1 \approx 28.5$ N, $T_2 \approx 24.9$ N \\
+P10.6: $v = \sqrt{\tfrac{6gh}{5}} \approx \sqrt{1.20\,gh}$
+       — ช้ากว่าทรงกลมทึบ ($v = \sqrt{10gh/7} \approx \sqrt{1.43\,gh}$)
+       เพราะ $I$ ของทรงกลมกลวงมากกว่า
+\end{keybox}
+
+\end{document}

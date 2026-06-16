@@ -1,0 +1,357 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 20 — กฎข้อที่หนึ่งของเทอร์โมไดนามิกส์}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{20.\arabic{equation}}
+\renewcommand{\thesection}{20.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 20}\\[0.5em]
+  {\fontsize{18}{24}\selectfont\bfseries กฎข้อที่หนึ่งของเทอร์โมไดนามิกส์}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} The First Law of Thermodynamics}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{20.1} & ความร้อนและพลังงานภายใน \\[4pt]
+      \textbf{20.2} & ความจุความร้อนจำเพาะและแคลอริมิเตอร์ \\[4pt]
+      \textbf{20.3} & ความร้อนแฝง \\[4pt]
+      \textbf{20.4} & งานและความร้อนในกระบวนการเทอร์โมไดนามิกส์ \\[4pt]
+      \textbf{20.5} & กฎข้อที่หนึ่งของเทอร์โมไดนามิกส์ \\[4pt]
+      \textbf{20.6} & กระบวนการเทอร์โมไดนามิกส์ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้ศึกษา\textbf{กฎข้อที่หนึ่งของเทอร์โมไดนามิกส์} ซึ่งเป็นกฎการอนุรักษ์พลังงานในรูปแบบความร้อน
+ความร้อน งาน และพลังงานภายในเชื่อมกันด้วยกฎนี้
+กระบวนการต่างๆ ของแก๊สอุดมคติสามารถวิเคราะห์ได้ด้วยกฎนี้
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{ความร้อนและพลังงานภายใน}
+
+\begin{definebox}[ความร้อนและพลังงานภายใน]
+\textbf{พลังงานภายใน (Internal Energy)} $E_{int}$: พลังงานทั้งหมดของระบบ รวมพลังงานจลน์และศักย์ของโมเลกุล
+
+\textbf{ความร้อน (Heat)} $Q$: พลังงานที่ถ่ายโอนระหว่างระบบและสิ่งแวดล้อมเนื่องจากผลต่างอุณหภูมิ
+
+หน่วยพลังงาน: 1 cal = 4.186 J (ความร้อนทำให้น้ำ 1 g เพิ่มอุณหภูมิ 1°C)
+\end{definebox}
+
+\section{ความจุความร้อนจำเพาะและแคลอริมิเตอร์}
+
+\begin{definebox}[ความจุความร้อนจำเพาะ (Specific Heat)]
+ความร้อนที่ต้องการเปลี่ยนอุณหภูมิมวล $m$ ขึ้น $\Delta T$:
+\[ Q = mc\Delta T \]
+$c$ = ความจุความร้อนจำเพาะ (J/(kg$\cdot$°C) หรือ J/(kg$\cdot$K))
+\end{definebox}
+
+\begin{keybox}
+\textbf{ค่า $c$ ที่ควรจำ:} น้ำ $4186$ J/(kg$\cdot$°C), น้ำแข็ง $2090$ J/(kg$\cdot$°C), ไอน้ำ $2010$ J/(kg$\cdot$°C),
+อลูมิเนียม $900$, ทองแดง $387$, เหล็ก $448$ J/(kg$\cdot$°C)
+\end{keybox}
+
+\begin{examplebox}[20.1 — แคลอริมิเตอร์]
+ก้อนทองแดง $m_{Cu} = 0.200$ kg อุณหภูมิ $T_{Cu} = 85.0°$C
+หย่อนลงในน้ำ $m_w = 0.500$ kg อุณหภูมิ $T_w = 20.0°$C
+($c_{Cu} = 387$ J/(kg$\cdot$°C), $c_w = 4186$ J/(kg$\cdot$°C))
+จงหาอุณหภูมิสมดุล $T_f$
+
+\begin{solutionbox}
+ความร้อนที่ทองแดงให้ = ความร้อนที่น้ำรับ:
+\[ m_{Cu}c_{Cu}(T_{Cu} - T_f) = m_w c_w(T_f - T_w) \]
+\[ (0.200)(387)(85.0 - T_f) = (0.500)(4186)(T_f - 20.0) \]
+\[ 77.4(85.0 - T_f) = 2093(T_f - 20.0) \]
+\[ 6579 - 77.4T_f = 2093T_f - 41860 \]
+\[ T_f = \frac{6579 + 41860}{2093 + 77.4} = \frac{48439}{2170} \approx \mathbf{22.3°\text{C}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{ความร้อนแฝง}
+
+\begin{definebox}[ความร้อนแฝง (Latent Heat)]
+พลังงานที่ต้องการในการเปลี่ยนสถานะของมวล $m$ โดยอุณหภูมิไม่เปลี่ยน:
+\[ Q = mL \]
+\textbf{ความร้อนแฝงหลอมเหลว:} $L_f = 3.33\times10^5$ J/kg (น้ำแข็ง $\leftrightarrow$ น้ำ)
+
+\textbf{ความร้อนแฝงกลายเป็นไอ:} $L_v = 2.26\times10^6$ J/kg (น้ำ $\leftrightarrow$ ไอ)
+\end{definebox}
+
+\begin{examplebox}[20.2 — ละลายน้ำแข็ง]
+น้ำแข็ง $m = 0.100$ kg ที่ $-20.0°$C หย่อนลงในน้ำอุ่น $m_w = 0.500$ kg ที่ $40.0°$C
+จงหาอุณหภูมิสมดุลสุดท้าย (สมมติน้ำแข็งละลายหมด)
+
+\begin{solutionbox}
+ความร้อนน้ำแข็งต้องรับ (3 ขั้น):
+$Q_1 = m_{ice}c_{ice}(0 - (-20.0)) = (0.100)(2090)(20.0) = 4180$ J (อุ่นน้ำแข็ง)
+
+$Q_2 = m_{ice}L_f = (0.100)(3.33\times10^5) = 33300$ J (ละลาย)
+
+$Q_3 = m_{ice}c_w(T_f - 0) = (0.100)(4186)T_f = 418.6T_f$ J (อุ่นน้ำที่ได้)
+
+ความร้อนน้ำอุ่นให้: $Q_w = m_w c_w (40.0 - T_f) = (0.500)(4186)(40.0 - T_f)$
+
+สมดุล: $4180 + 33300 + 418.6T_f = 2093(40.0 - T_f)$
+$37480 + 418.6T_f = 83720 - 2093T_f$
+$T_f = \dfrac{83720 - 37480}{2512} = \dfrac{46240}{2512} \approx \mathbf{18.4°\text{C}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{งานและความร้อนในกระบวนการเทอร์โมไดนามิกส์}
+
+\begin{definebox}[งานในกระบวนการแก๊ส]
+งานที่ทำโดยแก๊สในการขยายตัวที่ความดัน $P$ ปริมาตรเปลี่ยน $dV$:
+\[ W = \int_{V_i}^{V_f} P\,dV \]
+
+\textbf{กระบวนการความดันคงที่ (Isobaric):} $W = P\Delta V = P(V_f - V_i)$
+
+\textbf{กระบวนการปริมาตรคงที่ (Isochoric):} $W = 0$
+
+\textbf{กระบวนการอุณหภูมิคงที่ (Isothermal):}
+$W = nRT\ln\left(\dfrac{V_f}{V_i}\right)$
+\end{definebox}
+
+\section{กฎข้อที่หนึ่งของเทอร์โมไดนามิกส์}
+
+\begin{definebox}[กฎข้อที่หนึ่ง (First Law of Thermodynamics)]
+การเปลี่ยนแปลงพลังงานภายในของระบบ:
+\[ \Delta E_{int} = Q - W \]
+$Q > 0$: ระบบรับความร้อน \quad $Q < 0$: ระบบคายความร้อน
+
+$W > 0$: ระบบทำงาน (ขยายตัว) \quad $W < 0$: งานทำต่อระบบ (ถูกอัด)
+
+\textbf{กระบวนการวงรอบ (Cyclic):} $\Delta E_{int} = 0 \Rightarrow Q = W$
+\end{definebox}
+
+\section{กระบวนการเทอร์โมไดนามิกส์}
+
+\begin{definebox}[กระบวนการ 4 แบบหลักของแก๊สอุดมคติ]
+\begin{tabular}{@{}lllll}
+\textbf{กระบวนการ} & \textbf{คงที่} & \textbf{W} & \textbf{Q} & $\Delta E_{int}$ \\
+\hline
+Adiabatic & $Q=0$ & $-\Delta E_{int}$ & $0$ & $Q-W$ \\
+Isothermal & $T$ & $nRT\ln(V_f/V_i)$ & $W$ & $0$ \\
+Isobaric & $P$ & $P\Delta V$ & $nC_P\Delta T$ & $nC_V\Delta T$ \\
+Isochoric & $V$ & $0$ & $\Delta E_{int}$ & $nC_V\Delta T$ \\
+\end{tabular}
+
+สำหรับแก๊สอุดมคติเอกปรมาณู: $C_V = \dfrac{3}{2}R$, $C_P = \dfrac{5}{2}R$, $\gamma = C_P/C_V = 5/3$
+\end{definebox}
+
+\begin{examplebox}[20.3 — กระบวนการ Isobaric]
+แก๊ออุดมคติ $n = 2.00$ mol ขยายตัวที่ $P = 2.00 \times 10^5$ Pa
+จาก $V_i = 0.0100$ m$^3$ ถึง $V_f = 0.0300$ m$^3$ ($T_i = 120°$C)
+จงหา (a) $W$ (b) $\Delta E_{int}$ (c) $Q$
+
+\begin{solutionbox}
+(a) $W = P\Delta V = (2.00\times10^5)(0.0300 - 0.0100) = \mathbf{4000\ \text{J}}$
+
+$T_f = T_i(V_f/V_i) = 393(3) = 1179$ K, $\quad \Delta T = 786$ K
+
+(b) $\Delta E_{int} = nC_V\Delta T = (2.00)\tfrac{3}{2}(8.314)(786) = \mathbf{19600\ \text{J}}$
+
+(c) $Q = \Delta E_{int} + W = 19600 + 4000 = \mathbf{23600\ \text{J}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[20.4 — กระบวนการ Adiabatic]
+แก๊สอุดมคติเอกปรมาณู $n = 1.00$ mol ถูกอัดแบบ adiabatic จาก $V_i = 5.00$ L, $T_i = 300$ K
+ถึง $V_f = 1.00$ L ($\gamma = 5/3$)
+จงหา $T_f$ และงานทำต่อระบบ
+
+\begin{solutionbox}
+กระบวนการ adiabatic: $T_i V_i^{\gamma-1} = T_f V_f^{\gamma-1}$
+\[ T_f = T_i\left(\frac{V_i}{V_f}\right)^{\gamma-1} = 300\left(\frac{5.00}{1.00}\right)^{2/3} = 300(5)^{0.667} = 300(2.924) = \mathbf{877\ \text{K}} \]
+งานทำต่อระบบ ($Q = 0$): $W_{on} = \Delta E_{int} = nC_V\Delta T = (1.00)\tfrac{3}{2}(8.314)(877-300) = \mathbf{7200\ \text{J}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[20.5 — กระบวนการ Isothermal]
+แก๊ออุดมคติ $n = 0.500$ mol, $T = 400$ K
+ขยายตัว isothermal จาก $V_i = 2.00$ L ถึง $V_f = 8.00$ L
+จงหา $W$, $Q$, $\Delta E_{int}$
+
+\begin{solutionbox}
+$W = nRT\ln(V_f/V_i) = (0.500)(8.314)(400)\ln(8/2)$
+
+$W = (0.500)(8.314)(400)\ln 4 = (1663)(1.386) = \mathbf{2305\ \text{J}}$
+
+Isothermal: $\Delta E_{int} = 0$ $\Rightarrow$ $Q = W = \mathbf{2305\ \text{J}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[กฎข้อที่หนึ่ง]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $Q$ และ $W$ ไม่ใช่สมบัติของระบบ ขึ้นกับ\textbf{กระบวนการ} แต่ $\Delta E_{int}$ ขึ้นกับสถานะเริ่มต้น-สุดท้ายเท่านั้น
+  \item Adiabatic $\ne$ Isothermal: adiabatic คือ $Q=0$ แต่ $T$ เปลี่ยน
+  \item $W = P\Delta V$ ใช้ได้เฉพาะกระบวนการ isobaric เท่านั้น
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E20.1]
+น้ำ $m = 2.00$ kg อุ่นจาก $20.0°$C ถึง $80.0°$C ($c_w = 4186$ J/(kg$\cdot$°C))
+จงหาความร้อนที่ต้องการ (J และ kcal)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E20.2]
+ก้อนเหล็ก $m = 0.400$ kg อุณหภูมิ $T_{Fe} = 200°$C หย่อนลงในน้ำ $0.500$ kg ที่ $25.0°$C
+($c_{Fe} = 448$, $c_w = 4186$ J/(kg$\cdot$°C))
+จงหาอุณหภูมิสมดุล
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E20.3]
+น้ำ $m = 0.100$ kg ที่ $0°$C กลายเป็นไอน้ำที่ $100°$C
+จงหาความร้อนทั้งหมดที่ต้องการ (รวมการอุ่น + แฝงกลายเป็นไอ)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E20.4]
+แก๊สอุดมคติขยายตัว isothermal: $n = 1.00$ mol, $T = 300$ K
+จาก $P_i = 5.00$ atm ถึง $P_f = 1.00$ atm (ใช้ $V = nRT/P$)
+จงหา $W$, $Q$, $\Delta E_{int}$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E20.5]
+แก๊ออุดมคติ $n = 2.00$ mol รับความร้อน $Q = 5000$ J ที่ปริมาตรคงที่
+$C_V = \tfrac{3}{2}R$ จงหา $\Delta T$ และ $\Delta E_{int}$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E20.6]
+ระบบแก๊สทำงาน $W = 3000$ J และรับความร้อน $Q = 1500$ J
+จงหา $\Delta E_{int}$
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P20.1]
+เตาแก๊สให้ความร้อน $P = 2500$ W
+ใช้เวลาเท่าใดในการต้มน้ำ $m = 2.00$ kg จาก $20.0°$C ถึง $100°$C
+แล้วกลายเป็นไอทั้งหมด ($L_v = 2.26\times10^6$ J/kg)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P20.2]
+ทองแดง $m = 0.500$ kg ที่ $T_1 = 300°$C ผสมกับน้ำ $m_w$ kg ที่ $20.0°$C
+ผลลัพธ์คืออุณหภูมิสมดุล $T_f = 30.0°$C ($c_{Cu} = 387$, $c_w = 4186$ J/(kg$\cdot$°C))
+จงหา $m_w$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P20.3]
+แก๊สอุดมคติสองอะตอม ($C_V = \tfrac{5}{2}R$) $n = 3.00$ mol
+ทำกระบวนการ isobaric ที่ $P = 1.50\times10^5$ Pa จาก $T_i = 300$ K ถึง $T_f = 500$ K
+จงหา (a) $\Delta E_{int}$ (b) $W$ (c) $Q$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P20.4]
+แก๊สอุดมคติเอกปรมาณู $n = 2.00$ mol, $T_i = 300$ K, $V_i = 0.0500$ m$^3$
+ทำการขยายตัว adiabatic ถึง $V_f = 0.200$ m$^3$ ($\gamma = 5/3$)
+จงหา (a) $T_f$ (b) $P_f$ (c) $W_{by\ gas}$ (ทำโดยแก๊ส)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P20.5]
+วงรอบเทอร์โมไดนามิกส์ประกอบด้วย 3 กระบวนการ:
+A$\to$B: Isothermal ($T = 500$ K), $V$ เพิ่มจาก 1.00 L ถึง 3.00 L
+B$\to$C: Isochoric ($V = 3.00$ L), $T$ ลดจาก 500 K ถึง 300 K
+C$\to$A: Isobaric ($P = P_C$), กลับสู่ $V = 1.00$ L
+$n = 0.200$ mol แก๊สเอกปรมาณู ($C_V = \tfrac{3}{2}R$)
+จงหางานสุทธิใน 1 วงรอบ
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P20.6]
+น้ำแข็ง $m_{ice} = 0.0500$ kg ที่ $-15.0°$C ผสมกับน้ำร้อน $m_w = 0.300$ kg ที่ $85.0°$C
+($c_{ice} = 2090$, $c_w = 4186$ J/(kg$\cdot$°C), $L_f = 3.33\times10^5$ J/kg)
+(a) ตรวจสอบว่าน้ำแข็งละลายหมดหรือไม่
+(b) จงหาอุณหภูมิสมดุลสุดท้าย
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P20.1: $Q_{tot} = (2.00)(4186)(80.0) + (2.00)(2.26\times10^6) = 5.19\times10^6$ J; $t = 2080$ s $\approx$ 34.7 min \\
+P20.2: $m_w \approx 4.42$ kg \\
+P20.3: (a) $\Delta E_{int} = nC_V\Delta T = (3.00)\tfrac{5}{2}(8.314)(200) = 12471$ J \quad (b) $W = nR\Delta T = (3.00)(8.314)(200) = 4988$ J \quad (c) $Q = 17459$ J \\
+P20.4: (a) $T_f = T_i(V_i/V_f)^{\gamma-1} = 300(0.25)^{2/3} \approx 142$ K \quad (b) $P_f \approx 4.71\times10^3$ Pa \quad (c) $W = -\Delta E_{int} = nC_V(T_i-T_f) \approx 4980$ J \\
+P20.5: $W_{net} = W_{AB} + W_{BC} + W_{CA}$; $W_{AB} = nRT\ln3 \approx 913$ J; $W_{BC} = 0$; $W_{CA} = P_C(V_A-V_C) \approx -499$ J; $W_{net} \approx 414$ J \\
+P20.6: (a) ละลายหมด ($Q_{avail} > Q_{melt}$) \quad (b) $T_f \approx 30.7°$C
+\end{tcolorbox}
+
+\end{document}

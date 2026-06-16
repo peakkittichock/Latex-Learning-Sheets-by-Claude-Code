@@ -1,0 +1,1845 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 2 — การเคลื่อนที่แนวตรง}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+
+% กล่องนิยาม / สูตร — title = ชื่อสูตร
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  boxrule=0.6pt
+}
+
+% ข้อควรระวัง — inline box
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  boxrule=0.5pt
+}
+
+% ตัวอย่าง
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt,
+  boxrule=0.6pt
+}
+
+% วิธีทำ (ใช้ภายใน examplebox)
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt,
+  boxrule=0.5pt
+}
+
+% กล่อง highlight สรุป
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt,
+  boxrule=0.4pt
+}
+
+% แบบฝึกหัดในคลาส (ไม่มีเฉลย)
+\newtcolorbox{exercisebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=sectionblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=sectionblue,
+  title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% โจทย์บ้าน (มีเฉลยตัวเลขด้านล่าง)
+\newtcolorbox{problembox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={โจทย์\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% ── Scratch space (พื้นที่ทดเลข) ─────────────────────────────────────────────
+\newcommand{\scratch}[1][6]{%
+  \vskip 5pt%
+  \foreach \i in {1,...,#1}{%
+    \vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}%
+  }%
+  \vskip 6pt%
+}
+
+% ── Line breaking flexibility ────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Equation numbering ───────────────────────────────────────────────────────
+\renewcommand{\theequation}{2.\arabic{equation}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4,
+  angle=45,
+  opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 2}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries การเคลื่อนที่แนวตรง}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Motion in One Dimension}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightblue, colframe=primaryblue,
+    width=0.72\linewidth,
+    boxrule=0.7pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{2.1} & ตำแหน่ง ความเร็ว และอัตราเร็ว \\[4pt]
+      \textbf{2.2} & ความเร็วขณะหนึ่ง \\[4pt]
+      \textbf{2.3} & การเคลื่อนที่ด้วยความเร็วคงตัว \\[4pt]
+      \textbf{2.4} & ความเร่ง \\[4pt]
+      \textbf{2.5} & ไดอะแกรมการเคลื่อนที่ \\[4pt]
+      \textbf{2.6} & การเคลื่อนที่ด้วยความเร่งคงตัว \\[4pt]
+      \textbf{2.7} & การตกแบบเสรี \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primaryblue!10, colframe=primaryblue,
+  title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue,
+  top=6pt, bottom=6pt
+]
+\textbf{จลนศาสตร์} (Kinematics) คือการศึกษาการเคลื่อนที่ของวัตถุโดยยังไม่สนใจสาเหตุที่ทำให้เกิดการเคลื่อนที่
+
+ในบทนี้พิจารณาเฉพาะ\textbf{การเคลื่อนที่ใน 1 มิติ} คือการเคลื่อนที่ตามแนวเส้นตรง
+โดยใช้ \textbf{แบบจำลองอนุภาค} (Particle Model) — ถือว่าวัตถุมีมวลแต่มีขนาดเล็กมากจนถือเป็นจุดได้
+\end{tcolorbox}
+
+\vspace{0.4cm}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 2.1
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ตำแหน่ง ความเร็ว และอัตราเร็ว}
+
+\textbf{ตำแหน่ง} $x$ ของอนุภาค คือระยะจากจุดอ้างอิงที่เลือกเป็นจุดกำเนิดของแกนพิกัด
+การเคลื่อนที่ของอนุภาคจะเป็นที่รู้อย่างสมบูรณ์ก็ต่อเมื่อเราทราบตำแหน่งของมัน ณ ทุกเวลา
+
+พิจารณารถที่เคลื่อนที่ไปมาตามแนวแกน $x$ โดยบันทึกตำแหน่งทุก 10 วินาที
+ข้อมูลแสดงในตารางด้านล่าง รถเคลื่อนที่ไปทาง\textbf{ขวา} (ค่า $x$ เพิ่ม) ในช่วงแรก
+ก่อนจะวนกลับมาทาง\textbf{ซ้าย} หลังตำแหน่ง B
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ccc}
+  \toprule
+  \textbf{ตำแหน่ง} & \textbf{$t$ (s)} & \textbf{$x$ (m)} \\
+  \midrule
+  A & 0  & 30    \\
+  B & 10 & 52    \\
+  C & 20 & 38    \\
+  D & 30 & 0     \\
+  E & 40 & $-37$ \\
+  F & 50 & $-53$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+ข้อมูลเดียวกันนี้สามารถนำเสนอได้หลายรูปแบบ ซึ่งแต่ละแบบมีประโยชน์ต่างกัน:
+
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{แบบตาราง} (Tabular) — ดังแสดงข้างบน
+  \item \textbf{แบบรูปภาพ} (Pictorial) — แสดงตำแหน่งรถบนเส้นตัวเลข
+  \item \textbf{แบบกราฟ} (Graphical) — กราฟตำแหน่ง-เวลา ($x$-$t$) ดังรูปด้านล่าง
+  \item \textbf{แบบสมการ} (Mathematical) — นิพจน์ทางคณิตศาสตร์
+\end{itemize}
+
+% ── Pictorial ────────────────────────────────────────────────────────────────
+\begin{center}
+\begin{tikzpicture}
+  \draw[->, thick] (-6.5,0) -- (6.8,0) node[right, font=\small] {$x$ (m)};
+  \foreach \xm/\xl in {-6/-60,-4/-40,-2/-20,0/0,2/20,4/40,6/60}{
+    \draw (\xm,-0.18) -- (\xm,0.18);
+    \node[below, font=\small] at (\xm,-0.28) {\xl};
+  }
+  \foreach \xpos in {3.0,5.2,3.8,0,-3.7,-5.3}{
+    \fill[primaryblue] (\xpos,0) circle (3pt);
+  }
+  % labels with room: F, E, D, B direct above
+  \node[above, font=\small\bfseries, color=primaryblue] at (-5.3,0.12) {F};
+  \node[above, font=\small\bfseries, color=primaryblue] at (-3.7,0.12) {E};
+  \node[above, font=\small\bfseries, color=primaryblue] at (0,   0.12) {D};
+  \node[above, font=\small\bfseries, color=primaryblue] at (5.2, 0.12) {B};
+  % A and C: stagger with leader lines
+  \draw[thin,gray!60] (3.0,0.14) -- (3.0,0.75);
+  \node[above, font=\small\bfseries, color=primaryblue] at (3.0,0.75) {A};
+  \draw[thin,gray!60] (3.8,0.14) -- (3.8,1.40);
+  \node[above, font=\small\bfseries, color=primaryblue] at (3.8,1.40) {C};
+\end{tikzpicture}
+\end{center}
+
+% ── Graphical ─────────────────────────────────────────────────────────────────
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm, height=7cm,
+  xlabel={$t$ (s)},
+  ylabel={$x$ (m)},
+  xmin=-1, xmax=55,
+  ymin=-65, ymax=68,
+  xtick={0,10,20,30,40,50},
+  ytick={-60,-40,-20,0,20,40,60},
+  grid=both,
+  grid style={line width=0.25pt, draw=gray!25},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+]
+  \addplot[thick, color=primaryblue, smooth]
+    coordinates {(0,30)(10,52)(20,38)(30,0)(40,-37)(50,-53)};
+  \addplot[only marks, mark=*, mark size=2.5pt, color=primaryblue]
+    coordinates {(0,30)(10,52)(20,38)(30,0)(40,-37)(50,-53)};
+  \node[above right, font=\small\bfseries] at (axis cs:0,30)   {A};
+  \node[above,       font=\small\bfseries] at (axis cs:10,52)  {B};
+  \node[above right, font=\small\bfseries] at (axis cs:20,38)  {C};
+  \node[right,       font=\small\bfseries] at (axis cs:30,0)   {D};
+  \node[right,       font=\small\bfseries] at (axis cs:40,-37) {E};
+  \node[right,       font=\small\bfseries] at (axis cs:50,-53) {F};
+  % slope line A->B (dashed)
+  \addplot[dashed, thick, color=examplegold, domain=0:10] {30 + 2.2*x};
+  % Delta annotations
+  \draw[<->, thick, color=examplegold]
+    (axis cs:12,30) -- (axis cs:12,52)
+    node[midway, right, font=\scriptsize, color=examplegold] {$\Delta x$};
+  \draw[<->, thick, color=examplegold]
+    (axis cs:0,23) -- (axis cs:10,23)
+    node[midway, below, font=\scriptsize, color=examplegold] {$\Delta t$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection{การกระจัดและระยะทาง}
+
+\begin{definebox}[การกระจัด (Displacement)]
+\textbf{การกระจัด} $\Delta x$ ของอนุภาคคือการเปลี่ยนแปลงตำแหน่งในช่วงเวลาใดเวลาหนึ่ง
+โดยที่อนุภาคเคลื่อนที่จากตำแหน่งเริ่มต้น $x_i$ ไปยังตำแหน่งสุดท้าย $x_f$:
+\begin{equation}
+  \Delta x \equiv x_f - x_i
+  \label{eq:displacement}
+\end{equation}
+\end{definebox}
+
+เราใช้สัญลักษณ์ $\Delta$ (เดลต้า) แทน ``การเปลี่ยนแปลง'' ของปริมาณ
+$\Delta x$ เป็นบวกเมื่อ $x_f > x_i$ และเป็นลบเมื่อ $x_f < x_i$
+
+สิ่งสำคัญคือต้องแยกให้ชัดระหว่าง \textbf{การกระจัด} และ \textbf{ระยะทาง}
+
+\textbf{ระยะทาง} (Distance) คือความยาวของเส้นทางที่เดินทางจริง
+เป็นปริมาณสเกลาร์และมีค่าเป็นบวกเสมอ
+ส่วนการกระจัดเป็นปริมาณเวกเตอร์ มีได้ทั้งค่าบวก ลบ และศูนย์
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcc}
+  \toprule
+  & \textbf{การกระจัด $\Delta x$} & \textbf{ระยะทาง $d$} \\
+  \midrule
+  ประเภท       & เวกเตอร์             & สเกลาร์          \\
+  เครื่องหมาย  & บวก / ลบ / ศูนย์     & บวกเสมอ          \\
+  ความหมาย     & การเปลี่ยนตำแหน่ง    & ความยาวเส้นทาง   \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{ตัวอย่าง:} นักบาสเกตบอลวิ่งจากแดนตัวเองไปถึงแดนคู่ต่อสู้แล้ววิ่งกลับมาจุดเดิม
+การกระจัดรวมเป็น \textbf{ศูนย์} ($x_f = x_i$) แต่ระยะทางคือสองเท่าของความยาวสนาม
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection{ความเร็วเฉลี่ย (Average Velocity)}
+
+การหารการกระจัด $\Delta x$ ด้วยช่วงเวลา $\Delta t$
+ให้ผลที่เรียกว่า \textbf{ความเร็วเฉลี่ย}
+
+\begin{definebox}[ความเร็วเฉลี่ย (Average Velocity)]
+\textbf{ความเร็วเฉลี่ย} $\bar{v}_{x}$ ของอนุภาคคือการกระจัดหารด้วยช่วงเวลา:
+\begin{equation}
+  \bar{v}_{x} \equiv \frac{\Delta x}{\Delta t} = \frac{x_f - x_i}{t_f - t_i}
+  \label{eq:avg_vel}
+\end{equation}
+มีหน่วย SI คือ \textbf{m/s} มีได้ทั้งค่าบวก (เคลื่อนที่ไปทางบวก) และค่าลบ (เคลื่อนที่ไปทางลบ)
+\end{definebox}
+
+\textbf{ความหมายทางเรขาคณิต:}
+ความเร็วเฉลี่ยระหว่างสองจุดบนกราฟ $x$-$t$ คือ
+ความชัน (slope) ของเส้นตรงที่ลากผ่านสองจุดนั้น
+ดังเส้นประสีทองในกราฟ (ระหว่าง A และ B):
+\[
+  \text{slope} = \frac{52 - 30}{10 - 0} = 2.2\ \text{m/s}
+\]
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection{อัตราเร็วเฉลี่ย (Average Speed)}
+
+\begin{definebox}[อัตราเร็วเฉลี่ย (Average Speed)]
+\textbf{อัตราเร็วเฉลี่ย} $\bar{v}$ ของอนุภาคคือระยะทางทั้งหมดหารด้วยเวลาที่ใช้:
+\begin{equation}
+  \bar{v} \equiv \frac{d}{\Delta t}
+  \label{eq:avg_speed}
+\end{equation}
+เป็น\textbf{ปริมาณสเกลาร์} ไม่มีทิศทาง และมีค่าเป็น\textbf{บวกเสมอ}
+\end{definebox}
+
+\begin{pitfallbox}[อัตราเร็วเฉลี่ย $\neq$ ขนาดของความเร็วเฉลี่ย]
+ขนาดของความเร็วเฉลี่ย $|\bar{v}_x|$ \textbf{ไม่เท่ากับ}อัตราเร็วเฉลี่ย $\bar{v}$
+ยกเว้นกรณีที่ไม่มีการวนกลับ
+
+\textbf{ตัวอย่าง:} นักวิ่งมาราธอนที่กลับสู่จุดเริ่มต้น มีการกระจัด $= 0$
+ดังนั้น $\bar{v}_x = 0$ แต่ $\bar{v} \neq 0$ เพราะวิ่งไประยะทางมากกว่า 40 km
+\end{pitfallbox}
+
+\begin{keybox}
+\textbf{สรุป:}\medskip
+
+\begin{tabular}{@{}lll}
+  ความเร็วเฉลี่ย  & $\displaystyle= \frac{\Delta x}{\Delta t}$ & (เวกเตอร์ — มีเครื่องหมาย) \\[16pt]
+  อัตราเร็วเฉลี่ย & $\displaystyle= \frac{d}{\Delta t}$        & (สเกลาร์ — บวกเสมอ) \\
+\end{tabular}
+\end{keybox}
+
+% ────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[2.1 \ \ คำนวณความเร็วเฉลี่ยและอัตราเร็วเฉลี่ย]
+จากข้อมูลของรถในตาราง จงหาการกระจัด ความเร็วเฉลี่ย และอัตราเร็วเฉลี่ย
+ระหว่างตำแหน่ง A ($t_A = 0,\ x_A = 30\ \text{m}$)
+ถึงตำแหน่ง F ($t_F = 50\ \text{s},\ x_F = -53\ \text{m}$)
+
+\begin{solutionbox}
+\textbf{การกระจัด} (สมการ \ref{eq:displacement}):
+\[
+  \Delta x = x_F - x_A = -53\ \text{m} - 30\ \text{m} = -83\ \text{m}
+\]
+ผลลบ หมายความว่ารถอยู่ห่างจากจุดเริ่มต้น 83 m ไปทาง\textbf{ซ้าย}
+
+\medskip
+\textbf{ความเร็วเฉลี่ย} (สมการ \ref{eq:avg_vel}):
+\[
+  \bar{v}_x = \frac{x_F - x_A}{t_F - t_A}
+            = \frac{-83\ \text{m}}{50\ \text{s}}
+            = \boxed{-1.7\ \text{m/s}}
+\]
+
+\medskip
+\textbf{อัตราเร็วเฉลี่ย} — ต้องหาระยะทางจริงก่อน:\\[4pt]
+\hspace{1cm} $d_{A \to B} = 52 - 30 = 22\ \text{m}$\\[2pt]
+\hspace{1cm} $d_{B \to F} = 52 - (-53) = 105\ \text{m}$\\[2pt]
+\hspace{1cm} ระยะทางรวม $d = 22 + 105 = 127\ \text{m}$
+\[
+  \bar{v} = \frac{127\ \text{m}}{50\ \text{s}} = \boxed{2.5\ \text{m/s}}
+\]
+
+\textbf{ข้อสังเกต:} $|\bar{v}_x| = 1.7\ \text{m/s} \neq \bar{v} = 2.5\ \text{m/s}$
+เพราะรถมีการวนกลับ ทำให้ระยะทาง $>$ ขนาดของการกระจัด
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 2.2
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ความเร็วขณะหนึ่ง (Instantaneous Velocity and Speed)}
+
+บ่อยครั้งเราต้องการทราบความเร็วของอนุภาค ณ ช่วงเวลาใดเวลาหนึ่ง
+ไม่ใช่ค่าเฉลี่ยตลอดช่วงเวลา
+ตัวอย่างเช่น เราอยากรู้ว่ารถวิ่งเร็วแค่ไหน ณ วินาทีนั้น ไม่ใช่เฉลี่ยตลอดการเดินทาง
+
+แนวคิดนี้เกิดขึ้นในปลายศตวรรษที่ 17 พร้อมกับการประดิษฐ์แคลคูลัส
+โดยการหาขีดจำกัดของ $\Delta x / \Delta t$ เมื่อ $\Delta t$ เข้าใกล้ศูนย์
+
+\begin{definebox}[ความเร็วขณะหนึ่ง (Instantaneous Velocity)]
+\textbf{ความเร็วขณะหนึ่ง} $v_x$ คือขีดจำกัดของอัตราส่วน $\Delta x/\Delta t$
+เมื่อช่วงเวลา $\Delta t$ เข้าใกล้ศูนย์:
+\begin{equation}
+  v_x \equiv \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt}
+  \label{eq:inst_vel}
+\end{equation}
+ในสัญกรณ์แคลคูลัส ขีดจำกัดนี้คือ \textbf{อนุพันธ์} (derivative)
+ของตำแหน่ง $x$ เทียบกับเวลา $t$
+\end{definebox}
+
+\subsection*{ความหมายทางเรขาคณิต}
+
+จากกราฟ $x$-$t$ เลื่อนจุด B เข้าใกล้จุด A ทีละน้อย
+เส้นตรงที่ลากผ่านสองจุดจะชันขึ้นเรื่อยๆ
+และเมื่อสองจุดเกือบทับกัน เส้นนั้นจะกลายเป็น
+\textbf{เส้นสัมผัส (tangent line)} ที่จุด A พอดี
+
+\begin{keybox}
+\textbf{ความเร็วขณะหนึ่ง = ความชันของเส้นสัมผัสกราฟ $x$-$t$ ณ จุดนั้น}
+\end{keybox}
+
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.8cm, height=5.5cm,
+  xlabel={$t$ (s)},
+  ylabel={$x$ (m)},
+  xmin=-0.5, xmax=12,
+  ymin=25, ymax=58,
+  xtick={0,2,4,6,8,10},
+  ytick={25,30,35,40,45,50,55},
+  grid=both,
+  grid style={line width=0.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+  clip=false,
+]
+  \addplot[thick, color=primaryblue, domain=0:12, samples=60] {30 + 4.4*x - 0.22*x^2};
+  \addplot[dashed, thick, color=gray!70, domain=0:11] {30 + 2.2*x};
+  \addplot[only marks, mark=*, mark size=2.5pt, color=primaryblue]
+    coordinates {(0,30)(10,52)};
+  \node[left, font=\small\bfseries] at (axis cs:0,30) {A};
+  \node[above, font=\small\bfseries] at (axis cs:10,52) {B};
+  % Delta annotations
+  \draw[<->, thick, color=examplegold]
+    (axis cs:10.8,30) -- (axis cs:10.8,52)
+    node[midway, right, font=\scriptsize] {$\Delta x$};
+  \draw[<->, thick, color=examplegold]
+    (axis cs:0,27) -- (axis cs:10,27)
+    node[midway, below, font=\scriptsize] {$\Delta t$};
+  \node[font=\scriptsize, color=gray, rotate=22] at (axis cs:6,43) {เส้น AB};
+\end{axis}
+\end{tikzpicture}
+
+\small (ก) \ $\bar{v}_x$ = ความชันเส้น AB
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.8cm, height=5.5cm,
+  xlabel={$t$ (s)},
+  ylabel={$x$ (m)},
+  xmin=-0.5, xmax=12,
+  ymin=25, ymax=60,
+  xtick={0,2,4,6,8,10},
+  ytick={25,30,35,40,45,50,55,60},
+  grid=both,
+  grid style={line width=0.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+  clip=false,
+]
+  \addplot[thick, color=primaryblue, domain=0:12, samples=60] {30 + 4.4*x - 0.22*x^2};
+  \addplot[very thick, color=examplegold, domain=-0.3:7.5] {30 + 4.4*x};
+  \addplot[only marks, mark=*, mark size=2.5pt, color=primaryblue]
+    coordinates {(0,30)};
+  \node[left, font=\small\bfseries] at (axis cs:0,30) {A};
+  \node[right, font=\small, color=examplegold] at (axis cs:4,50) {เส้นสัมผัส ณ A};
+\end{axis}
+\end{tikzpicture}
+
+\small (ข) \ $v_x$ = ความชันเส้นสัมผัส ณ A
+\end{minipage}
+
+เมื่อ $v_x > 0$ — กราฟ $x$-$t$ มีความชันบวก อนุภาคเคลื่อนที่ไปทางบวก
+
+เมื่อ $v_x < 0$ — กราฟ $x$-$t$ มีความชันลบ อนุภาคเคลื่อนที่ไปทางลบ
+
+เมื่อ $v_x = 0$ — กราฟ $x$-$t$ มีความชันเป็นศูนย์ อนุภาคหยุดชั่วขณะ (เช่น จุด B)
+
+\subsection*{อัตราเร็วขณะหนึ่ง (Instantaneous Speed)}
+
+\begin{definebox}[อัตราเร็วขณะหนึ่ง (Instantaneous Speed)]
+\textbf{อัตราเร็วขณะหนึ่ง} คือ\textbf{ขนาด}ของความเร็วขณะหนึ่ง:
+\[
+  \text{อัตราเร็วขณะหนึ่ง} = |v_x|
+\]
+เป็นปริมาณสเกลาร์ มีค่าเป็นบวกเสมอ ไม่มีทิศทาง
+\end{definebox}
+
+\begin{pitfallbox}[ความเร็วขณะหนึ่ง vs อัตราเร็วขณะหนึ่ง]
+ขนาดของ\textbf{ความเร็วขณะหนึ่ง} = \textbf{อัตราเร็วขณะหนึ่ง} เสมอ
+
+แต่ขนาดของ\textbf{ความเร็วเฉลี่ย} $\neq$ \textbf{อัตราเร็วเฉลี่ย} (ยกเว้นไม่มีการวนกลับ)
+\end{pitfallbox}
+
+จากนี้ไป เมื่อพูดว่า ``ความเร็ว'' หมายถึงความเร็วขณะหนึ่งเสมอ
+ถ้าต้องการหมายถึงค่าเฉลี่ยจะระบุคำว่า ``เฉลี่ย'' ไว้ด้วยเสมอ
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[2.3 \ \ ความเร็วเฉลี่ยและความเร็วขณะหนึ่ง]
+อนุภาคเคลื่อนที่ตามแนวแกน $x$ โดยมีตำแหน่งเป็นฟังก์ชันเวลา:
+\[
+  x = -4t + 2t^2 \quad \text{(}x \text{ หน่วย m, } t \text{ หน่วย s)}
+\]
+\textbf{(A)} หาการกระจัดในช่วง $t = 0$ ถึง $t = 1\ \text{s}$
+และในช่วง $t = 1\ \text{s}$ ถึง $t = 3\ \text{s}$
+
+\textbf{(B)} หาความเร็วเฉลี่ยในสองช่วงเวลานั้น
+
+\textbf{(C)} หาความเร็วขณะหนึ่งที่ $t = 2.5\ \text{s}$
+
+\begin{solutionbox}
+\textbf{(A) การกระจัด}
+
+ช่วง $t = 0 \to 1\ \text{s}$: \quad
+$x_A = -4(0) + 2(0)^2 = 0\ \text{m}$,\quad $x_B = -4(1) + 2(1)^2 = -2\ \text{m}$
+\[
+  \Delta x_{A \to B} = -2 - 0 = \boxed{-2\ \text{m}}
+\]
+
+ช่วง $t = 1 \to 3\ \text{s}$: \quad
+$x_B = -2\ \text{m}$,\quad $x_D = -4(3) + 2(3)^2 = 6\ \text{m}$
+\[
+  \Delta x_{B \to D} = 6 - (-2) = \boxed{+8\ \text{m}}
+\]
+
+\medskip
+\textbf{(B) ความเร็วเฉลี่ย}
+\[
+  \bar{v}_{A \to B} = \frac{-2\ \text{m}}{1\ \text{s}} = \boxed{-2\ \text{m/s}}
+  \qquad
+  \bar{v}_{B \to D} = \frac{8\ \text{m}}{2\ \text{s}} = \boxed{+4\ \text{m/s}}
+\]
+
+\medskip
+\textbf{(C) ความเร็วขณะหนึ่งที่ $t = 2.5\ \text{s}$}
+
+หา $v_x$ โดยใช้นิยาม (หรืออนุพันธ์):
+\[
+  v_x = \frac{dx}{dt} = \frac{d}{dt}(-4t + 2t^2) = -4 + 4t
+\]
+แทน $t = 2.5\ \text{s}$:
+\[
+  v_x = -4 + 4(2.5) = \boxed{+6\ \text{m/s}}
+\]
+
+ค่าบวก หมายความว่าอนุภาคกำลังเคลื่อนที่ไปทาง\textbf{บวก} ณ เวลานั้น
+\end{solutionbox}
+
+\medskip
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=9cm, height=5.5cm,
+  xlabel={$t$ (s)},
+  ylabel={$x$ (m)},
+  xmin=-0.2, xmax=3.5,
+  ymin=-3.2, ymax=7,
+  xtick={0,0.5,1,1.5,2,2.5,3},
+  ytick={-2,0,2,4,6},
+  grid=both,
+  grid style={line width=0.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=center,
+  axis line style={->},
+  clip=false,
+]
+  % curve: x = -4t + 2t²
+  \addplot[thick, color=primaryblue, domain=0:3.1, samples=60] {-4*x + 2*x^2};
+  % key points
+  \addplot[only marks, mark=*, mark size=2.5pt, color=primaryblue]
+    coordinates {(0,0)(1,-2)(3,6)};
+  \node[above right, font=\small\bfseries] at (axis cs:0,0) {A};
+  \node[below right, font=\small]          at (axis cs:1,-2) {ต่ำสุด};
+  \node[right,       font=\small\bfseries] at (axis cs:3,6)  {D};
+  % tangent at t=2.5: slope = -4+4(2.5)=6, x(2.5)=2.5
+  % tangent line: x = 2.5 + 6*(t-2.5) = 6t - 12.5
+  \addplot[thick, color=examplegold, domain=1.5:3.1] {6*x - 12.5};
+  \addplot[only marks, mark=*, mark size=3pt, color=examplegold]
+    coordinates {(2.5,2.5)};
+  \node[above left, font=\small, color=examplegold] at (axis cs:2.5,2.5) {$t=2.5$ s};
+  \node[right, font=\small, color=examplegold] at (axis cs:3.1,6.1) {$v_x=+6$ m/s};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 2.3
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{การเคลื่อนที่ด้วยความเร็วคงตัว}
+
+\subsection*{แบบจำลองการวิเคราะห์ (Analysis Model)}
+
+ในการแก้โจทย์ฟิสิกส์ มีสถานการณ์บางอย่างที่เกิดซ้ำๆ บ่อยครั้ง
+เราเรียกสถานการณ์เหล่านี้ว่า \textbf{แบบจำลองการวิเคราะห์} (Analysis Model)
+
+แนวคิดคือ เมื่อพบโจทย์ใหม่ ให้ถามตัวเองว่า
+``สถานการณ์นี้เหมือนกับแบบจำลองไหนที่เคยแก้มาแล้ว?''
+เมื่อระบุได้ก็ใช้สมการของแบบจำลองนั้นได้เลย
+แทนที่จะต้องหาสมการใหม่ทุกครั้ง
+
+ในบทนี้เราจะพบแบบจำลองสำคัญสองตัวแรก:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+  \toprule
+  \textbf{แบบจำลอง} & \textbf{เงื่อนไข} & \textbf{สมการหลัก} \\
+  \midrule
+  อนุภาคความเร็วคงตัว & $v_x = $ คงที่ & $x_f = x_i + v_x t$ \\
+  อนุภาคความเร็วคงตัว (เส้นโค้ง) & $v = $ คงที่ & $v = d/\Delta t$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection*{อนุภาคที่มีความเร็วคงตัว}
+
+ถ้าความเร็วของอนุภาคคงที่ตลอด ความเร็วขณะหนึ่งจะเท่ากับความเร็วเฉลี่ยเสมอ
+นั่นคือ $v_x = \bar{v}_x$ ดังนั้นจากสมการ \ref{eq:avg_vel}:
+
+\begin{definebox}[สมการความเร็วคงตัว]
+\textbf{ความเร็ว} (เมื่อ $v_x$ คงที่):
+\begin{equation}
+  v_x = \frac{\Delta x}{\Delta t}
+  \label{eq:const_vel}
+\end{equation}
+
+\textbf{ตำแหน่งเป็นฟังก์ชันเวลา} (เมื่อ $v_x$ คงที่):
+\begin{equation}
+  x_f = x_i + v_x\, t
+  \label{eq:pos_const_vel}
+\end{equation}
+โดยที่ $x_i$ = ตำแหน่งเริ่มต้น ณ เวลา $t = 0$
+\end{definebox}
+
+สมการ \ref{eq:pos_const_vel} บอกว่าตำแหน่งของอนุภาค
+คือผลรวมของตำแหน่งเริ่มต้น $x_i$ กับการกระจัด $v_x t$ ที่เกิดขึ้นในเวลา $t$
+
+\textbf{กราฟ $x$-$t$:} เป็นเส้นตรง ความชันของเส้นคือ $v_x$
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=8cm, height=5.5cm,
+  xlabel={$t$},
+  ylabel={$x$},
+  xmin=0, xmax=5,
+  ymin=0, ymax=7,
+  xtick=\empty, ytick={1.5},
+  yticklabels={$x_i$},
+  grid=none,
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+]
+  \addplot[thick, color=primaryblue, domain=0:4.5] {1.5 + 1.1*x};
+  % slope annotation
+  \draw[dashed, color=examplegold] (axis cs:1,2.6) -- (axis cs:3,2.6) -- (axis cs:3,4.8);
+  \node[font=\small, color=examplegold] at (axis cs:2,2.3) {$\Delta t$};
+  \node[font=\small, color=examplegold] at (axis cs:3.5,3.7) {$\Delta x$};
+  \node[font=\small, color=primaryblue] at (axis cs:4,5.8)
+    {slope $= v_x$};
+  \node[font=\small] at (axis cs:0.15,1.2) {$x_i$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{อนุภาคที่มีอัตราเร็วคงตัว (เส้นทางโค้ง)}
+
+กรณีที่อนุภาคเคลื่อนที่ด้วยอัตราเร็วคงตัวตามเส้นทางโค้ง (ไม่ใช่เส้นตรง)
+ใช้แบบจำลอง \textbf{อนุภาคอัตราเร็วคงตัว}:
+
+\begin{definebox}[อัตราเร็วคงตัว (Constant Speed)]
+\begin{equation}
+  v = \frac{d}{\Delta t}
+  \label{eq:const_speed}
+\end{equation}
+โดย $d$ คือระยะทางตามเส้นทาง และ $v$ คืออัตราเร็วคงตัว
+\end{definebox}
+
+\begin{examplebox}[2.4 \ \ นักวิ่งและแบบจำลองอนุภาค]
+นักวิ่งวิ่งด้วยอัตราเร็วคงตัว นักวิทยาศาสตร์จับเวลาตั้งแต่ผ่านจุดเริ่มต้น
+จนกระทั่งวิ่งผ่านไปอีก 20 m ได้เวลา 4.0 s
+
+\textbf{(A)} ความเร็วของนักวิ่งเป็นเท่าใด?
+
+\textbf{(B)} ถ้านักวิ่งวิ่งต่อไป ตำแหน่งของเขาที่ $t = 10\ \text{s}$ คือที่ใด?
+
+\begin{solutionbox}
+จำลองนักวิ่งเป็น\textbf{อนุภาคที่มีความเร็วคงตัว}
+กำหนด $x_i = 0$ ที่จุดเริ่มจับเวลา
+
+\medskip
+\textbf{(A)} ใช้สมการ \ref{eq:const_vel}:
+\[
+  v_x = \frac{\Delta x}{\Delta t} = \frac{20\ \text{m}}{4.0\ \text{s}} = \boxed{5.0\ \text{m/s}}
+\]
+
+\medskip
+\textbf{(B)} ใช้สมการ \ref{eq:pos_const_vel}:
+\[
+  x_f = x_i + v_x t = 0 + (5.0\ \text{m/s})(10\ \text{s}) = \boxed{50\ \text{m}}
+\]
+
+ค่า 50 m มากกว่า 20 m (ตำแหน่งที่หยุดจับเวลา) มากกว่าสองเท่า
+ซึ่งสมเหตุสมผล เพราะ 10 s ก็มากกว่า 4.0 s มากกว่าสองเท่าเช่นกัน
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 2.4
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{ความเร่ง (Acceleration)}
+
+เมื่อความเร็วของอนุภาคเปลี่ยนแปลงตามเวลา เราบอกว่าอนุภาคนั้นมี\textbf{ความเร่ง}
+ตัวอย่างเช่น ขนาดของความเร็วรถเพิ่มขึ้นเมื่อเหยียบคันเร่ง
+และลดลงเมื่อเหยียบเบรก
+
+\subsection*{ความเร่งเฉลี่ย (Average Acceleration)}
+
+\begin{definebox}[ความเร่งเฉลี่ย (Average Acceleration)]
+\textbf{ความเร่งเฉลี่ย} $\bar{a}_x$ ของอนุภาคคือการเปลี่ยนแปลงความเร็ว
+หารด้วยช่วงเวลาที่ใช้:
+\begin{equation}
+  \bar{a}_x \equiv \frac{\Delta v_x}{\Delta t} = \frac{v_{xf} - v_{xi}}{t_f - t_i}
+  \label{eq:avg_acc}
+\end{equation}
+มีหน่วย SI คือ \textbf{m/s\textsuperscript{2}} (เมตรต่อวินาทีกำลังสอง)
+\end{definebox}
+
+หน่วย m/s$^2$ อ่านได้ว่า ``เมตรต่อวินาที ต่อวินาที''
+หมายความว่าความเร็วเปลี่ยนไป X m/s ในทุกๆ 1 วินาที
+
+\subsection*{ความเร่งขณะหนึ่ง (Instantaneous Acceleration)}
+
+\begin{definebox}[ความเร่งขณะหนึ่ง (Instantaneous Acceleration)]
+\textbf{ความเร่งขณะหนึ่ง} $a_x$ คือขีดจำกัดของ $\Delta v_x/\Delta t$
+เมื่อ $\Delta t \to 0$:
+\begin{equation}
+  a_x \equiv \lim_{\Delta t \to 0} \frac{\Delta v_x}{\Delta t}
+           = \frac{dv_x}{dt}
+           = \frac{d^2x}{dt^2}
+  \label{eq:inst_acc}
+\end{equation}
+ความเร่งขณะหนึ่งคือ\textbf{อนุพันธ์อันดับสอง}ของตำแหน่งเทียบกับเวลา
+\end{definebox}
+
+เช่นเดียวกับความเร็ว ความเร่งขณะหนึ่งหาได้จาก
+\textbf{ความชันของเส้นสัมผัสกราฟ $v_x$-$t$} ณ จุดนั้น
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=9cm, height=5.5cm,
+  xlabel={$t$ (s)},
+  ylabel={$v_x$ (m/s)},
+  xmin=0, xmax=4.5,
+  ymin=-35, ymax=45,
+  xtick={0,1,2,3,4},
+  ytick={-30,-20,-10,0,10,20,30,40},
+  grid=both,
+  grid style={line width=0.25pt, draw=gray!25},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+]
+  % vx = 40 - 5t^2  (from Example 2.6)
+  \addplot[thick, color=primaryblue, domain=0:4.2, samples=60] {40 - 5*x^2};
+  % Points A (t=0, v=40) and B (t=2, v=20)
+  \addplot[only marks, mark=*, mark size=2.5pt, color=primaryblue]
+    coordinates {(0,40)(2,20)};
+  \node[right, font=\small\bfseries] at (axis cs:0,40) {A};
+  \node[right, font=\small\bfseries] at (axis cs:2,20) {B};
+  % secant line A to B (slope = -10)
+  \addplot[dashed, thick, color=gray, domain=0:2.5] {40 - 10*x};
+  % tangent at B (slope = -20)
+  \addplot[very thick, color=examplegold, domain=0.8:3.2] {60 - 20*x};
+  \node[font=\small, color=gray]        at (axis cs:1.5,31) {เส้นตรง A-B};
+  \node[font=\small, color=examplegold] at (axis cs:3.3,8)  {เส้นสัมผัส ณ B};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{เครื่องหมายของความเร่ง}
+
+ความสัมพันธ์ระหว่างเครื่องหมายของความเร็วและความเร่ง:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{ccc}
+  \toprule
+  \textbf{$v_x$} & \textbf{$a_x$} & \textbf{ผลที่เกิด} \\
+  \midrule
+  บวก & บวก & อนุภาคเร็วขึ้น \\
+  ลบ  & ลบ  & อนุภาคเร็วขึ้น (ทางลบ) \\
+  บวก & ลบ  & อนุภาคช้าลง \\
+  ลบ  & บวก & อนุภาคช้าลง \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{pitfallbox}[ความเร่งลบ $\neq$ ช้าลงเสมอไป]
+ถ้า $a_x$ และ $v_x$ มีเครื่องหมาย\textbf{เดียวกัน} → อนุภาค\textbf{เร็วขึ้น}
+
+ถ้า $a_x$ และ $v_x$ มีเครื่องหมาย\textbf{ตรงข้าม} → อนุภาค\textbf{ช้าลง}
+
+ดังนั้น ``ความเร่งลบ'' ไม่ได้แปลว่าช้าลงเสมอไป
+ขึ้นอยู่กับทิศทางของความเร็วด้วย
+\end{pitfallbox}
+
+\subsection*{ความสัมพันธ์ระหว่างกราฟ $x$-$t$, $v_x$-$t$, $a_x$-$t$}
+
+กราฟทั้งสามเชื่อมกันด้วยการหาอนุพันธ์:
+ความชันของ $x$-$t$ คือ $v_x$, และความชันของ $v_x$-$t$ คือ $a_x$
+
+ตัวอย่างต่อไปนี้แสดงวัตถุที่เร่งด้วย $a_x = +4\ \text{m/s}^2$ ในช่วงแรก
+แล้วเปลี่ยนเป็น $a_x = -2\ \text{m/s}^2$ ในช่วงหลัง:
+
+\begin{center}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={
+    group size=1 by 3,
+    vertical sep=0.6cm,
+  },
+  width=9cm, height=3.6cm,
+  xmin=0, xmax=4.5,
+  xtick={0,1,2,3,4},
+  grid=both,
+  grid style={line width=0.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+  enlargelimits=false,
+  clip=false,
+]
+
+%% ── กราฟ x-t ────────────────────────────────────────────────────────────
+% phase 1 (0≤t≤2): x = 2t²
+% phase 2 (2≤t≤4): x = 8 + 8(t-2) - (t-2)²
+\nextgroupplot[
+  ylabel={$x$ (m)},
+  ymin=0, ymax=22,
+  ytick={0,5,10,15,20},
+]
+  \addplot[thick, color=primaryblue, domain=0:2, samples=40] {2*x^2};
+  \addplot[thick, color=primaryblue, domain=2:4, samples=40] {8 + 8*(x-2) - (x-2)^2};
+  % annotation: slope = v
+  \node[font=\footnotesize, color=gray, right] at (axis cs:0.6,6)
+    {ความชัน $= v_x$};
+
+%% ── กราฟ v-t ────────────────────────────────────────────────────────────
+% phase 1: v = 4t  (0≤t≤2)
+% phase 2: v = 8 - 2(t-2) = 12-2t  (2≤t≤4)
+\nextgroupplot[
+  ylabel={$v_x$ (m/s)},
+  ymin=0, ymax=11,
+  ytick={0,2,4,6,8,10},
+]
+  \addplot[thick, color=primaryblue, domain=0:2, samples=10] {4*x};
+  \addplot[thick, color=primaryblue, domain=2:4, samples=10] {12 - 2*x};
+  % kink at t=2
+  \addplot[only marks, mark=*, mark size=2pt, color=primaryblue]
+    coordinates {(2,8)};
+  % annotation
+  \node[font=\footnotesize, color=gray, right] at (axis cs:0.3,9)
+    {ความชัน $= a_x$};
+  % slope labels
+  \node[font=\footnotesize, color=red!60!black] at (axis cs:0.8,2)
+    {ชัน $+4$};
+  \node[font=\footnotesize, color=red!60!black] at (axis cs:3.2,6)
+    {ชัน $-2$};
+
+%% ── กราฟ a-t ────────────────────────────────────────────────────────────
+% phase 1: a = +4 (0≤t≤2)
+% phase 2: a = -2 (2≤t≤4)
+\nextgroupplot[
+  ylabel={$a_x$ (m/s$^2$)},
+  xlabel={$t$ (s)},
+  ymin=-4, ymax=6,
+  ytick={-4,-2,0,2,4},
+]
+  \addplot[thick, color=primaryblue, domain=0:2, samples=2] {4};
+  \addplot[thick, color=primaryblue, domain=2:4, samples=2] {-2};
+  % discontinuity markers
+  \addplot[only marks, mark=o, mark size=2.5pt, color=primaryblue]
+    coordinates {(2,4)};
+  \addplot[only marks, mark=*, mark size=2pt, color=primaryblue]
+    coordinates {(2,-2)};
+  % zero line
+  \addplot[thin, dashed, color=gray, domain=0:4.5] {0};
+
+\end{groupplot}
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}
+\textbf{อ่านกราฟ:}
+ช่วง $0$–$2\ \text{s}$: $a_x > 0$ → กราฟ $v_x$-$t$ ชันขึ้น → กราฟ $x$-$t$ โค้งขึ้นเร็ว
+
+ช่วง $2$–$4\ \text{s}$: $a_x < 0$ → กราฟ $v_x$-$t$ ชันลง → กราฟ $x$-$t$ โค้งขึ้นช้า
+
+ทั้งที่ $v_x > 0$ ตลอด วัตถุยังเคลื่อนที่ไปทางบวก แต่ช้าลง
+\end{keybox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[2.5 \ \ (Conceptual) \ ความสัมพันธ์เชิงกราฟระหว่าง $x$, $v_x$, และ $a_x$]
+กราฟ $x$-$t$ ของอนุภาคที่เคลื่อนที่ตามแนวแกน $x$ แสดงในรูปด้านล่าง
+จงวาดกราฟ $v_x$-$t$ และ $a_x$-$t$ ที่สอดคล้องกัน
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=9cm, height=4cm,
+  xlabel={$t$ (s)},
+  ylabel={$x$ (m)},
+  xmin=0, xmax=4.3,
+  ymin=1.6, ymax=3.7,
+  xtick={0,1,2,3,4},
+  ytick={2,2.5,3,3.5},
+  grid=both,
+  grid style={line width=0.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+  clip=false,
+]
+  \addplot[thick, color=primaryblue, domain=0:4, samples=80]
+    {(1/3)*x^3 - 2*x^2 + 3*x + 2};
+  \addplot[only marks, mark=*, mark size=2.5pt, color=primaryblue]
+    coordinates {(1, 3.333)(3, 2.0)};
+  \node[above, font=\scriptsize] at (axis cs:1, 3.333) {จุด A};
+  \node[below, font=\scriptsize] at (axis cs:3, 2.0)   {จุด B};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+\textbf{หาลักษณะกราฟ $v_x$-$t$:} ความชันของ $x$-$t$ ณ แต่ละช่วงเวลา
+
+\begin{itemize}[itemsep=1pt]
+  \item ช่วง $t = 0 \to 1$: $x$ เพิ่มขึ้น → ความชันบวก → $v_x > 0$, ลดลงเรื่อยๆ
+  \item ณ จุด A ($t=1$): $x$ สูงสุด → ความชันเป็นศูนย์ → $v_x = 0$
+  \item ช่วง $t = 1 \to 3$: $x$ ลดลง → ความชันลบ → $v_x < 0$
+  \item ณ จุด B ($t=3$): $x$ ต่ำสุด → ความชันเป็นศูนย์ → $v_x = 0$
+  \item ช่วง $t > 3$: $x$ เพิ่มขึ้น → ความชันบวก → $v_x > 0$
+\end{itemize}
+
+\textbf{หาลักษณะกราฟ $a_x$-$t$:} ความชันของ $v_x$-$t$
+
+\begin{itemize}[itemsep=1pt]
+  \item ช่วง $t = 0 \to 2$: $v_x$ ลดลง → $a_x < 0$
+  \item ณ $t=2$: $v_x$ ต่ำสุด → ความชันเป็นศูนย์ → $a_x = 0$ (จุดหักเหของ $x$-$t$)
+  \item ช่วง $t > 2$: $v_x$ เพิ่มขึ้น → $a_x > 0$
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 3, vertical sep=0.45cm},
+  width=9cm, height=3.0cm,
+  xmin=0, xmax=4.3,
+  xtick={0,1,2,3,4},
+  grid=both,
+  grid style={line width=0.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+  clip=false,
+]
+\nextgroupplot[ylabel={$x$ (m)}, ymin=1.6, ymax=3.7, ytick={2,2.5,3,3.5}]
+  \addplot[thick, color=primaryblue, domain=0:4, samples=80]
+    {(1/3)*x^3 - 2*x^2 + 3*x + 2};
+  \addplot[only marks, mark=*, mark size=2pt, color=examplegold]
+    coordinates {(1,3.333)(3,2.0)};
+  \node[font=\scriptsize, color=examplegold] at (axis cs:0.5,3.5) {A};
+  \node[font=\scriptsize, color=examplegold] at (axis cs:3.5,1.9) {B};
+\nextgroupplot[ylabel={$v_x$ (m/s)}, ymin=-1.5, ymax=3.5, ytick={-1,0,1,2,3}]
+  \addplot[thick, color=primaryblue, domain=0:4, samples=60] {x^2 - 4*x + 3};
+  \addplot[thin, dashed, color=gray, domain=0:4.2] {0};
+  \addplot[only marks, mark=*, mark size=2pt, color=examplegold]
+    coordinates {(1,0)(3,0)};
+  \node[font=\scriptsize, color=gray, right] at (axis cs:0.05,2.5) {$v_x>0$};
+  \node[font=\scriptsize, color=gray] at (axis cs:2,-0.9) {$v_x<0$};
+\nextgroupplot[ylabel={$a_x$ (m/s$^2$)}, xlabel={$t$ (s)},
+  ymin=-4.5, ymax=4.5, ytick={-4,-2,0,2,4}]
+  \addplot[thick, color=primaryblue, domain=0:4, samples=10] {2*x - 4};
+  \addplot[thin, dashed, color=gray, domain=0:4.2] {0};
+  \addplot[only marks, mark=*, mark size=2pt, color=examplegold]
+    coordinates {(2,0)};
+  \node[font=\scriptsize, color=gray] at (axis cs:0.8,-2.5) {$a_x<0$};
+  \node[font=\scriptsize, color=gray] at (axis cs:3.3,2.5)  {$a_x>0$};
+\end{groupplot}
+\end{tikzpicture}
+\end{center}
+\end{solutionbox}
+\end{examplebox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[2.6 \ \ ความเร่งเฉลี่ยและความเร่งขณะหนึ่ง]
+อนุภาคเคลื่อนที่ตามแนวแกน $x$ โดยมีความเร็ว:
+\[
+  v_x = 40 - 5t^2 \quad \text{(m/s)}
+\]
+
+\textbf{(A)} หาความเร่งเฉลี่ยในช่วง $t = 0$ ถึง $t = 2.0\ \text{s}$
+
+\textbf{(B)} หาความเร่งขณะหนึ่งที่ $t = 2.0\ \text{s}$
+
+\begin{solutionbox}
+\textbf{(A) ความเร่งเฉลี่ย}
+
+หาความเร็วที่ $t_A = 0$ และ $t_B = 2.0\ \text{s}$:
+\[
+  v_{xA} = 40 - 5(0)^2 = +40\ \text{m/s}
+  \qquad
+  v_{xB} = 40 - 5(2.0)^2 = +20\ \text{m/s}
+\]
+\[
+  \bar{a}_x = \frac{v_{xB} - v_{xA}}{t_B - t_A}
+            = \frac{20 - 40}{2.0 - 0}
+            = \boxed{-10\ \text{m/s}^2}
+\]
+ความเร่งเฉลี่ยติดลบ — ความเร็วลดลงในช่วงนี้
+
+\medskip
+\textbf{(B) ความเร่งขณะหนึ่ง}
+
+หา $a_x$ โดยใช้อนุพันธ์:
+\[
+  a_x = \frac{dv_x}{dt} = \frac{d}{dt}(40 - 5t^2) = -10t
+\]
+แทน $t = 2.0\ \text{s}$:
+\[
+  a_x = -10(2.0) = \boxed{-20\ \text{m/s}^2}
+\]
+
+ความเร่งขณะหนึ่ง ($-20$ m/s$^2$) ต่างจากความเร่งเฉลี่ย ($-10$ m/s$^2$)
+เพราะความเร่งของอนุภาคนี้ไม่คงที่ — เปลี่ยนแปลงตามเวลา
+\end{solutionbox}
+
+\medskip
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=9cm, height=5.5cm,
+  xlabel={$t$ (s)},
+  ylabel={$v_x$ (m/s)},
+  xmin=-0.1, xmax=3.0,
+  ymin=-5, ymax=44,
+  xtick={0,0.5,1,1.5,2,2.5},
+  ytick={0,10,20,30,40},
+  grid=both,
+  grid style={line width=0.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+  clip=false,
+]
+  % curve: vx = 40 - 5t²  (zero at t=√8≈2.83)
+  \addplot[thick, color=primaryblue, domain=0:2.83, samples=60] {40 - 5*x^2};
+  % points A(0,40) and B(2,20)
+  \addplot[only marks, mark=*, mark size=2.5pt, color=primaryblue]
+    coordinates {(0,40)(2,20)};
+  \node[right, font=\small\bfseries] at (axis cs:0.05,40) {A};
+  \node[above right, font=\small\bfseries] at (axis cs:2,20) {B};
+  % secant A→B: slope=-10
+  \addplot[dashed, thick, color=gray!60, domain=0:2.3] {40 - 10*x};
+  \node[font=\scriptsize, color=gray] at (axis cs:0.7,27) {เส้น AB};
+  \node[font=\scriptsize, color=gray] at (axis cs:0.7,24) {(ชัน $=-10$ m/s$^2$)};
+  % tangent at B(2,20): ax=-20, line: vx=60-20t
+  \addplot[very thick, color=examplegold, domain=0.8:2.85] {60 - 20*x};
+  \node[font=\scriptsize, color=examplegold] at (axis cs:1.4,38) {เส้นสัมผัส ณ B};
+  \node[font=\scriptsize, color=examplegold] at (axis cs:1.4,35) {(ชัน $=-20$ m/s$^2$)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 2.5
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{ไดอะแกรมการเคลื่อนที่ (Motion Diagrams)}
+
+\textbf{ไดอะแกรมการเคลื่อนที่} คือภาพแสดงตำแหน่งของอนุภาคในช่วงเวลาที่เท่ากัน
+คล้ายกับภาพถ่ายสโตรโบสโคปิกที่เปิดแฟลชเป็นจังหวะสม่ำเสมอ
+ทำให้เห็นรูปแบบการเปลี่ยนแปลงความเร็วได้ชัดเจน
+
+\subsection*{สามกรณีพื้นฐาน}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, thick]
+
+% ── กรณีที่ 1: ความเร็วคงตัว ──────────────────────────────────────────────
+\node[left, font=\small\bfseries] at (-0.3, 5.5) {(1)};
+\node[right, font=\small] at (10.2, 5.5) {$a_x = 0$};
+\foreach \x in {0,2,4,6,8,10}{
+  \fill[primaryblue] (\x, 5.5) circle (4pt);
+}
+\foreach \x in {0,2,4,6,8}{
+  \draw[->, color=primaryblue] (\x+0.12, 5.5) -- (\x+1.4, 5.5);
+}
+
+% ── กรณีที่ 2: เร่งขึ้น (speeding up) ────────────────────────────────────
+\node[left, font=\small\bfseries] at (-0.3, 3.5) {(2)};
+\node[right, font=\small] at (10.2, 3.5) {$a_x > 0$};
+\foreach \x/\lbl in {0/0, 0.8/1, 2.0/2, 3.6/3, 5.6/4, 8.0/5, 10.8/6}{
+  \fill[primaryblue] (\x, 3.5) circle (4pt);
+}
+% velocity arrows (growing)
+\draw[->, color=primaryblue] (0.12,3.5)  -- (0.55,3.5);
+\draw[->, color=primaryblue] (0.92,3.5)  -- (1.55,3.5);
+\draw[->, color=primaryblue] (2.12,3.5)  -- (2.95,3.5);
+\draw[->, color=primaryblue] (3.72,3.5)  -- (4.75,3.5);
+\draw[->, color=primaryblue] (5.72,3.5)  -- (6.95,3.5);
+% acceleration arrow below
+\draw[->, thick, color=red!70!black] (3.0,3.0) -- (5.0,3.0)
+  node[midway, below, font=\small, color=red!70!black] {$\vec{a}$};
+
+% ── กรณีที่ 3: ช้าลง (slowing down) ──────────────────────────────────────
+\node[left, font=\small\bfseries] at (-0.3, 1.5) {(3)};
+\node[right, font=\small] at (10.2, 1.5) {$a_x < 0$};
+\foreach \x in {0, 2.8, 5.2, 7.2, 8.8, 10.0}{
+  \fill[primaryblue] (\x, 1.5) circle (4pt);
+}
+% velocity arrows (shrinking)
+\draw[->, color=primaryblue] (0.12,1.5)  -- (1.55,1.5);
+\draw[->, color=primaryblue] (2.92,1.5)  -- (4.05,1.5);
+\draw[->, color=primaryblue] (5.32,1.5)  -- (6.05,1.5);
+\draw[->, color=primaryblue] (7.32,1.5)  -- (7.85,1.5);
+\draw[->, color=primaryblue] (8.92,1.5)  -- (9.25,1.5);
+% acceleration arrow (opposite direction)
+\draw[->, thick, color=red!70!black] (6.5,1.0) -- (4.5,1.0)
+  node[midway, below, font=\small, color=red!70!black] {$\vec{a}$};
+
+% ── labels ───────────────────────────────────────────────────────────────
+\node[right, font=\footnotesize\itshape, text width=5cm] at (-0.3, 5.1)
+  {จุดห่างเท่ากัน → ความเร็วคงตัว};
+\node[right, font=\footnotesize\itshape, text width=5cm] at (-0.3, 3.1)
+  {จุดห่างมากขึ้น → ความเร็วเพิ่มขึ้น};
+\node[right, font=\footnotesize\itshape, text width=5cm] at (-0.3, 1.1)
+  {จุดห่างน้อยลง → ความเร็วลดลง};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}
+จากไดอะแกรมสังเกตได้ว่า:
+\begin{itemize}
+  \item ลูกศรความเร็ว $\vec{v}$ มีทิศเดียวกับการเคลื่อนที่
+  \item ลูกศรความเร่ง $\vec{a}$ ชี้ในทิศที่ความเร็ว\textbf{เพิ่มขึ้น}
+  \item ถ้า $\vec{v}$ และ $\vec{a}$ ชี้ทิศเดียวกัน → เร็วขึ้น;
+        ตรงข้ามกัน → ช้าลง
+\end{itemize}
+\end{keybox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 2.6
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{อนุภาคภายใต้ความเร่งคงตัว (Particle Under Constant Acceleration)}
+
+กรณีพิเศษที่สำคัญมากในฟิสิกส์คือเมื่อ $a_x = \text{ค่าคงตัว}$
+สามารถหาความสัมพันธ์ระหว่าง ตำแหน่ง ความเร็ว และเวลา ได้จากการอินทิเกรต
+
+\subsection*{การหาสมการจลนศาสตร์}
+
+เริ่มจาก $a_x = dv_x/dt = \text{ค่าคงตัว}$ อินทิเกรตทั้งสองข้าง:
+\[
+  \int_{v_{xi}}^{v_{xf}} dv_x = \int_0^t a_x\, dt
+  \quad \Rightarrow \quad
+  v_{xf} - v_{xi} = a_x t
+\]
+
+จากนั้นอินทิเกรต $v_x = dx/dt$ อีกครั้ง:
+\[
+  \int_{x_i}^{x_f} dx = \int_0^t (v_{xi} + a_x t)\, dt
+  \quad \Rightarrow \quad
+  x_f - x_i = v_{xi}t + \tfrac{1}{2}a_x t^2
+\]
+
+\subsection*{สมการจลนศาสตร์ (ใช้ได้เฉพาะเมื่อ $a_x = \text{ค่าคงตัว}$)}
+
+\begin{definebox}[สมการจลนศาสตร์]
+\renewcommand{\arraystretch}{2.0}
+\begin{tabular}{@{}lll@{}}
+  \textbf{สมการ} & \textbf{นิพจน์} & \textbf{ตัวแปรที่ไม่มี} \\[2pt]
+  \hline\\[-8pt]
+  (2.9)  & $v_{xf} = v_{xi} + a_x t$
+         & $x$ \\[4pt]
+  (2.10) & $x_f = x_i + \dfrac{1}{2}(v_{xi}+v_{xf})\,t$
+         & $a_x$ \\[4pt]
+  (2.11) & $x_f = x_i + v_{xi}\,t + \dfrac{1}{2}a_x t^2$
+         & $v_{xf}$ \\[4pt]
+  (2.12) & $v_{xf}^2 = v_{xi}^2 + 2a_x(x_f - x_i)$
+         & $t$ \\[4pt]
+  (2.13) & $x_f = x_i + v_{xf}\,t - \dfrac{1}{2}a_x t^2$
+         & $v_{xi}$ \\
+\end{tabular}
+\end{definebox}
+
+\begin{pitfallbox}[สมการเหล่านี้ใช้ได้เฉพาะ $a_x = \text{ค่าคงตัว}$ เท่านั้น]
+ถ้าความเร่งเปลี่ยนแปลงตามเวลา ต้องใช้อนุพันธ์/อินทิเกรลโดยตรง
+ห้ามนำสมการเหล่านี้ไปใช้กับกรณีความเร่งไม่คงตัว
+\end{pitfallbox}
+
+\subsection*{วิธีเลือกสมการ}
+
+กำหนดสิ่งที่โจทย์ให้มาและสิ่งที่ต้องหา จากนั้นเลือกสมการที่
+\textbf{มีทุกตัวที่รู้} และ\textbf{มีตัวที่ต้องหา} โดยไม่ต้องมีตัวที่ไม่รู้:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{ccccc}
+  \toprule
+  & $v_{xf}$ & $a_x$ & $t$ & $x_f - x_i$ \\
+  \midrule
+  (2.9)  & \checkmark & \checkmark & \checkmark & \\
+  (2.10) & \checkmark &            & \checkmark & \checkmark \\
+  (2.11) &            & \checkmark & \checkmark & \checkmark \\
+  (2.12) & \checkmark & \checkmark &            & \checkmark \\
+  (2.13) &            & \checkmark & \checkmark & \checkmark \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{กราฟแบบจำลอง}
+
+กราฟทั้งสามสำหรับ $a_x = \text{คงตัว}$
+(ค่าตัวอย่าง: $v_{xi} = 5\ \text{m/s},\ a_x = 2\ \text{m/s}^2,\ x_i = 0$):
+
+\begin{center}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 3, vertical sep=0.5cm},
+  width=9cm, height=3.4cm,
+  xmin=0, xmax=3.5,
+  xtick={0,0.5,1,1.5,2,2.5,3},
+  grid=both,
+  grid style={line width=0.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+  clip=false,
+]
+
+%% ── x-t ───────────────────────────────────────────────────────────────────
+\nextgroupplot[
+  ylabel={$x$ (m)},
+  ymin=0, ymax=26,
+  ytick={0,5,10,15,20,25},
+]
+  \addplot[thick, color=primaryblue, domain=0:3, samples=60] {5*x + x^2};
+  % tangent at t=1.5 showing slope = vx
+  \addplot[thick, color=examplegold, domain=0.7:2.3] {8*x - 4};
+  \node[font=\footnotesize, color=examplegold, right] at (axis cs:0.1,22)
+    {ความชัน $= v_x$};
+
+%% ── v-t ───────────────────────────────────────────────────────────────────
+\nextgroupplot[
+  ylabel={$v_x$ (m/s)},
+  ymin=0, ymax=13,
+  ytick={0,2,4,6,8,10,12},
+]
+  \addplot[thick, color=primaryblue, domain=0:3, samples=10] {5 + 2*x};
+  % slope triangle
+  \draw[<->, thick, color=examplegold]
+    (axis cs:1,7) -- (axis cs:2,7)
+    node[midway, below, font=\scriptsize] {$\Delta t$};
+  \draw[<->, thick, color=examplegold]
+    (axis cs:2,7) -- (axis cs:2,9)
+    node[midway, right, font=\scriptsize] {$\Delta v_x$};
+  \node[font=\footnotesize, color=examplegold, right] at (axis cs:0.1,11)
+    {ความชัน $= a_x$};
+
+%% ── a-t ───────────────────────────────────────────────────────────────────
+\nextgroupplot[
+  ylabel={$a_x$ (m/s$^2$)},
+  xlabel={$t$ (s)},
+  ymin=0, ymax=4,
+  ytick={0,1,2,3,4},
+]
+  \addplot[thick, color=primaryblue, domain=0:3, samples=2] {2};
+  \node[font=\footnotesize, color=primaryblue, right] at (axis cs:0.1,2.4)
+    {$a_x = \text{คงตัว}$};
+
+\end{groupplot}
+\end{tikzpicture}
+\end{center}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[2.7 \ \ รถยนต์เบรก]
+รถยนต์แล่นด้วยความเร็ว $v_{xi} = 30.0\ \text{m/s}$ แล้วเบรกด้วยความเร่งคงตัว
+$a_x = -5.00\ \text{m/s}^2$ จงหา
+
+\textbf{(A)} ความเร็วของรถที่เวลา $t = 3.00\ \text{s}$ หลังเบรก
+
+\textbf{(B)} ระยะทางที่รถแล่นก่อนหยุด
+
+\begin{solutionbox}
+\textbf{(A)} ใช้สมการ (2.9) ซึ่งไม่มี $x$:
+\[
+  v_{xf} = v_{xi} + a_x t = 30.0 + (-5.00)(3.00) = \boxed{15.0\ \text{m/s}}
+\]
+
+\medskip
+\textbf{(B)} รถหยุดเมื่อ $v_{xf} = 0$ ใช้สมการ (2.12) ซึ่งไม่มี $t$:
+\[
+  v_{xf}^2 = v_{xi}^2 + 2a_x(x_f - x_i)
+\]
+\[
+  0 = (30.0)^2 + 2(-5.00)(x_f - x_i)
+\]
+\[
+  x_f - x_i = \frac{-(30.0)^2}{2(-5.00)} = \boxed{90.0\ \text{m}}
+\]
+\end{solutionbox}
+\end{examplebox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[2.8 \ \ เครื่องบินวิ่งขึ้น]
+เครื่องบินต้องการความเร็ว $v_{xf} = 80.0\ \text{m/s}$ ก่อนยกตัวขึ้น
+ความเร่งบนรันเวย์คือ $a_x = 3.20\ \text{m/s}^2$ จงหาความยาวรันเวย์ขั้นต่ำ
+(กำหนด $v_{xi} = 0$)
+
+\begin{solutionbox}
+ไม่มี $t$ ใช้สมการ (2.12):
+\[
+  v_{xf}^2 = v_{xi}^2 + 2a_x(x_f - x_i)
+\]
+\[
+  (80.0)^2 = 0 + 2(3.20)(x_f - x_i)
+\]
+\[
+  x_f - x_i = \frac{6400}{6.40} = \boxed{1.00 \times 10^3\ \text{m} = 1.00\ \text{km}}
+\]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 2.7
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{วัตถุตกอิสระ (Freely Falling Objects)}
+
+\textbf{การตกอิสระ} คือการเคลื่อนที่ของวัตถุที่มีเฉพาะแรงโน้มถ่วงกระทำ
+(ไม่มีแรงต้านอากาศ) กาลิเลโอค้นพบว่าวัตถุทุกชิ้น
+ไม่ว่าจะหนักหรือเบา ตกด้วยความเร่งเดียวกัน
+
+\begin{definebox}[ความเร่งโน้มถ่วง (Gravitational Acceleration)]
+ใกล้ผิวโลก วัตถุทุกชิ้นตกด้วยความเร่งคงตัว $g$ ในแนวดิ่งลง:
+\[
+  g = 9.80\ \text{m/s}^2
+\]
+ถ้ากำหนดแกน $y$ ชี้ขึ้น ความเร่งของวัตถุตกอิสระคือ:
+\[
+  a_y = -g = -9.80\ \text{m/s}^2
+\]
+\end{definebox}
+
+สมการจลนศาสตร์ในหัวข้อ 2.6 ยังใช้ได้ เพียงแต่แทน $a_x \to a_y = -g$
+และแทนการกระจัด $x \to y$:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{สมการทั่วไป} & \textbf{กรณีตกอิสระ} \\
+  \midrule
+  $v_{xf} = v_{xi} + a_x t$ & $v_{yf} = v_{yi} - g t$ \\[4pt]
+  $y_f = y_i + v_{yi}\,t + \dfrac{1}{2}a_y t^2$ & $y_f = y_i + v_{yi}\,t - \dfrac{1}{2}g t^2$ \\[4pt]
+  $v_{xf}^2 = v_{xi}^2 + 2a_x \Delta x$ & $v_{yf}^2 = v_{yi}^2 - 2g\,\Delta y$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.4cm}
+
+กราฟด้านล่างแสดง\textbf{ตำแหน่ง $y$} และ\textbf{ความเร็ว $v_y$} เทียบกับเวลาสำหรับลูกบอลที่ขว้างขึ้นด้วย $v_{yi} = 20.0$ m/s
+(ค่าเดียวกับตัวอย่าง 2.9):
+
+\begin{center}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 2, vertical sep=0.35cm},
+  width=9cm, height=3.5cm,
+  xmin=0, xmax=4.5,
+  xtick={0,1,2,3,4},
+  grid=both,
+  grid style={line width=0.2pt, draw=gray!20},
+  tick label style={font=\small},
+  label style={font=\small},
+  axis lines=left,
+  clip=false,
+]
+
+\nextgroupplot[
+  ylabel={$y$ (m)},
+  ymin=-3, ymax=26,
+  ytick={0,5,10,15,20},
+]
+  % y(t) = 20t - 4.9t²  (v_yi=20, g=9.8)
+  \addplot[thick, color=primaryblue, domain=0:4.08, samples=80] {20*x - 4.9*x^2};
+  \addplot[only marks, mark=*, mark size=2pt, color=examplegold]
+    coordinates {(0,0)(2.04,20.4)(4.08,0)};
+  \draw[dashed, gray!60, thin] (axis cs:2.04,0) -- (axis cs:2.04,20.4);
+  \node[above, font=\scriptsize, color=examplegold] at (axis cs:2.04,20.4) {$y_{\max}=20.4$ m};
+  \node[font=\scriptsize, color=gray!70] at (axis cs:0.85,13) {ขึ้น};
+  \node[font=\scriptsize, color=gray!70] at (axis cs:3.25,13) {ลง};
+
+\nextgroupplot[
+  ylabel={$v_y$ (m/s)},
+  xlabel={$t$ (s)},
+  ymin=-22, ymax=24,
+  ytick={-20,-10,0,10,20},
+]
+  % v_y(t) = 20 - 9.8t  (linear)
+  \addplot[thick, color=primaryblue, domain=0:4.08, samples=10] {20 - 9.8*x};
+  \addplot[thin, dashed, color=gray!50, domain=0:4.5] {0};
+  \addplot[only marks, mark=*, mark size=2pt, color=examplegold]
+    coordinates {(0,20)(2.04,0)(4.08,-20)};
+  \draw[dashed, gray!60, thin] (axis cs:2.04,-22) -- (axis cs:2.04,0);
+  \node[right, font=\scriptsize, color=examplegold] at (axis cs:2.1,2.5) {$v_y=0$};
+  \node[right, font=\scriptsize, color=primaryblue!70] at (axis cs:2.8,-13) {ความชัน $= -g$};
+
+\end{groupplot}
+\end{tikzpicture}
+
+{\small\color{gray} กราฟ $y$-$t$ (บน) และ $v_y$-$t$ (ล่าง) ของลูกบอลตกอิสระ — สังเกตว่า $v_y$ ลดลงสม่ำเสมอตลอดเวลา}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{pitfallbox}[ที่จุดสูงสุด $v_y = 0$ แต่ $a_y \neq 0$]
+เมื่อขว้างวัตถุขึ้นไป ณ จุดสูงสุด ความเร็วชั่วขณะเป็นศูนย์ ($v_y = 0$)
+แต่ความเร่งยังคงเป็น $a_y = -9.80\ \text{m/s}^2$ อยู่ตลอดเวลา
+วัตถุยังคง ``เร่ง'' ลงแม้กำลัง ``หยุด'' ชั่วขณะ
+\end{pitfallbox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[2.9 \ \ ขว้างลูกบอลขึ้นไป]
+ขว้างลูกบอลขึ้นในแนวดิ่งด้วยความเร็วต้น $v_{yi} = 20.0\ \text{m/s}$
+จากตำแหน่ง $y_i = 0$
+
+\textbf{(A)} หาความสูงสูงสุด
+
+\textbf{(B)} หาเวลาทั้งหมดที่ลูกบอลอยู่ในอากาศก่อนกลับสู่จุดเริ่มต้น
+
+\textbf{(C)} หาตำแหน่งและความเร็วที่ $t = 5.00\ \text{s}$
+
+\begin{solutionbox}
+\textbf{(A) ความสูงสูงสุด} (ใช้ $v_{yf} = 0$ และสมการไม่มี $t$):
+\[
+  v_{yf}^2 = v_{yi}^2 - 2g\,\Delta y
+  \quad \Rightarrow \quad
+  0 = (20.0)^2 - 2(9.80)\,y_{\max}
+\]
+\[
+  y_{\max} = \frac{400}{19.6} = \boxed{20.4\ \text{m}}
+\]
+
+\medskip
+\textbf{(B) เวลาในอากาศ} (ลูกบอลกลับมา $y_f = 0$):
+\[
+  0 = v_{yi}\,t - \tfrac{1}{2}g t^2
+  = t\!\left(v_{yi} - \tfrac{1}{2}g t\right)
+\]
+ตัดคำตอบ $t = 0$ (จุดเริ่มต้น) ออก:
+\[
+  t = \frac{2v_{yi}}{g} = \frac{2(20.0)}{9.80} = \boxed{4.08\ \text{s}}
+\]
+
+\medskip
+\textbf{(C) ที่ $t = 5.00\ \text{s}$}
+
+ตำแหน่ง:
+\[
+  y = v_{yi}\,t - \tfrac{1}{2}g t^2
+  = (20.0)(5.00) - \tfrac{1}{2}(9.80)(5.00)^2
+  = 100 - 122.5 = \boxed{-22.5\ \text{m}}
+\]
+ความเร็ว:
+\[
+  v_{yf} = v_{yi} - g t = 20.0 - (9.80)(5.00) = \boxed{-29.0\ \text{m/s}}
+\]
+$y < 0$ หมายความว่าลูกบอลอยู่ต่ำกว่าจุดขว้างแล้ว
+(ตกลงถึงพื้นก่อน $t = 5.00\ \text{s}$ ถ้าพื้นอยู่ที่ $y = 0$)
+\end{solutionbox}
+\end{examplebox}
+
+\begin{keybox}
+\textbf{สรุปบทที่ 2}
+\begin{itemize}
+  \item ตำแหน่ง → ความเร็ว → ความเร่ง: แต่ละขั้นคืออนุพันธ์เทียบกับเวลา
+  \item ความเร่งคงตัว: ใช้สมการจลนศาสตร์ (2.9)–(2.13) เลือกตามตัวแปรที่รู้
+  \item ตกอิสระ: ใช้สมการเดิม แทน $a_y = -9.80\ \text{m/s}^2$
+  \item เครื่องหมาย ($+/-$) คือทิศทาง ไม่ใช่ขนาด — ต้องกำหนดแกนก่อนเสมอ
+\end{itemize}
+\end{keybox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 2.8
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{สมการจลนศาสตร์จากแคลคูลัส (Kinematic Equations Derived from Calculus)}
+
+สมการในหัวข้อ 2.6 ใช้ได้เฉพาะเมื่อ $a_x$ \textbf{คงตัว}
+ในกรณีที่ความเร่งเปลี่ยนแปลงตามเวลา เราต้องหาความเร็วและตำแหน่ง
+โดยการอินทิเกรตโดยตรงจากนิยาม
+
+\subsection*{การอินทิเกรตจากนิยาม}
+
+เนื่องจาก $a_x = dv_x/dt$ เราได้:
+\[
+  dv_x = a_x\, dt
+  \quad \Longrightarrow \quad
+  \int_{v_{xi}}^{v_{xf}} dv_x = \int_{t_i}^{t_f} a_x\, dt
+\]
+
+\begin{definebox}[ความเร็วและตำแหน่งจากการอินทิเกรต]
+\begin{equation}
+  v_{xf} = v_{xi} + \int_{t_i}^{t_f} a_x\, dt
+  \label{eq:int_v}
+\end{equation}
+
+เนื่องจาก $v_x = dx/dt$ จึงได้ตำแหน่งโดยอินทิเกรตความเร็วอีกครั้ง:
+\begin{equation}
+  x_f = x_i + \int_{t_i}^{t_f} v_x\, dt
+  \label{eq:int_x}
+\end{equation}
+
+เมื่อ $a_x = \text{คงตัว}$: สมการทั้งสองคืนค่าสมการ (2.9) และ (2.11) ตามลำดับ
+\end{definebox}
+
+\textbf{ขั้นตอน:}
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item อินทิเกรต $a_x(t)$ เพื่อหา $v_x(t)$ — ใช้ $v_{xi}$ หาค่าคงที่
+  \item อินทิเกรต $v_x(t)$ เพื่อหา $x(t)$ — ใช้ $x_i$ หาค่าคงที่
+\end{enumerate}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[2.10 \ \ ความเร่งไม่คงตัว]
+อนุภาคมีความเร่ง $a_x = 6t\ \text{m/s}^2$
+กำหนดว่าที่ $t = 0$: ความเร็ว $v_{xi} = 2\ \text{m/s}$ และตำแหน่ง $x_i = 0$
+
+\textbf{(A)} หา $v_x$ เป็นฟังก์ชันของ $t$
+
+\textbf{(B)} หา $x$ เป็นฟังก์ชันของ $t$
+
+\textbf{(C)} หาตำแหน่งและความเร็วที่ $t = 2.0\ \text{s}$
+
+\begin{solutionbox}
+\textbf{(A) ความเร็ว} — อินทิเกรต $a_x$ ครั้งที่ 1:
+\[
+  v_x = v_{xi} + \int_0^t 6t'\, dt'
+      = 2 + \Bigl[3t'^2\Bigr]_0^t
+      = \boxed{(2 + 3t^2)\ \text{m/s}}
+\]
+
+\medskip
+\textbf{(B) ตำแหน่ง} — อินทิเกรต $v_x$ ครั้งที่ 2:
+\[
+  x = x_i + \int_0^t (2 + 3t'^2)\, dt'
+    = 0 + \Bigl[2t' + t'^3\Bigr]_0^t
+    = \boxed{(2t + t^3)\ \text{m}}
+\]
+
+\medskip
+\textbf{(C) ที่ $t = 2.0\ \text{s}$:}
+\[
+  v_x = 2 + 3(2.0)^2 = 2 + 12 = \boxed{14\ \text{m/s}}
+  \qquad
+  x = 2(2.0) + (2.0)^3 = 4 + 8 = \boxed{12\ \text{m}}
+\]
+
+\textbf{ข้อสังเกต:} ถ้าใช้สมการ (2.9)–(2.13) กับ $a_x = 6t$ จะได้คำตอบ\textbf{ผิด}
+เพราะ $a_x$ ไม่คงตัว — ต้องอินทิเกรตโดยตรงเท่านั้น
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  ส่วนที่ 2 — แบบฝึกหัดในคลาส
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}\\[0.6em]
+  {\fontsize{18}{24}\selectfont\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\\[0.3em]
+  {\normalsize\color{gray} In-Class Exercises}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}
+\end{center}
+\vspace{0.4cm}
+
+\vspace{0.5cm}
+
+\begin{exercisebox}[E2.1 — ตำแหน่งและความเร็วคงตัว]
+รถยนต์แล่นตามถนนตรง ที่ $t = 0$ อยู่ที่ตำแหน่ง $x_i = -15.0$ m และแล่นด้วยความเร็วคงตัว $v_x = +5.00$ m/s
+
+\textbf{(ก)} เขียนสมการตำแหน่ง $x(t)$ ของรถ
+
+\textbf{(ข)} หาตำแหน่งของรถที่ $t = 4.00$ s
+
+\textbf{(ค)} รถถึงตำแหน่ง $x = 30.0$ m เมื่อ $t$ เท่าใด?
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E2.2 — ความเร็วขณะหนึ่ง]
+ตำแหน่งของอนุภาคคือ $x = (3.00t^2 - 2.00t + 1.00)$ m โดย $t$ มีหน่วย s
+
+\textbf{(ก)} หาสูตรความเร็วขณะหนึ่ง $v_x(t)$
+
+\textbf{(ข)} หา $v_x$ ที่ $t = 1.00$ s, \ $t = 2.00$ s และ $t = 3.00$ s
+
+\textbf{(ค)} อนุภาคหยุดชั่วขณะ ($v_x = 0$) เมื่อ $t$ เท่าใด?
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E2.3 — ความเร่งเฉลี่ย]
+ความเร็วของรถไฟเพิ่มจาก $v_i = 25.0$ m/s เป็น $v_f = 35.0$ m/s ในเวลา $\Delta t = 4.00$ s ด้วยความเร่งคงตัว
+
+\textbf{(ก)} หาความเร่งคงตัวนั้น
+
+\textbf{(ข)} หาระยะทางที่รถไฟวิ่งใน $\Delta t = 4.00$ s นั้น
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E2.4 — สมการจลนศาสตร์]
+เครื่องบินเร่งตัวจากหยุดบนรันเวย์ด้วยความเร่งคงตัว $a = 3.20$ m/s$^2$ โดยต้องมีความเร็ว $v = 60.0$ m/s ก่อนยกตัวขึ้น
+
+\textbf{(ก)} หาระยะรันเวย์ขั้นต่ำที่จำเป็น
+
+\textbf{(ข)} หาเวลาที่ใช้วิ่งบนรันเวย์
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E2.5 — ตกอิสระ (ตกลง)]
+วัตถุถูกปล่อยตกอิสระจากหน้าผาสูง $H = 80.0$ m เหนือพื้น (ไม่มีแรงต้านอากาศ)
+
+\textbf{(ก)} หาเวลาที่ใช้ตกถึงพื้น
+
+\textbf{(ข)} หาความเร็วก่อนกระทบพื้น
+
+\textbf{(ค)} หาความเร็วเมื่อวัตถุตกผ่านระดับความสูง $y = 40.0$ m (ครึ่งทาง)
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E2.6 — ตกอิสระ (โยนขึ้น)]
+ขว้างก้อนหินขึ้นในแนวดิ่งจากพื้นด้วยความเร็วต้น $v_{yi} = 20.0$ m/s (ค่าเดียวกับตัวอย่าง 2.9)
+
+\textbf{(ก)} หาตำแหน่ง $y$ และความเร็ว $v_y$ ที่ $t = 1.00$ s, \ $2.00$ s, \ $3.00$ s และ $4.00$ s
+
+\textbf{(ข)} หาความสูงสูงสุดและเวลาที่ใช้ถึงจุดสูงสุด
+
+\textbf{(ค)} หาเวลาที่หินกลับถึงพื้น
+\end{exercisebox}
+\scratch
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  ส่วนที่ 3 — โจทย์บ้าน
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}\\[0.6em]
+  {\fontsize{18}{24}\selectfont\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\\[0.3em]
+  {\normalsize\color{gray} Homework Problems}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}
+\end{center}
+\vspace{0.4cm}
+
+\vspace{0.5cm}
+
+\begin{problembox}[P2.1 — การเคลื่อนที่ 3 ช่วง]
+รถยนต์เร่งตัวจากหยุดด้วยความเร่ง $a_1 = 3.50$ m/s$^2$ เป็นเวลา 8.00 s จากนั้นแล่นด้วยความเร็วคงตัวอีก 15.0 s ก่อนเบรกด้วยความเร่ง $a_3 = -7.00$ m/s$^2$ จนหยุดสนิท จงหาระยะทางทั้งหมดที่รถวิ่ง
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P2.2 — ตกอิสระ: หาความสูง]
+หินก้อนหนึ่งตกอิสระจากหน้าผา และมีความเร็วก่อนกระทบพื้น $v_f = 40.0$ m/s จงหาความสูงของหน้าผาและเวลาที่ใช้ตก
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P2.3 — สองรถ ไล่ตาม]
+รถคันที่ 1 ออกเดินทางจากจุด A ด้วยความเร็วคงตัว 80.0 km/h รถคันที่ 2 ออกจากจุดเดียวกัน 2.00 h ต่อมา ด้วยความเร็วคงตัว 100 km/h
+
+\textbf{(ก)} รถที่ 2 ไล่ทันรถที่ 1 หลังจากรถที่ 1 ออกเดินทางนานเท่าใด?
+
+\textbf{(ข)} ระยะทางจากจุด A ณ เวลาที่รถสองคันพบกัน
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P2.4 — รถตำรวจไล่จับ]
+รถตำรวจหยุดอยู่ข้างถนน รถเร็วผ่านมาด้วยความเร็ว 30.0 m/s ณ $t = 0$ รถตำรวจเร่งทันทีด้วยความเร่งคงตัว $a = 3.00$ m/s$^2$
+
+\textbf{(ก)} หาเวลาที่รถตำรวจไล่ทันรถเร็ว
+
+\textbf{(ข)} หาความเร็วของรถตำรวจ ณ เวลาที่ไล่ทัน
+
+\textbf{(ค)} หาระยะห่างจากจุดเริ่มต้น ณ เวลาที่รถสองคันพบกัน
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P2.5 — โยนขึ้นจากหน้าต่าง]
+ขว้างก้อนหินขึ้นในแนวดิ่งจากหน้าต่างซึ่งอยู่สูง 12.0 m เหนือพื้น ด้วยความเร็วต้น $v_{yi} = 8.00$ m/s ขึ้น (ไม่มีแรงต้านอากาศ)
+
+\textbf{(ก)} หาความสูงสูงสุดจากพื้น
+
+\textbf{(ข)} หาเวลาที่หินถึงพื้น
+
+\textbf{(ค)} หาความเร็วก่อนกระทบพื้น
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P2.6 — หินสองก้อนพบกัน]
+ทิ้งหินก้อนแรกจากยอดหอสูง 50.0 m ตกอิสระ หลังจาก 1.00 s ต่อมา ขว้างหินก้อนที่สองจากพื้นขึ้นไปในแนวดิ่งด้วยความเร็ว 30.0 m/s ทั้งสองก้อนพบกันที่ความสูงเท่าใดจากพื้น และเมื่อเวลาใด (นับจากตอนที่ก้อนแรกถูกทิ้ง)?
+\end{problembox}
+\scratch[8]
+
+\vspace{0.7cm}
+
+\begin{center}
+  \textcolor{primaryblue}{\rule{0.5\linewidth}{0.8pt}}\\[0.4em]
+  {\small\bfseries\color{primaryblue} เฉลยตัวเลข (Numerical Answers)}\\[0.4em]
+  \textcolor{primaryblue}{\rule{0.5\linewidth}{0.8pt}}
+\end{center}
+
+\vspace{0.4cm}
+
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}p{1.3cm}p{4cm}p{9.5cm}@{}}
+  \toprule
+  \textbf{โจทย์} & \textbf{หัวข้อ} & \textbf{คำตอบ} \\
+  \midrule
+  P2.1 & 3 ช่วงการเคลื่อนที่ & ระยะทางรวม $= 588$ m \\
+  P2.2 & ตกอิสระ & $H = 81.6$ m,\quad $t = 4.08$ s \\
+  P2.3 & สองรถ & (ก) $t = 10.0$ h นับจากรถ 1 ออก;\quad (ข) $x = 800$ km \\
+  P2.4 & รถตำรวจ & (ก) $t = 20.0$ s;\quad (ข) $v = 60.0$ m/s;\quad (ค) $x = 600$ m \\
+  P2.5 & โยนขึ้น & (ก) $y_{\max} = 15.3$ m;\quad (ข) $t = 2.58$ s;\quad (ค) $v = 17.3$ m/s \\
+  P2.6 & หินสองก้อน & $y \approx 27.7$ m เมื่อ $t \approx 2.13$ s หลังก้อนแรกถูกทิ้ง \\
+  \bottomrule
+\end{tabular}
+
+\end{document}

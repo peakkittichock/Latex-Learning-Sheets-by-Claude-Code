@@ -1,0 +1,324 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 19 — อุณหภูมิ}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{19.\arabic{equation}}
+\renewcommand{\thesection}{19.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 19}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries อุณหภูมิ}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Temperature}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{19.1} & อุณหภูมิและกฎข้อศูนย์ของเทอร์โมไดนามิกส์ \\[4pt]
+      \textbf{19.2} & เทอร์โมมิเตอร์และสเกลเซลเซียส \\[4pt]
+      \textbf{19.3} & เทอร์โมมิเตอร์แก๊สและสเกลอุณหภูมิสัมบูรณ์ \\[4pt]
+      \textbf{19.4} & การขยายตัวทางความร้อน \\[4pt]
+      \textbf{19.5} & แบบจำลองแมคโครสโคปิกของแก๊สอุดมคติ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้เริ่มต้นการศึกษา\textbf{เทอร์โมไดนามิกส์} — สาขาวิชาที่ว่าด้วยความร้อน อุณหภูมิ และพลังงาน
+หัวข้อสำคัญได้แก่ สเกลอุณหภูมิ การขยายตัวทางความร้อน และกฎของแก๊สอุดมคติ
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{อุณหภูมิและกฎข้อศูนย์ของเทอร์โมไดนามิกส์}
+
+\begin{definebox}[กฎข้อศูนย์ของเทอร์โมไดนามิกส์]
+ถ้าวัตถุ A และ B ต่างก็อยู่ในสมดุลทางความร้อนกับวัตถุ C
+แล้ว A และ B อยู่ในสมดุลทางความร้อนกัน
+
+กล่าวคือ: สองวัตถุที่อุณหภูมิเท่ากันจะอยู่ในสมดุลทางความร้อน
+กฎนี้เป็นพื้นฐานของการวัดอุณหภูมิ
+\end{definebox}
+
+\section{เทอร์โมมิเตอร์และสเกลเซลเซียส}
+
+\begin{definebox}[การแปลงสเกลอุณหภูมิ]
+\textbf{เซลเซียส $\leftrightarrow$ ฟาเรนไฮต์:}
+\[ T_F = \frac{9}{5}T_C + 32 \qquad T_C = \frac{5}{9}(T_F - 32) \]
+
+\textbf{เซลเซียส $\leftrightarrow$ เคลวิน:}
+\[ T = T_C + 273.15 \approx T_C + 273 \]
+จุดเยือกแข็งน้ำ: $0°$C $= 273.15$ K \quad จุดเดือดน้ำ: $100°$C $= 373.15$ K
+\end{definebox}
+
+\begin{examplebox}[19.1 — แปลงอุณหภูมิ]
+อุณหภูมิร่างกายปกติ $T_F = 98.6°$F
+จงแปลงเป็น $°$C และ K
+
+\begin{solutionbox}
+$T_C = \dfrac{5}{9}(98.6 - 32) = \dfrac{5}{9}(66.6) = \mathbf{37.0°\text{C}}$
+
+$T = 37.0 + 273 = \mathbf{310\ \text{K}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{เทอร์โมมิเตอร์แก๊สและสเกลอุณหภูมิสัมบูรณ์}
+
+\begin{definebox}[อุณหภูมิสัมบูรณ์และศูนย์สัมบูรณ์]
+สเกลเคลวิน (Kelvin) เป็นสเกลอุณหภูมิสัมบูรณ์ที่ศูนย์สัมบูรณ์คืออุณหภูมิต่ำสุดในธรรมชาติ
+$T = 0$ K $= -273.15°$C (ศูนย์สัมบูรณ์) — ไม่สามารถต่ำกว่านี้ได้
+
+เทอร์โมมิเตอร์แก๊สปริมาตรคงที่: ความดัน $P \propto T$ (เคลวิน)
+\end{definebox}
+
+\section{การขยายตัวทางความร้อน}
+
+\begin{definebox}[การขยายตัวเชิงเส้น ผิว และปริมาตร]
+\textbf{เชิงเส้น (Linear expansion):}
+\[ \Delta L = \alpha L_0 \Delta T \]
+
+\textbf{ผิว (Area expansion):}
+\[ \Delta A = 2\alpha A_0 \Delta T \]
+
+\textbf{ปริมาตร (Volume expansion):}
+\[ \Delta V = \beta V_0 \Delta T \quad \text{โดย } \beta \approx 3\alpha \text{ (ของแข็ง)} \]
+
+$\alpha$ = สัมประสิทธิ์การขยายตัวเชิงเส้น (1/K หรือ 1/°C)
+\end{definebox}
+
+\begin{keybox}
+\textbf{ค่า $\alpha$ ที่ควรจำ (ที่ 20°C):}
+อลูมิเนียม $24\times10^{-6}$ /K, เหล็ก $12\times10^{-6}$ /K, ทองแดง $17\times10^{-6}$ /K, แก้ว $8.5\times10^{-6}$ /K
+\end{keybox}
+
+\begin{examplebox}[19.2 — รางรถไฟขยายตัว]
+รางเหล็กยาว $L_0 = 30.0$ m ที่ $T_0 = 0°$C
+อุณหภูมิสูงสุดในฤดูร้อน $T = 40.0°$C
+$\alpha_{steel} = 12.0 \times 10^{-6}$ /°C
+จงหาการขยายตัว $\Delta L$
+
+\begin{solutionbox}
+\[ \Delta L = \alpha L_0 \Delta T = (12.0\times10^{-6})(30.0)(40.0 - 0) \]
+\[ \Delta L = (12.0\times10^{-6})(30.0)(40.0) = \mathbf{1.44\times10^{-2}\ \text{m} = 1.44\ \text{cm}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[19.3 — แผ่นทองแดงขยายตัว]
+แผ่นทองแดงพื้นที่ $A_0 = 2.00$ m$^2$ ที่ $T_0 = 20.0°$C
+ให้ความร้อนจนถึง $T = 120°$C ($\alpha_{Cu} = 17.0 \times 10^{-6}$ /°C)
+จงหา (a) $\Delta A$ (b) $\Delta V$ ถ้าหนา $d = 1.00$ cm
+
+\begin{solutionbox}
+$\Delta T = 100°$C
+
+(a) $\Delta A = 2\alpha A_0 \Delta T = 2(17.0\times10^{-6})(2.00)(100) = \mathbf{6.80\times10^{-3}\ \text{m}^2}$
+
+(b) $V_0 = A_0 d = 2.00 \times 0.0100 = 0.0200\ \text{m}^3$
+
+$\Delta V = 3\alpha V_0 \Delta T = 3(17.0\times10^{-6})(0.0200)(100) = \mathbf{1.02\times10^{-4}\ \text{m}^3}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{แบบจำลองแมคโครสโคปิกของแก๊สอุดมคติ}
+
+\begin{definebox}[กฎของแก๊สอุดมคติ]
+\[ PV = nRT \]
+$P$ = ความดัน (Pa), $V$ = ปริมาตร (m$^3$), $n$ = จำนวนโมล (mol)
+$R = 8.314$ J/(mol$\cdot$K) (ค่าคงที่แก๊ส), $T$ = อุณหภูมิ (K)
+
+หรือ: $PV = Nk_BT$ โดย $N$ = จำนวนโมเลกุล, $k_B = 1.381\times10^{-23}$ J/K
+
+\textbf{กระบวนการคงอุณหภูมิ:} $P_1V_1 = P_2V_2$ (กฎของบอยล์)
+
+\textbf{กระบวนการคงปริมาตร:} $P_1/T_1 = P_2/T_2$ (กฎของชาร์ล)
+\end{definebox}
+
+\begin{examplebox}[19.4 — แก๊สในลูกสูบ]
+แก๊สอุดมคติในลูกสูบ: $P_1 = 2.00$ atm, $V_1 = 4.00$ L, $T_1 = 300$ K
+ให้ความร้อนที่ความดันคงที่ถึง $T_2 = 450$ K
+จงหา $V_2$
+
+\begin{solutionbox}
+ที่ $P$ คงที่: $V_1/T_1 = V_2/T_2$ (กฎของชาร์ล)
+\[ V_2 = V_1\frac{T_2}{T_1} = 4.00 \times \frac{450}{300} = \mathbf{6.00\ \text{L}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[19.5 — หาจำนวนโมล]
+แก๊สในถัง: $P = 5.00$ atm $= 5.066\times10^5$ Pa, $V = 10.0$ L $= 0.0100$ m$^3$, $T = 300$ K
+จงหาจำนวนโมลของแก๊ส
+
+\begin{solutionbox}
+\[ n = \frac{PV}{RT} = \frac{(5.066\times10^5)(0.0100)}{(8.314)(300)} = \frac{5066}{2494} = \mathbf{2.03\ \text{mol}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[อุณหภูมิและแก๊ส]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ในสูตร $PV = nRT$ ต้องใช้ $T$ หน่วย\textbf{เคลวิน} เสมอ
+  \item $\Delta T$ ในหน่วยเซลเซียสเท่ากับ $\Delta T$ เคลวิน (แต่ $T$ ต่างกัน)
+  \item การขยายตัวทางความร้อน: รูในวัตถุก็\textbf{ขยายตัว}เช่นกัน ไม่หดตัว
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E19.1]
+จงแปลงอุณหภูมิต่อไปนี้:
+(a) $-40.0°$F เป็น °C และ K \quad (b) $212°$F เป็น °C และ K \quad (c) $20.0°$C เป็น K และ °F
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E19.2]
+สะพานเหล็กยาว $L_0 = 200$ m ที่ $T_0 = 0°$C ($\alpha = 12.0\times10^{-6}$ /°C)
+จงหาความยาวที่ $T = 35.0°$C และที่ $T = -20.0°$C
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E19.3]
+แก๊ส $n = 2.00$ mol, $T = 25.0°$C, $V = 10.0$ L
+จงหาความดัน (Pa และ atm)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E19.4]
+แก๊สในลูกสูบ: $P_1 = 1.00$ atm, $V_1 = 2.00$ L, $T_1 = 300$ K
+อัดตัวที่คงอุณหภูมิ ($T_2 = 300$ K) จนเหลือ $V_2 = 0.500$ L
+จงหา $P_2$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E19.5]
+ท่อทองแดงยาว $L_0 = 50.0$ m ($\alpha = 17.0\times10^{-6}$ /°C)
+อุณหภูมิเปลี่ยนจาก $15.0°$C เป็น $80.0°$C
+จงหาการขยายตัว $\Delta L$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E19.6]
+แก๊ออ็อกซิเจน $P_1 = 1.50$ atm, $V_1 = 3.00$ L, $T_1 = 20.0°$C
+ให้ความร้อนที่ความดันคงที่ถึง $T_2 = 120°$C
+จงหา $V_2$
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P19.1]
+ไม้บรรทัดอลูมิเนียม 30.0 cm ที่ $20.0°$C ($\alpha_{Al} = 24.0\times10^{-6}$ /°C)
+(a) จงหาความยาวที่ $100°$C
+(b) ถ้าต้องการให้ยาวอีก $1.00$ mm ต้องเพิ่มอุณหภูมิขึ้นอีกเท่าใด
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P19.2]
+ลูกบอลเหล็กรัศมี $r_0 = 5.00$ cm ($\alpha = 12.0\times10^{-6}$ /°C) ที่ $20.0°$C
+ต้องลดอุณหภูมิลงกี่ °C เพื่อให้รัศมีลดลง $0.100$ mm
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P19.3]
+ถังบรรจุแก๊สเฉื่อย $P_1 = 15.0$ atm, $T_1 = 25.0°$C
+นำไปวางในสภาพแวดล้อมที่ $T_2 = -10.0°$C (ถังแข็ง $V = $ คงที่)
+จงหา $P_2$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P19.4]
+ฟองอากาศที่ก้นทะเลลึก $h = 20.0$ m ($P = P_{atm} + \rho_{water}gh$)
+มีปริมาตร $V_1 = 1.00$ cm$^3$ ที่ $T_1 = 8.00°$C
+เมื่อลอยขึ้นสู่ผิวน้ำ $T_2 = 25.0°$C, $P_2 = 1.013\times10^5$ Pa
+จงหาปริมาตร $V_2$ ($\rho_{water} = 1025$ kg/m$^3$)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P19.5]
+ถังเหล็กทรงกระบอก ($\alpha = 12.0\times10^{-6}$ /°C) บรรจุน้ำ ($\beta = 2.07\times10^{-4}$ /°C)
+เต็มพอดีที่ $T_0 = 10.0°$C
+ให้ความร้อนถึง $T = 70.0°$C
+จงหาน้ำที่ล้นออก ($V_0 = 50.0$ L)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P19.6]
+อากาศในยางรถ $P_1 = 200$ kPa (gauge) ที่ $T_1 = 15.0°$C ($P_{atm} = 101$ kPa)
+หลังขับนาน 1 ชั่วโมง $T_2 = 45.0°$C (ปริมาตรยางคงที่)
+จงหาความดันสัมบูรณ์ $P_2$ และความดัน gauge ใหม่
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P19.1: (a) $L = 30.058$ cm \quad (b) $\Delta T = 1389°$C \\
+P19.2: $\Delta T = -556°$C (ลดลง 556°C) \\
+P19.3: $P_2 = 13.2$ atm \\
+P19.4: $P_1 = 1.013\times10^5 + 1025(9.80)(20.0) = 3.02\times10^5$ Pa; $V_2 \approx 2.99$ cm$^3$ \\
+P19.5: $\Delta V_{water} = \beta V_0\Delta T = 6.21\times10^{-4}$ m$^3$; $\Delta V_{tank} = 3\alpha V_0\Delta T = 1.08\times10^{-4}$ m$^3$; ล้นออก $\approx 0.513$ L \\
+P19.6: $P_{abs,1} = 301$ kPa; $P_{abs,2} = 332$ kPa; gauge $= 231$ kPa
+\end{tcolorbox}
+
+\end{document}

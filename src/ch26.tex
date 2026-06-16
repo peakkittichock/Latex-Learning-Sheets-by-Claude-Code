@@ -1,0 +1,349 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 26 — ตัวเก็บประจุและไดอิเล็กตริก}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{26.\arabic{equation}}
+\renewcommand{\thesection}{26.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 26}\\[0.5em]
+  {\fontsize{16}{22}\selectfont\bfseries ตัวเก็บประจุและไดอิเล็กตริก}\\[0.3em]
+  {\fontsize{12}{17}\selectfont\color{gray} Capacitance and Dielectrics}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{26.1} & ความจุไฟฟ้าและตัวเก็บประจุ \\[4pt]
+      \textbf{26.2} & ความจุของตัวเก็บประจุรูปแบบต่าง ๆ \\[4pt]
+      \textbf{26.3} & การต่อตัวเก็บประจุแบบขนานและแบบอนุกรม \\[4pt]
+      \textbf{26.4} & พลังงานที่สะสมในตัวเก็บประจุ \\[4pt]
+      \textbf{26.5} & ตัวเก็บประจุที่มีไดอิเล็กตริก \\[4pt]
+      \textbf{26.6} & ไดอิเล็กตริกและกฎเกาส์ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+ตัวเก็บประจุ (capacitor) เป็นอุปกรณ์พื้นฐานในวงจรไฟฟ้า ทำหน้าที่สะสมพลังงานในสนามไฟฟ้า
+ไดอิเล็กตริกช่วยเพิ่มความจุและใช้งานได้ปลอดภัยที่แรงดันสูงขึ้น
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{ความจุไฟฟ้าและตัวเก็บประจุ}
+
+\begin{definebox}[ความจุไฟฟ้า (Capacitance)]
+ตัวเก็บประจุประกอบด้วยตัวนำสองแผ่นที่มีประจุ $+Q$ และ $-Q$
+\textbf{ความจุไฟฟ้า:}
+\[ C \equiv \frac{Q}{|\Delta V|} \]
+หน่วย: ฟารัด (F) $=$ C/V; ในทางปฏิบัติมักใช้ $\mu$F, nF, pF
+
+ความจุขึ้นกับ\textbf{รูปทรง}เท่านั้น — ไม่ขึ้นกับ $Q$ หรือ $\Delta V$
+\end{definebox}
+
+\section{ความจุของตัวเก็บประจุรูปแบบต่าง ๆ}
+
+\begin{definebox}[ความจุของตัวเก็บประจุแบบต่าง ๆ]
+\textbf{แผ่นคู่ขนาน} (พื้นที่ $A$, ระยะ $d$):
+\[ C = \epsilon_0\frac{A}{d} \]
+
+\textbf{ทรงกระบอกร่วมศูนย์} (รัศมีใน $a$, รัศมีนอก $b$, ยาว $L$):
+\[ C = \frac{2\pi\epsilon_0 L}{\ln(b/a)} \]
+
+\textbf{ทรงกลมร่วมศูนย์} (รัศมีใน $a$, รัศมีนอก $b$):
+\[ C = 4\pi\epsilon_0\frac{ab}{b-a} \]
+
+\textbf{ทรงกลมโดดเดี่ยว} ($b \to \infty$): $C = 4\pi\epsilon_0 a$
+\end{definebox}
+
+\begin{examplebox}[26.1 — ตัวเก็บประจุแผ่นคู่ขนาน]
+แผ่นคู่ขนานพื้นที่ $A = 2.00\times10^{-4}$ m$^2$ ห่างกัน $d = 1.00$ mm $= 1.00\times10^{-3}$ m
+จงหา (a) ความจุ (b) ถ้าต่อกับ $\Delta V = 12.0$ V หาประจุและสนามไฟฟ้าระหว่างแผ่น
+
+\begin{solutionbox}
+(a) $C = \epsilon_0 A/d = (8.854\times10^{-12})(2.00\times10^{-4})/(1.00\times10^{-3}) = \mathbf{1.77\times10^{-12}\ \text{F} = 1.77\ \text{pF}}$
+
+(b) $Q = C|\Delta V| = (1.77\times10^{-12})(12.0) = \mathbf{2.12\times10^{-11}\ \text{C} = 21.2\ \text{pC}}$
+
+$E = |\Delta V|/d = 12.0/1.00\times10^{-3} = \mathbf{1.20\times10^4\ \text{N/C}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{การต่อตัวเก็บประจุแบบขนานและแบบอนุกรม}
+
+\begin{definebox}[การต่อตัวเก็บประจุ]
+\textbf{แบบขนาน} (parallel): $\Delta V$ เท่ากัน, $Q$ รวม
+\[ C_{eq} = C_1 + C_2 + \cdots + C_n \]
+
+\textbf{แบบอนุกรม} (series): $Q$ เท่ากัน, $\Delta V$ รวม
+\[ \frac{1}{C_{eq}} = \frac{1}{C_1} + \frac{1}{C_2} + \cdots + \frac{1}{C_n} \]
+
+สำหรับสองตัวอนุกรม: $C_{eq} = \dfrac{C_1 C_2}{C_1 + C_2}$
+\end{definebox}
+
+\begin{examplebox}[26.2 — วงจรตัวเก็บประจุผสม]
+$C_1 = 4.00\ \mu$F, $C_2 = 2.00\ \mu$F ต่อขนานกัน แล้วนำไปต่ออนุกรมกับ $C_3 = 6.00\ \mu$F
+ต่อกับแบตเตอรี่ $\Delta V = 24.0$ V
+จงหา $C_{eq}$, $Q_{total}$, และ $Q$ บน $C_3$
+
+\begin{solutionbox}
+$C_{12} = C_1 + C_2 = 4.00 + 2.00 = 6.00\ \mu$F (ขนาน)
+
+$C_{eq} = C_{12}C_3/(C_{12}+C_3) = (6.00)(6.00)/(6.00+6.00) = \mathbf{3.00\ \mu\text{F}}$ (อนุกรม)
+
+$Q_{total} = C_{eq}\Delta V = (3.00\times10^{-6})(24.0) = \mathbf{72.0\ \mu\text{C}}$
+
+$C_3$ อนุกรมกับ $C_{12}$ จึง $Q_3 = Q_{total} = \mathbf{72.0\ \mu\text{C}}$
+
+$\Delta V_3 = Q_3/C_3 = 72.0/6.00 = 12.0$ V; $\Delta V_{12} = 24.0 - 12.0 = 12.0$ V ✓
+\end{solutionbox}
+\end{examplebox}
+
+\section{พลังงานที่สะสมในตัวเก็บประจุ}
+
+\begin{definebox}[พลังงานในตัวเก็บประจุ]
+พลังงานที่สะสมในตัวเก็บประจุ:
+\[ U = \frac{Q^2}{2C} = \frac{1}{2}C(\Delta V)^2 = \frac{1}{2}Q\Delta V \]
+
+\textbf{ความหนาแน่นพลังงาน} (energy density) ในสนามไฟฟ้า:
+\[ u = \frac{U}{Ad} = \frac{1}{2}\epsilon_0 E^2 \]
+(หน่วย: J/m$^3$)
+\end{definebox}
+
+\begin{examplebox}[26.3 — พลังงานในตัวเก็บประจุ]
+ตัวเก็บประจุ $C = 10.0\ \mu$F ต่อกับ $\Delta V = 50.0$ V แล้วตัดการต่อออก
+จากนั้นต่อขนานกับตัวเก็บประจุที่ยังไม่มีประจุ $C_2 = 40.0\ \mu$F
+จงหา $\Delta V$ สุดท้ายและพลังงานที่สูญเสียไป
+
+\begin{solutionbox}
+$Q_i = C_1\Delta V_i = (10.0)(50.0) = 500\ \mu$C; $U_i = \frac{1}{2}C_1\Delta V_i^2 = \frac{1}{2}(10.0)(50.0)^2 = 12500\ \mu$J
+
+เมื่อต่อขนาน: $Q$ อนุรักษ์, $C_{total} = 10.0 + 40.0 = 50.0\ \mu$F
+
+$\Delta V_f = Q_i/C_{total} = 500/50.0 = \mathbf{10.0\ \text{V}}$
+
+$U_f = \frac{1}{2}C_{total}\Delta V_f^2 = \frac{1}{2}(50.0)(10.0)^2 = 2500\ \mu$J
+
+พลังงานสูญเสีย $= 12500 - 2500 = \mathbf{10000\ \mu\text{J} = 10.0\ \text{mJ}}$ (กลายเป็นความร้อนในสาย)
+\end{solutionbox}
+\end{examplebox}
+
+\section{ตัวเก็บประจุที่มีไดอิเล็กตริก}
+
+\begin{definebox}[ไดอิเล็กตริก (Dielectric)]
+การใส่ไดอิเล็กตริกค่าคงที่ $\kappa$ (kappa) ระหว่างแผ่น:
+\[ C = \kappa C_0 = \kappa\epsilon_0\frac{A}{d} \]
+
+สนามไฟฟ้าลดลง: $E = E_0/\kappa$
+
+ศักย์ไฟฟ้าลดลง: $\Delta V = \Delta V_0/\kappa$ (ถ้า $Q$ คงที่)
+
+\textbf{ค่า $\kappa$ ตัวอย่าง:} น้ำ $= 80$; เซรามิก $\approx 10$; ยาง $\approx 6.7$; กระดาษ $\approx 3.7$; สุญญากาศ $= 1$
+
+\textbf{ความแข็งแรงไดอิเล็กตริก} (dielectric strength): $E_{max}$ ก่อนพังทลาย
+\end{definebox}
+
+\begin{examplebox}[26.4 — ผลของไดอิเล็กตริก]
+ตัวเก็บประจุแผ่นคู่ขนาน $A = 5.00\times10^{-4}$ m$^2$, $d = 0.500$ mm, เติมน้ำมัน $\kappa = 2.50$
+จงหา (a) $C$ (b) ถ้าประจุ $Q = 3.00\ \mu$C หา $\Delta V$ และ $E$
+
+\begin{solutionbox}
+(a) $C_0 = \epsilon_0 A/d = (8.854\times10^{-12})(5\times10^{-4})/(5\times10^{-4}) = 8.854\times10^{-12}$ F
+
+$C = \kappa C_0 = 2.50(8.854\times10^{-12}) = \mathbf{2.21\times10^{-11}\ \text{F} = 22.1\ \text{pF}}$
+
+(b) $\Delta V = Q/C = (3.00\times10^{-6})/(2.21\times10^{-11}) = \mathbf{1.36\times10^5\ \text{V}}$
+
+$E = \Delta V/d = 1.36\times10^5/(5\times10^{-4}) = \mathbf{2.71\times10^8\ \text{N/C}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{ไดอิเล็กตริกและกฎเกาส์}
+
+\begin{definebox}[กฎเกาส์ในไดอิเล็กตริก]
+ในไดอิเล็กตริก ประจุที่ถูกเหนี่ยวนำ (induced/bound charge) ลดสนามลง:
+
+\textbf{สนามในไดอิเล็กตริก:}
+\[ E = \frac{\sigma_{free}}{\kappa\epsilon_0} = \frac{\sigma_{free} - \sigma_{ind}}{\epsilon_0} \]
+
+ประจุเหนี่ยวนำ: $\sigma_{ind} = \sigma_{free}\left(1 - \frac{1}{\kappa}\right)$
+
+กฎเกาส์แบบทั่วไป: $\oint\kappa\vec{E}\cdot d\vec{A} = \dfrac{q_{free}}{\epsilon_0}$
+\end{definebox}
+
+\begin{examplebox}[26.5 — ประจุเหนี่ยวนำบนไดอิเล็กตริก]
+แผ่นคู่ขนาน $\sigma_{free} = 8.00\ \mu$C/m$^2$ เติมไดอิเล็กตริก $\kappa = 4.00$
+จงหา $E$ ในไดอิเล็กตริก และ $\sigma_{ind}$
+
+\begin{solutionbox}
+$E = \sigma_{free}/(\kappa\epsilon_0) = (8.00\times10^{-6})/(4.00\times8.854\times10^{-12}) = \mathbf{2.26\times10^5\ \text{N/C}}$
+
+$\sigma_{ind} = \sigma_{free}(1 - 1/\kappa) = (8.00\times10^{-6})(1 - 0.250) = \mathbf{6.00\ \mu\text{C/m}^2}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[ตัวเก็บประจุ]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ต่อขนาน: $C_{eq}$ ใหญ่กว่าตัวที่ใหญ่สุด; ต่ออนุกรม: $C_{eq}$ เล็กกว่าตัวที่เล็กสุด
+  \item ถ้าตัดแบตเตอรี่แล้วใส่ไดอิเล็กตริก: $Q$ คงที่, $\Delta V$ ลด, $U$ ลด
+  \item ถ้าตัวเก็บประจุต่ออยู่กับแบตเตอรี่แล้วใส่ไดอิเล็กตริก: $\Delta V$ คงที่, $Q$ เพิ่ม, $U$ เพิ่ม
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E26.1]
+แผ่นคู่ขนานพื้นที่ $A = 1.00\times10^{-3}$ m$^2$ ห่าง $d = 2.00$ mm ไม่มีไดอิเล็กตริก
+จงหา (a) $C$ (b) ถ้า $\Delta V = 24.0$ V หา $Q$ และ $E$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E26.2]
+$C_1 = 6.00\ \mu$F, $C_2 = 3.00\ \mu$F, $C_3 = 2.00\ \mu$F ต่ออนุกรมทั้งสามตัว
+จงหา $C_{eq}$ และถ้า $\Delta V = 18.0$ V หา $Q$ บนแต่ละตัว
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E26.3]
+$C_1 = 5.00\ \mu$F มีประจุ $Q_1 = 30.0\ \mu$C; $C_2 = 10.0\ \mu$F ยังไม่มีประจุ
+ต่อสองตัวแบบขนาน จงหา $\Delta V$ สุดท้ายและ $Q$ บนแต่ละตัว
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E26.4]
+ตัวเก็บประจุ $C = 8.00\ \mu$F ต่อกับ $\Delta V = 30.0$ V
+จงหา (a) พลังงานที่สะสม (b) ความหนาแน่นพลังงาน ถ้า $d = 1.50$ mm และ $A = 0.500$ m$^2$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E26.5]
+ตัวเก็บประจุแผ่นคู่ขนาน $C_0 = 5.00$ pF เติมไดอิเล็กตริก $\kappa = 3.00$
+จงหา $C$ ใหม่ และถ้า $\Delta V = 100$ V หา $Q$, $E$ (ระยะ $d = 1.00$ mm)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E26.6]
+ตัวเก็บประจุทรงกระบอกร่วมศูนย์: รัศมีใน $a = 0.500$ mm, รัศมีนอก $b = 2.00$ mm, ยาว $L = 0.300$ m
+จงหาความจุ
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P26.1]
+วงจรตัวเก็บประจุ: $C_1 = 3.00\ \mu$F และ $C_2 = 6.00\ \mu$F ต่อขนาน
+แล้วนำไปต่ออนุกรมกับ $C_3 = 2.00\ \mu$F จากนั้นต่อกับ $\Delta V = 20.0$ V
+จงหา $C_{eq}$, ประจุบนแต่ละตัว และแรงดันตกคร่อมแต่ละตัว
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P26.2]
+แผ่นคู่ขนาน $A = 0.0200$ m$^2$, $d = 1.00$ mm, ต่อกับแบตเตอรี่ $12.0$ V
+(a) หา $C$, $Q$, $E$, $U$ (b) ดึงแผ่นออกให้ $d' = 3.00$ mm (ตัดแบตก่อน)
+หา $C'$, $\Delta V'$, $E'$, $U'$ และอธิบายพลังงานที่เปลี่ยนไป
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P26.3]
+ตัวเก็บประจุ $C_1 = 2.00\ \mu$F มีประจุ $200\ \mu$C; $C_2 = 8.00\ \mu$F มีประจุ $400\ \mu$C
+ต่อสองตัวขนานกัน (ขั้วบวกชนกัน) จงหา $\Delta V$ สุดท้าย, $Q$ บนแต่ละตัว และพลังงานสูญเสีย
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P26.4]
+ตัวเก็บประจุ $C = 12.0\ \mu$F เติมไดอิเล็กตริก $\kappa = 2.50$ ต่อกับ $\Delta V = 50.0$ V
+(a) หา $Q$, $U$ (b) ดึงไดอิเล็กตริกออกขณะต่อแบตเตอรี่อยู่ หา $Q'$, $\Delta V'$, $U'$
+(c) ดึงไดอิเล็กตริกออกหลังตัดแบตเตอรี่ หา $Q'$, $\Delta V'$, $U'$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P26.5]
+ตัวเก็บประจุทรงกลมร่วมศูนย์: รัศมีใน $a = 0.100$ m, รัศมีนอก $b = 0.200$ m
+(a) หาความจุ (b) ถ้า $\Delta V = 1000$ V หา $Q$ และพลังงานที่สะสม
+(c) ใช้ $u = \frac{1}{2}\epsilon_0 E^2$ หา $U$ โดยการอินทีเกรต และตรวจสอบผล
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P26.6]
+แผ่นคู่ขนาน $A = 5.00\times10^{-3}$ m$^2$, $d = 2.00$ mm, $\Delta V = 200$ V
+ใส่ไดอิเล็กตริก $\kappa = 5.00$ เต็มครึ่งหนึ่งของพื้นที่แผ่น (ไม่ใช่ความหนา)
+จงหา $C_{eq}$ รวม, $Q$ รวม และ $\Delta V$ ตกคร่อมแต่ละส่วน
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P26.1: $C_{12} = 9\ \mu$F; $C_{eq} = 9\times2/(9+2) = 1.636\ \mu$F; $Q_{total} = 32.7\ \mu$C; $Q_3 = 32.7\ \mu$C; $Q_1 = 10.9\ \mu$C; $Q_2 = 21.8\ \mu$C \\
+P26.2: (a) $C = 177$ pF; $Q = 2.12\ \mu$C; $E = 12000$ N/C; $U = 12.7\ \mu$J \quad (b) $C' = 59$ pF; $\Delta V' = 36.0$ V; $E' = 12000$ N/C; $U' = 38.2\ \mu$J (งานจากแรงดึงแผ่น) \\
+P26.3: ขั้วบวกชนกัน $Q_{net} = 200 + 400 = 600\ \mu$C; $\Delta V = 600/(2+8) = 60.0$ V; $Q_1 = 120\ \mu$C; $Q_2 = 480\ \mu$C; $\Delta U = -8000\ \mu$J \\
+P26.4: (a) $Q = 600\ \mu$C; $U = 15000\ \mu$J \quad (b) $C_0 = 4.80\ \mu$F; $\Delta V = 50.0$ V; $Q' = 240\ \mu$C; $U' = 6000\ \mu$J \quad (c) $Q = 600\ \mu$C; $\Delta V' = 125$ V; $U' = 37500\ \mu$J \\
+P26.5: (a) $C = 4\pi\epsilon_0 ab/(b-a) = 22.2$ pF \quad (b) $Q = 22.2\ \mu$C (ผิด: $Q = C\Delta V = 22.2\times10^{-12}\times1000 = 22.2\ \mu$C) นับถูก; $U = 11.1\ \mu$J \\
+P26.6: สองส่วนขนาน: $C_1 = \epsilon_0(A/2)/d = 11.1$ pF; $C_2 = \kappa\epsilon_0(A/2)/d = 55.4$ pF; $C_{eq} = 66.5$ pF; $Q = 13.3\ \mu$C; $\Delta V = 200$ V ทั้งสองส่วน
+\end{tcolorbox}
+
+\end{document}

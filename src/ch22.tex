@@ -1,0 +1,325 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 22 — กฎข้อที่สองของเทอร์โมไดนามิกส์}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{22.\arabic{equation}}
+\renewcommand{\thesection}{22.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 22}\\[0.5em]
+  {\fontsize{16}{22}\selectfont\bfseries กฎข้อที่สองของเทอร์โมไดนามิกส์}\\[0.3em]
+  {\fontsize{12}{17}\selectfont\color{gray} The Second Law of Thermodynamics}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{22.1} & เครื่องยนต์ความร้อนและกฎข้อที่สอง \\[4pt]
+      \textbf{22.2} & ปั๊มความร้อนและตู้เย็น \\[4pt]
+      \textbf{22.3} & กระบวนการย้อนกลับได้และย้อนกลับไม่ได้ \\[4pt]
+      \textbf{22.4} & เครื่องยนต์การ์โนต์ \\[4pt]
+      \textbf{22.5} & เอนโทรปี \\[4pt]
+      \textbf{22.6} & การเปลี่ยนแปลงเอนโทรปีในกระบวนการย้อนกลับไม่ได้ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+กฎข้อที่หนึ่งบอกว่าพลังงานอนุรักษ์ แต่ไม่ได้บอกว่ากระบวนการใดเกิดขึ้นได้จริง
+\textbf{กฎข้อที่สอง} บอกทิศทางของกระบวนการตามธรรมชาติ ผ่านแนวคิดเอนโทรปีและประสิทธิภาพสูงสุด
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{เครื่องยนต์ความร้อนและกฎข้อที่สอง}
+
+\begin{definebox}[เครื่องยนต์ความร้อน (Heat Engine)]
+รับความร้อน $|Q_h|$ จากอ่างร้อน ทำงาน $|W_{eng}|$ คายความร้อน $|Q_c|$ สู่อ่างเย็น:
+\[ |W_{eng}| = |Q_h| - |Q_c| \]
+
+\textbf{ประสิทธิภาพ (Thermal Efficiency):}
+\[ e = \frac{|W_{eng}|}{|Q_h|} = 1 - \frac{|Q_c|}{|Q_h|} \]
+
+\textbf{กฎข้อที่สอง (Kelvin-Planck):} ไม่มีเครื่องยนต์ใดที่มีประสิทธิภาพ 100\% ($e < 1$ เสมอ)
+\end{definebox}
+
+\begin{examplebox}[22.1 — ประสิทธิภาพเครื่องยนต์]
+เครื่องยนต์รับ $|Q_h| = 500$ J ต่อวงรอบ ทำงาน $|W| = 180$ J
+จงหา (a) $e$ (b) $|Q_c|$ (c) ถ้าทำงาน 100 วงรอบต่อวินาที กำลังเอาต์พุตเป็นเท่าใด
+
+\begin{solutionbox}
+(a) $e = |W|/|Q_h| = 180/500 = \mathbf{0.360 = 36.0\%}$
+
+(b) $|Q_c| = |Q_h| - |W| = 500 - 180 = \mathbf{320\ \text{J}}$
+
+(c) $P = |W| \times f = 180 \times 100 = \mathbf{18000\ \text{W} = 18.0\ \text{kW}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{ปั๊มความร้อนและตู้เย็น}
+
+\begin{definebox}[ตู้เย็นและปั๊มความร้อน]
+\textbf{ตู้เย็น (Refrigerator):} ใช้งาน $|W|$ ดึงความร้อน $|Q_c|$ จากอ่างเย็น ปล่อย $|Q_h|$ สู่อ่างร้อน
+
+\textbf{สัมประสิทธิ์สมรรถนะ (COP):}
+\[ \text{COP}_{ref} = \frac{|Q_c|}{|W|} = \frac{|Q_c|}{|Q_h| - |Q_c|} \]
+\[ \text{COP}_{hp} = \frac{|Q_h|}{|W|} = \frac{|Q_h|}{|Q_h| - |Q_c|} \]
+
+\textbf{กฎข้อที่สอง (Clausius):} ความร้อนไม่ไหลจากเย็นไปร้อนเองโดยไม่มีงานจากภายนอก
+\end{definebox}
+
+\section{กระบวนการย้อนกลับได้และย้อนกลับไม่ได้}
+
+\begin{definebox}[Reversible vs. Irreversible]
+\textbf{ย้อนกลับได้ (Reversible):} กระบวนการที่สมดุลทุกขณะ ย้อนกลับได้โดยไม่มีการเปลี่ยนแปลงในจักรวาล
+ตัวอย่าง: กระบวนการ quasi-static ของแก๊สอุดมคติที่ไม่มีแรงเสียดทาน
+
+\textbf{ย้อนกลับไม่ได้ (Irreversible):} กระบวนการตามธรรมชาติทั่วไป เช่น ความร้อนไหลสู่ของเย็น การระเหย
+\end{definebox}
+
+\section{เครื่องยนต์การ์โนต์}
+
+\begin{definebox}[เครื่องยนต์การ์โนต์ (Carnot Engine)]
+เครื่องยนต์ที่ทำงานระหว่างสองอ่างอุณหภูมิ $T_h$ และ $T_c$ อย่างย้อนกลับได้ทั้งหมด
+มีประสิทธิภาพสูงสุดที่เป็นไปได้:
+\[ e_{Carnot} = 1 - \frac{T_c}{T_h} \]
+โดย $T_h$, $T_c$ เป็นอุณหภูมิเคลวิน
+
+\textbf{ทฤษฎีบทการ์โนต์:} ไม่มีเครื่องยนต์จริงที่ทำงานระหว่างสองอ่างอุณหภูมิเดียวกันมีประสิทธิภาพสูงกว่าเครื่องการ์โนต์
+
+COP ของตู้เย็นการ์โนต์: $\text{COP}_{Carnot} = \dfrac{T_c}{T_h - T_c}$
+\end{definebox}
+
+\begin{examplebox}[22.2 — เครื่องยนต์การ์โนต์]
+เครื่องยนต์การ์โนต์ทำงานระหว่าง $T_h = 500$ K และ $T_c = 300$ K
+รับ $|Q_h| = 800$ J ต่อวงรอบ
+จงหา (a) $e$ (b) $|W|$ (c) $|Q_c|$
+
+\begin{solutionbox}
+(a) $e = 1 - T_c/T_h = 1 - 300/500 = \mathbf{0.400 = 40.0\%}$
+
+(b) $|W| = e|Q_h| = 0.400 \times 800 = \mathbf{320\ \text{J}}$
+
+(c) $|Q_c| = |Q_h| - |W| = 800 - 320 = \mathbf{480\ \text{J}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[22.3 — ประสิทธิภาพจริงเทียบกับการ์โนต์]
+เครื่องยนต์รถยนต์: $T_h = 500°$C, $T_c = 25.0°$C
+ประสิทธิภาพที่วัดได้จริง $e_{real} = 20.0\%$
+จงหา $e_{Carnot}$ และอัตราส่วน $e_{real}/e_{Carnot}$
+
+\begin{solutionbox}
+$T_h = 773$ K, $T_c = 298$ K
+
+$e_{Carnot} = 1 - 298/773 = 1 - 0.386 = \mathbf{0.614 = 61.4\%}$
+
+$e_{real}/e_{Carnot} = 20.0/61.4 = \mathbf{0.326}$ (เครื่องยนต์จริงใช้ได้ประมาณ 1/3 ของประสิทธิภาพสูงสุด)
+\end{solutionbox}
+\end{examplebox}
+
+\section{เอนโทรปี}
+
+\begin{definebox}[เอนโทรปี (Entropy)]
+การเปลี่ยนแปลงเอนโทรปีในกระบวนการย้อนกลับได้:
+\[ dS = \frac{dQ_{rev}}{T} \quad \Rightarrow \quad \Delta S = \int_i^f \frac{dQ_{rev}}{T} \]
+
+\textbf{กระบวนการ isothermal:} $\Delta S = Q/T$
+
+\textbf{กฎข้อที่สอง (รูปเอนโทรปี):}
+$\Delta S_{universe} = \Delta S_{system} + \Delta S_{environment} \geq 0$
+
+กระบวนการย้อนกลับได้: $\Delta S_{universe} = 0$;
+กระบวนการย้อนกลับไม่ได้: $\Delta S_{universe} > 0$
+\end{definebox}
+
+\begin{examplebox}[22.4 — เอนโทรปีจากการถ่ายความร้อน]
+ความร้อน $Q = 1000$ J ถ่ายจากอ่างร้อน $T_h = 500$ K สู่อ่างเย็น $T_c = 300$ K
+จงหา $\Delta S_h$, $\Delta S_c$, $\Delta S_{universe}$
+
+\begin{solutionbox}
+$\Delta S_h = -Q/T_h = -1000/500 = \mathbf{-2.00\ \text{J/K}}$ (อ่างร้อนสูญเสียความร้อน)
+
+$\Delta S_c = +Q/T_c = +1000/300 = \mathbf{+3.33\ \text{J/K}}$ (อ่างเย็นรับความร้อน)
+
+$\Delta S_{universe} = -2.00 + 3.33 = \mathbf{+1.33\ \text{J/K}} > 0$ (ย้อนกลับไม่ได้)
+\end{solutionbox}
+\end{examplebox}
+
+\section{การเปลี่ยนแปลงเอนโทรปีในกระบวนการย้อนกลับไม่ได้}
+
+\begin{examplebox}[22.5 — เอนโทรปีของการละลายน้ำแข็ง]
+น้ำแข็ง $m = 0.100$ kg ละลายที่ $T = 0°$C = 273 K ($L_f = 3.33\times10^5$ J/kg)
+จงหาการเปลี่ยนแปลงเอนโทรปีของน้ำแข็ง
+
+\begin{solutionbox}
+$Q = mL_f = (0.100)(3.33\times10^5) = 33300$ J (รับความร้อนที่อุณหภูมิคงที่)
+
+$\Delta S = Q/T = 33300/273 = \mathbf{122\ \text{J/K}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[กฎข้อที่สอง]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $e_{Carnot} = 1 - T_c/T_h$ ต้องใช้อุณหภูมิ\textbf{เคลวิน} เสมอ
+  \item เอนโทรปีของระบบสามารถลดได้ แต่ $\Delta S_{universe} \geq 0$ เสมอ
+  \item COP ของตู้เย็นสูงกว่า 1 ได้ (ไม่ผิดกฎ) แต่ $e_{engine} < 1$ เสมอ
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E22.1]
+เครื่องยนต์รับ $|Q_h| = 2000$ J ต่อวงรอบ มีประสิทธิภาพ $e = 25.0\%$
+จงหา (a) $|W|$ (b) $|Q_c|$ (c) กำลังถ้าทำงาน 50 วงรอบต่อวินาที
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E22.2]
+เครื่องการ์โนต์ทำงานระหว่าง $T_h = 800$ K และ $T_c = 400$ K
+จงหา (a) $e_{Carnot}$ (b) ถ้า $|Q_h| = 600$ J หา $|W|$ และ $|Q_c|$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E22.3]
+ตู้เย็น COP = 4.00 ดึงความร้อน $|Q_c| = 200$ J จากช่องแช่แข็งต่อวงรอบ
+จงหา (a) $|W|$ (b) $|Q_h|$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E22.4]
+ความร้อน $Q = 500$ J ถ่ายจากวัตถุที่ $T = 350$ K สู่วัตถุที่ $T = 250$ K
+จงหา $\Delta S_{universe}$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E22.5]
+น้ำ $m = 0.500$ kg ระเหยที่ $100°$C ($L_v = 2.26\times10^6$ J/kg)
+จงหา $\Delta S$ ของน้ำ
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E22.6]
+เครื่องยนต์จริง $T_h = 600$ K, $T_c = 300$ K, $|Q_h| = 1000$ J, $|W| = 300$ J
+เปรียบเทียบ $e_{real}$ กับ $e_{Carnot}$ และแสดงว่าสอดคล้องกับกฎข้อที่สอง
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P22.1]
+เครื่องยนต์ไอน้ำรับ $|Q_h| = 3600$ J ต่อวงรอบ จากไอน้ำที่ $T_h = 200°$C
+คายความร้อนที่ $T_c = 40.0°$C
+(a) จงหา $e_{Carnot}$ (b) ถ้า $e_{real} = 0.65\,e_{Carnot}$ หา $|W|$ และ $|Q_c|$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P22.2]
+ตู้เย็นใช้กำลัง $P = 150$ W คายความร้อน $|Q_h| = 600$ J ต่อวงรอบที่ใช้เวลา 3.00 s
+จงหา (a) $|Q_c|$ (b) COP (c) $T_c$ ถ้าทำงานแบบการ์โนต์และ $T_h = 25.0°$C
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P22.3]
+น้ำ $m = 1.00$ kg เย็นลงจาก $80.0°$C ถึง $0°$C แล้วกลายเป็นน้ำแข็ง
+($c_w = 4186$ J/(kg$\cdot$K), $L_f = 3.33\times10^5$ J/kg)
+จงหา $\Delta S$ ทั้งหมดของน้ำ (2 ขั้นตอน)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P22.4]
+เครื่องยนต์วงรอบ Carnot ทำงานระหว่าง $T_h = 1000$ K และ $T_c = 300$ K
+ถ้าต้องการกำลัง $P = 5.00$ kW (a) หา $e$ (b) หาอัตราการรับความร้อน $dQ_h/dt$ และ (c) อัตราการคายความร้อน
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P22.5]
+แก๊สอุดมคติเอกปรมาณู $n = 1.00$ mol ขยายตัว isothermal ย้อนกลับได้ที่ $T = 500$ K
+จาก $V_i = 2.00$ L ถึง $V_f = 6.00$ L
+จงหา (a) $\Delta S_{gas}$ (b) $\Delta S_{environment}$ (c) $\Delta S_{universe}$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P22.6]
+โรงไฟฟ้าพลังงานความร้อนมีกำลังไฟฟ้า 1000 MW
+$T_h = 560°$C (ไอน้ำ), $T_c = 30.0°$C (น้ำระบายความร้อน)
+$e_{real} = 0.400\,e_{Carnot}$
+จงหา (a) $e_{Carnot}$ (b) $e_{real}$ (c) อัตราการรับความร้อน (MW) (d) อัตราคายความร้อน
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P22.1: (a) $e_C = 1-313/473 = 0.338$ \quad (b) $|W| = 0.65(0.338)(3600) = 791$ J; $|Q_c| = 2809$ J \\
+P22.2: (a) $|Q_c| = |Q_h| - |W| = 600 - 450 = 150$ J \quad (b) COP $= 150/450 = 0.333$ \quad (c) $T_c = T_h\cdot\text{COP}/(1+\text{COP}) = 298(0.25) = 74.5$ K \\
+P22.3: $\Delta S_1 = -mc_w\ln(273/353) = -1090$ J/K; $\Delta S_2 = -mL_f/T = -1220$ J/K; รวม $= -2310$ J/K \\
+P22.4: (a) $e = 0.700$ \quad (b) $\dot{Q}_h = P/e = 7143$ W \quad (c) $\dot{Q}_c = 2143$ W \\
+P22.5: (a) $\Delta S_{gas} = nR\ln(V_f/V_i) = 9.13$ J/K \quad (b) $\Delta S_{env} = -9.13$ J/K \quad (c) $\Delta S_{uni} = 0$ \\
+P22.6: (a) $e_C = 1-303/833 = 0.636$ \quad (b) $e_{real} = 0.254$ \quad (c) $\dot{Q}_h = 3937$ MW \quad (d) $\dot{Q}_c = 2937$ MW
+\end{tcolorbox}
+
+\end{document}

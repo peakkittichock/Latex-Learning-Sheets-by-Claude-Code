@@ -1,0 +1,349 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 24 — กฎของเกาส์}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{24.\arabic{equation}}
+\renewcommand{\thesection}{24.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 24}\\[0.5em]
+  {\fontsize{16}{22}\selectfont\bfseries กฎของเกาส์}\\[0.3em]
+  {\fontsize{12}{17}\selectfont\color{gray} Gauss's Law}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{24.1} & ฟลักซ์ไฟฟ้า \\[4pt]
+      \textbf{24.2} & กฎของเกาส์ \\[4pt]
+      \textbf{24.3} & สนามไฟฟ้าจากตัวนำทรงกลมมีประจุ \\[4pt]
+      \textbf{24.4} & สนามไฟฟ้าจากแผ่นระนาบอนันต์ \\[4pt]
+      \textbf{24.5} & ตัวนำในสนามสถิตและสมบัติของตัวนำ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+กฎของเกาส์เป็นสมการหนึ่งในสมการแมกซ์เวลล์ เทียบเท่ากับกฎของคูลอมบ์แต่มีพลังมากกว่า
+เหมาะกับการหาสนามไฟฟ้าจากการกระจายประจุที่มีสมมาตรสูง
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{ฟลักซ์ไฟฟ้า}
+
+\begin{definebox}[ฟลักซ์ไฟฟ้า (Electric Flux)]
+ฟลักซ์ไฟฟ้าผ่านพื้นที่ระนาบ $A$ ในสนาม $\vec{E}$ สม่ำเสมอ:
+\[ \Phi_E = \vec{E}\cdot\vec{A} = EA\cos\theta \]
+โดย $\theta$ คือมุมระหว่าง $\vec{E}$ กับ normal ของพื้นผิว
+
+สำหรับพื้นผิวทั่วไป:
+\[ \Phi_E = \int\vec{E}\cdot d\vec{A} \]
+
+หน่วย: N$\cdot$m$^2$/C
+
+ฟลักซ์ผ่านพื้นผิวปิด: $\Phi_E = \oint\vec{E}\cdot d\vec{A}$
+(บวกถ้าออก, ลบถ้าเข้า)
+\end{definebox}
+
+\begin{examplebox}[24.1 — ฟลักซ์ผ่านลูกบาศก์]
+ลูกบาศก์ด้านยาว $L = 0.300$ m อยู่ในสนาม $\vec{E} = 2000\hat{i}$ N/C
+จงหาฟลักซ์ผ่านแต่ละด้านและฟลักซ์รวม
+
+\begin{solutionbox}
+ด้านขวา ($+x$): $\Phi = EA = 2000(0.300)^2 = +180$ N$\cdot$m$^2$/C
+
+ด้านซ้าย ($-x$): $\Phi = -EA = -180$ N$\cdot$m$^2$/C
+
+ด้านบน, ล่าง, หน้า, หลัง ($y$ และ $z$): $\vec{E}\perp\hat{n}$, $\Phi = 0$
+
+ฟลักซ์รวม $= +180 - 180 + 0 + 0 + 0 + 0 = \mathbf{0}$ (ไม่มีประจุในลูกบาศก์)
+\end{solutionbox}
+\end{examplebox}
+
+\section{กฎของเกาส์}
+
+\begin{definebox}[กฎของเกาส์ (Gauss's Law)]
+ฟลักซ์ไฟฟ้าสุทธิออกจากพื้นผิวปิด Gaussian ใด ๆ เท่ากับประจุรวมภายหารด้วย $\epsilon_0$:
+\[ \oint\vec{E}\cdot d\vec{A} = \frac{q_{enc}}{\epsilon_0} \]
+
+\textbf{วิธีใช้กฎเกาส์:} เลือกพื้นผิว Gaussian ที่มีสมมาตรตรงกับการกระจายประจุ
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item สมมาตรทรงกลม: ผิว Gaussian ทรงกลม
+  \item สมมาตรทรงกระบอก: ผิว Gaussian ทรงกระบอก
+  \item สมมาตรระนาบ: ผิว Gaussian รูปกล่องหรือกระบอก
+\end{itemize}
+\end{definebox}
+
+\begin{examplebox}[24.2 — สนามจากประจุจุด (ยืนยันคูลอมบ์)]
+ใช้กฎเกาส์หาสนามไฟฟ้าจากประจุจุด $+Q$ ที่จุดกำเนิด
+
+\begin{solutionbox}
+เลือกผิว Gaussian ทรงกลมรัศมี $r$ ล้อมรอบประจุ
+
+สมมาตร: $E$ คงที่บนผิว, $\vec{E} \| d\vec{A}$
+
+\[ \oint\vec{E}\cdot d\vec{A} = E(4\pi r^2) = \frac{Q}{\epsilon_0} \]
+
+\[ \boxed{E = \frac{Q}{4\pi\epsilon_0 r^2} = k_e\frac{Q}{r^2}} \]
+
+— สอดคล้องกับกฎของคูลอมบ์
+\end{solutionbox}
+\end{examplebox}
+
+\section{สนามไฟฟ้าจากตัวนำทรงกลมมีประจุ}
+
+\begin{definebox}[ทรงกลมมีประจุสม่ำเสมอ]
+\textbf{นอกทรงกลม} ($r > R$): ประจุรวม $Q$
+\[ E = k_e\frac{Q}{r^2} \quad \text{(เหมือนประจุจุด)} \]
+
+\textbf{บนผิวทรงกลม} ($r = R$):
+\[ E_{surface} = \frac{\sigma}{\epsilon_0} = k_e\frac{Q}{R^2} \]
+
+\textbf{ภายในทรงกลมตัวนำกลวง} ($r < R$):
+$q_{enc} = 0 \Rightarrow E = 0$
+
+สำหรับ\textbf{ทรงกลมฉนวนประจุสม่ำเสมอ} (ปริมาตรประจุ $\rho$), ภายใน ($r < R$):
+\[ E = \frac{\rho r}{3\epsilon_0} = k_e\frac{Q}{R^3}r \]
+\end{definebox}
+
+\begin{examplebox}[24.3 — สนามในและนอกทรงกลมฉนวน]
+ทรงกลมฉนวนรัศมี $R = 0.100$ m มีประจุรวม $Q = +4.00\ \mu$C กระจายสม่ำเสมอ
+จงหา $E$ ที่ $r = 0.050$ m, $r = 0.100$ m, $r = 0.200$ m
+
+\begin{solutionbox}
+$k_eQ/R^3 = (8.988\times10^9)(4.00\times10^{-6})/(0.100)^3 = 3.595\times10^7$ N/C$\cdot$m$^{-1}$
+
+ที่ $r = 0.050$ m ($< R$): $E = (3.595\times10^7)(0.050) = \mathbf{1.80\times10^6\ \text{N/C}}$
+
+ที่ $r = 0.100$ m ($= R$): $E = k_eQ/R^2 = (8.988\times10^9)(4\times10^{-6})/(0.01) = \mathbf{3.60\times10^6\ \text{N/C}}$
+
+ที่ $r = 0.200$ m ($> R$): $E = k_eQ/r^2 = (8.988\times10^9)(4\times10^{-6})/(0.04) = \mathbf{8.99\times10^5\ \text{N/C}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{สนามไฟฟ้าจากแผ่นระนาบอนันต์}
+
+\begin{definebox}[สมมาตรทรงกระบอกและระนาบ]
+\textbf{เส้นประจุยาวอนันต์} (ความหนาแน่นเชิงเส้น $\lambda$):
+\[ E = \frac{\lambda}{2\pi\epsilon_0 r} = \frac{2k_e\lambda}{r} \]
+(ทิศรัศมี, ใช้ Gaussian cylinder)
+
+\textbf{แผ่นระนาบอนันต์} (ความหนาแน่นพื้นที่ $\sigma$):
+\[ E = \frac{\sigma}{2\epsilon_0} \]
+(ทิศตั้งฉากแผ่น, สม่ำเสมอ, ใช้ Gaussian pillbox)
+
+\textbf{ระหว่างแผ่นคู่ขนาน} ($+\sigma$ และ $-\sigma$):
+\[ E = \frac{\sigma}{\epsilon_0} \quad \text{(ระหว่างแผ่น);} \quad E = 0 \quad \text{(นอกแผ่น)} \]
+\end{definebox}
+
+\begin{examplebox}[24.4 — สนามจากเส้นประจุ]
+เส้นประจุยาวอนันต์มีความหนาแน่น $\lambda = +3.00\ \mu$C/m
+จงหา $E$ ที่ระยะ (a) $r = 0.100$ m (b) $r = 0.500$ m
+
+\begin{solutionbox}
+$2k_e\lambda = 2(8.988\times10^9)(3.00\times10^{-6}) = 5.393\times10^4$ N$\cdot$m/C
+
+(a) $E = 5.393\times10^4/0.100 = \mathbf{5.39\times10^5\ \text{N/C}}$
+
+(b) $E = 5.393\times10^4/0.500 = \mathbf{1.08\times10^5\ \text{N/C}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{ตัวนำในสนามสถิตและสมบัติของตัวนำ}
+
+\begin{definebox}[สมบัติของตัวนำในสมดุลสถิต]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $\vec{E} = 0$ ภายในตัวนำเสมอ
+  \item ประจุส่วนเกินอยู่บนผิวนอกเท่านั้น
+  \item $\vec{E}$ ที่ผิวตัวนำตั้งฉากกับผิว: $E_{surface} = \sigma/\epsilon_0$
+  \item ผิวตัวนำเป็น equipotential surface
+  \item ช่องว่างภายในตัวนำกลวง: ถ้าไม่มีประจุในช่อง $\vec{E} = 0$ ภายใน
+\end{itemize}
+\end{definebox}
+
+\begin{examplebox}[24.5 — ทรงกลมกลวงมีประจุ]
+ตัวนำทรงกลมกลวงรัศมีใน $a = 0.100$ m รัศมีนอก $b = 0.200$ m
+มีประจุจุด $q = +3.00\ \mu$C อยู่ที่ศูนย์กลาง
+จงหา $E$ ที่ $r = 0.050$ m, $0.150$ m, $0.300$ m และประจุบนผิวใน-นอก
+
+\begin{solutionbox}
+ที่ $r = 0.050$ m (ในช่องกลาง): $q_{enc} = q = 3\ \mu$C
+
+$E = k_eq/r^2 = (8.988\times10^9)(3\times10^{-6})/(0.05)^2 = \mathbf{1.08\times10^7\ \text{N/C}}$
+
+ที่ $r = 0.150$ m (ในเนื้อตัวนำ): $\mathbf{E = 0}$
+
+ประจุบนผิวใน $= -q = -3.00\ \mu$C; ประจุบนผิวนอก $= +q = +3.00\ \mu$C
+
+ที่ $r = 0.300$ m ($> b$): $E = k_eq/r^2 = (8.988\times10^9)(3\times10^{-6})/(0.3)^2 = \mathbf{2.99\times10^5\ \text{N/C}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[กฎของเกาส์]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ผิว Gaussian เป็นพื้นผิวสมมติ ไม่ใช่ผิวจริงของวัตถุ
+  \item $q_{enc}$ คือประจุทั้งหมดภายในผิว Gaussian เท่านั้น
+  \item กฎเกาส์ใช้หา $E$ ได้สะดวกเฉพาะเมื่อมีสมมาตรสูง
+  \item $E = 0$ ในตัวนำ แต่ $\sigma \neq 0$ บนผิวตัวนำได้
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E24.1]
+ลูกบาศก์ด้านยาว $a = 0.500$ m มีประจุ $q = +8.00\ \mu$C อยู่ที่ศูนย์กลาง
+จงหาฟลักซ์ไฟฟ้ารวมออกจากลูกบาศก์ และฟลักซ์ผ่านแต่ละด้าน
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E24.2]
+ทรงกลมฉนวนรัศมี $R = 0.150$ m มีประจุรวม $Q = +6.00\ \mu$C กระจายสม่ำเสมอ
+จงหา $E$ ที่ $r = 0.075$ m, $r = 0.150$ m, $r = 0.300$ m
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E24.3]
+เส้นประจุยาวอนันต์ $\lambda = +5.00\ \mu$C/m
+จงหา $E$ ที่ระยะ $r = 0.200$ m และ $r = 1.00$ m จากเส้นประจุ
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E24.4]
+แผ่นระนาบอนันต์สองแผ่นวางขนานกัน แผ่นซ้ายมี $\sigma = +4.00\ \mu$C/m$^2$
+แผ่นขวามี $\sigma = -4.00\ \mu$C/m$^2$
+จงหา $E$ (a) ระหว่างแผ่น (b) นอกแผ่นทั้งสองข้าง
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E24.5]
+ตัวนำทรงกลมรัศมี $R = 0.080$ m มีประจุ $Q = +5.00\ \mu$C
+จงหา $E$ ที่ $r = 0.040$ m, $r = 0.080$ m, $r = 0.160$ m
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E24.6]
+ตัวนำทรงกลมกลวงรัศมีใน $a = 0.050$ m รัศมีนอก $b = 0.100$ m มีประจุสุทธิเป็นศูนย์
+มีประจุจุด $q = -2.00\ \mu$C ที่ศูนย์กลาง
+จงหาประจุบนผิวใน ผิวนอก และ $E$ ที่ $r = 0.150$ m
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P24.1]
+ประจุจุด $q_1 = +2.00\ \mu$C และ $q_2 = -3.00\ \mu$C อยู่ภายในทรงกลม Gaussian รัศมี $R = 0.400$ m
+อีกประจุ $q_3 = +5.00\ \mu$C อยู่นอกทรงกลม
+จงหาฟลักซ์ไฟฟ้ารวมผ่านทรงกลม Gaussian
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P24.2]
+ทรงกลมฉนวนรัศมี $R = 0.200$ m มีประจุรวม $Q = +10.0\ \mu$C กระจายสม่ำเสมอ
+ตัวนำทรงกลมกลวงรัศมีใน $a = R$ รัศมีนอก $b = 0.300$ m ล้อมรอบทรงกลมฉนวน มีประจุสุทธิ $0$
+จงหา $E$ ที่ $r = 0.100$ m, $r = 0.250$ m, $r = 0.400$ m และประจุบนผิวตัวนำ
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P24.3]
+สายโคแอกเซียล: ตัวนำในรัศมี $a = 0.500$ mm มีประจุ $\lambda = +8.00\ \mu$C/m;
+ตัวนำนอกรัศมีใน $b = 2.00$ mm รัศมีนอก $c = 2.50$ mm มีประจุ $-\lambda$
+จงหา $E$ ที่ $r = 1.00$ mm, $r = 3.00$ mm (หน่วย N/C)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P24.4]
+แผ่นตัวนำระนาบหนาอนันต์ มีความหนาแน่น $\sigma = +6.00\ \mu$C/m$^2$ บนแต่ละผิว
+ระนาบฉนวนอนันต์อยู่ขนาน มีความหนาแน่น $\sigma_0 = +4.00\ \mu$C/m$^2$
+จงหา $E$ ในบริเวณต่าง ๆ ระหว่างและนอกแผ่น
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P24.5]
+ตัวนำทรงกระบอกรัศมี $R = 0.050$ m ยาวอนันต์ มีประจุ $\lambda = +4.00\ \mu$C/m
+จงหา (a) $E$ ที่ $r = 0.025$ m (b) $E$ ที่ $r = 0.100$ m (c) $\sigma$ บนผิวทรงกระบอก
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P24.6]
+ทรงกลม Gaussian รัศมี $R$ ล้อมรอบกลุ่มประจุในสนามไฟฟ้าไม่สม่ำเสมอ
+$\vec{E} = (a r)\hat{r}$ เมื่อ $a = 150$ N/(C$\cdot$m) และ $r$ คือระยะจากจุดศูนย์กลาง
+จงหาประจุรวมภายในทรงกลม Gaussian รัศมี $R = 0.300$ m
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P24.1: $q_{enc} = +2.00 - 3.00 = -1.00\ \mu$C; $\Phi = -1.00\times10^{-6}/\epsilon_0 = -1.13\times10^5$ N$\cdot$m$^2$/C \\
+P24.2: $r = 0.100$ m: $E = k_eQr/R^3 = 1.12\times10^6$ N/C; $r = 0.250$ m: $E = 0$; $r = 0.400$ m: $E = 5.62\times10^5$ N/C \\
+P24.3: $r = 1.00$ mm: $E = 2k_e\lambda/r = 1.44\times10^8$ N/C; $r = 3.00$ mm: $E = 0$ (นอก coax) \\
+P24.4: ขึ้นอยู่กับตำแหน่ง: ระหว่างแผ่นตัวนำและฉนวน $E = (\sigma + \sigma_0/2)/\epsilon_0$; ด้านนอก: สมมาตรกัน \\
+P24.5: (a) $E = 0$ (ในตัวนำ) (b) $E = 2k_e\lambda/r = 7.19\times10^5$ N/C (c) $\sigma = \lambda/(2\pi R) = 1.27\times10^{-5}$ C/m$^2$ \\
+P24.6: $\Phi = \oint E\,dA = a(4\pi R^3)$; $q_{enc} = \epsilon_0\Phi = 4\pi\epsilon_0 aR^3 = 4\pi(8.854\times10^{-12})(150)(0.027) = 1.43\times10^{-9}$ C
+\end{tcolorbox}
+
+\end{document}

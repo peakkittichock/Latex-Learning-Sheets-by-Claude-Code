@@ -1,0 +1,323 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 16 — การเคลื่อนที่เป็นคลื่น}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{16.\arabic{equation}}
+\renewcommand{\thesection}{16.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 16}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries การเคลื่อนที่เป็นคลื่น}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Wave Motion}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{16.1} & การแผ่กระจายของคลื่น \\[4pt]
+      \textbf{16.2} & คลื่นไซน์ \\[4pt]
+      \textbf{16.3} & ความเร็วคลื่นในเส้นเชือก \\[4pt]
+      \textbf{16.4} & การสะท้อนและการส่งผ่านคลื่น \\[4pt]
+      \textbf{16.5} & อัตราการถ่ายโอนพลังงาน \\[4pt]
+      \textbf{16.6} & สมการคลื่นเชิงเส้น \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้เริ่มต้นการศึกษา\textbf{คลื่น} ซึ่งเป็นการส่งผ่านพลังงานโดยไม่มีการถ่ายโอนมวล
+คลื่นกล (mechanical wave) ต้องอาศัยตัวกลาง ได้แก่ คลื่นในเชือก คลื่นเสียง และคลื่นน้ำ
+คลื่นไซน์เป็นคลื่นรูปแบบพื้นฐานที่สำคัญที่สุด
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{การแผ่กระจายของคลื่น}
+
+\begin{definebox}[ชนิดของคลื่น]
+\textbf{คลื่นตามขวาง (Transverse wave):} อนุภาคตัวกลางสั่นตั้งฉากกับทิศการเดินทางของคลื่น
+เช่น คลื่นในเชือก, คลื่นแม่เหล็กไฟฟ้า
+
+\textbf{คลื่นตามยาว (Longitudinal wave):} อนุภาคตัวกลางสั่นขนานกับทิศการเดินทางของคลื่น
+เช่น คลื่นเสียง, คลื่นบีบอัดในสปริง
+\end{definebox}
+
+\section{คลื่นไซน์}
+
+\begin{definebox}[สมการคลื่นไซน์]
+คลื่นเคลื่อนที่ในทิศ $+x$ ด้วยความเร็ว $v$:
+\[ y(x,t) = A\sin(kx - \omega t + \phi) \]
+\textbf{เลขคลื่น (Wave number):} $k = \dfrac{2\pi}{\lambda}$
+
+\textbf{ความถี่เชิงมุม:} $\omega = 2\pi f = \dfrac{2\pi}{T}$
+
+\textbf{ความสัมพันธ์:} $v = \dfrac{\omega}{k} = \lambda f$
+
+ความเร็วอนุภาค (ตั้งฉากกับ $v_{wave}$): $v_y = \dfrac{\partial y}{\partial t} = -A\omega\cos(kx - \omega t + \phi)$
+\end{definebox}
+
+\begin{examplebox}[16.1 — คลื่นในเชือก]
+คลื่น $y = (0.200\ \text{m})\sin(3.00x - 20.0t)$ (SI)
+จงหา (a) แอมพลิจูด (b) ความยาวคลื่น (c) ความถี่ (d) ความเร็วคลื่น (e) ความเร็วอนุภาคสูงสุด
+
+\begin{solutionbox}
+(a) $A = \mathbf{0.200\ \text{m}}$
+
+(b) $k = 3.00$ rad/m $\Rightarrow$ $\lambda = 2\pi/k = 2\pi/3.00 = \mathbf{2.09\ \text{m}}$
+
+(c) $\omega = 20.0$ rad/s $\Rightarrow$ $f = \omega/2\pi = 20.0/2\pi = \mathbf{3.18\ \text{Hz}}$
+
+(d) $v = \omega/k = 20.0/3.00 = \mathbf{6.67\ \text{m/s}}$
+
+(e) $v_{y,max} = A\omega = (0.200)(20.0) = \mathbf{4.00\ \text{m/s}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{ความเร็วคลื่นในเส้นเชือก}
+
+\begin{definebox}[ความเร็วคลื่นตามขวางในเส้นเชือก]
+ความเร็วคลื่นขึ้นกับแรงดึง $T$ และมวลต่อความยาว $\mu = m/L$:
+\[ v = \sqrt{\frac{T}{\mu}} \]
+เส้นเชือกตึงมากหรือเบามาก $\Rightarrow$ คลื่นเร็ว
+\end{definebox}
+
+\begin{examplebox}[16.2 — ความเร็วในเส้นเชือก]
+เส้นเชือกมวล $m = 0.300$ kg ยาว $L = 6.00$ m ดึงด้วยแรง $T = 200$ N
+จงหา (a) $\mu$ (b) ความเร็วคลื่น (c) ถ้าเพิ่มแรงดึงเป็น 800 N ความเร็วเป็นเท่าใด
+
+\begin{solutionbox}
+(a) $\mu = m/L = 0.300/6.00 = \mathbf{0.0500\ \text{kg/m}}$
+
+(b) $v = \sqrt{T/\mu} = \sqrt{200/0.0500} = \sqrt{4000} = \mathbf{63.2\ \text{m/s}}$
+
+(c) $v' = \sqrt{800/0.0500} = \sqrt{16000} = \mathbf{126\ \text{m/s}}$ (เพิ่มแรงสี่เท่า $\Rightarrow$ เร็วสองเท่า)
+\end{solutionbox}
+\end{examplebox}
+
+\section{การสะท้อนและการส่งผ่านคลื่น}
+
+\begin{definebox}[การสะท้อนที่ขอบเขต]
+\textbf{ปลายตาย (fixed end):} คลื่นสะท้อนกลับและเฟสกลับ (inversion) — เสมือนมีแอมพลิจูดติดลบ
+
+\textbf{ปลายอิสระ (free end):} คลื่นสะท้อนกลับโดยเฟสไม่เปลี่ยน
+
+เมื่อคลื่นผ่านรอยต่อตัวกลางต่างชนิด: มีทั้งการสะท้อนและการส่งผ่านพร้อมกัน
+\end{definebox}
+
+\section{อัตราการถ่ายโอนพลังงาน}
+
+\begin{definebox}[กำลังเฉลี่ยของคลื่นในเส้นเชือก]
+\[ P_{avg} = \tfrac{1}{2}\mu\omega^2 A^2 v \]
+พลังงานแปรตามกำลังสองของแอมพลิจูดและความถี่
+\end{definebox}
+
+\begin{examplebox}[16.3 — กำลังคลื่น]
+เส้นเชือก $\mu = 0.0500$ kg/m, $A = 0.0800$ m, $f = 40.0$ Hz, $v = 30.0$ m/s
+จงหากำลังเฉลี่ยที่ถ่ายโอนโดยคลื่น
+
+\begin{solutionbox}
+$\omega = 2\pi f = 2\pi(40.0) = 251$ rad/s
+\[ P_{avg} = \tfrac{1}{2}(0.0500)(251)^2(0.0800)^2(30.0) \]
+\[ P_{avg} = \tfrac{1}{2}(0.0500)(63001)(0.00640)(30.0) \approx \mathbf{302\ \text{W}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{สมการคลื่นเชิงเส้น}
+
+\begin{definebox}[สมการคลื่น (Wave Equation)]
+ฟังก์ชันคลื่นใดๆ ที่เดินทางในเส้นเชือกต้องสอดคล้องกับ:
+\[ \frac{\partial^2 y}{\partial x^2} = \frac{1}{v^2}\frac{\partial^2 y}{\partial t^2} \]
+โดย $v = \sqrt{T/\mu}$
+
+คลื่นไซน์ $y = A\sin(kx - \omega t)$ เป็นคำตอบของสมการนี้ เพราะ $v = \omega/k$
+\end{definebox}
+
+\begin{examplebox}[16.4 — ตรวจสอบสมการคลื่น]
+แสดงว่า $y(x,t) = A\sin(kx - \omega t)$ สอดคล้องกับสมการคลื่น
+
+\begin{solutionbox}
+\[ \frac{\partial y}{\partial x} = Ak\cos(kx-\omega t) \implies \frac{\partial^2 y}{\partial x^2} = -Ak^2\sin(kx-\omega t) \]
+\[ \frac{\partial y}{\partial t} = -A\omega\cos(kx-\omega t) \implies \frac{\partial^2 y}{\partial t^2} = -A\omega^2\sin(kx-\omega t) \]
+แทนในสมการ: $-Ak^2\sin = \dfrac{1}{v^2}(-A\omega^2\sin)$ $\Rightarrow$ $k^2 = \dfrac{\omega^2}{v^2}$ $\Rightarrow$ $v = \dfrac{\omega}{k}$ \quad (สอดคล้อง)
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[16.5 — สมการคลื่นจากเงื่อนไข]
+เส้นเชือก $\mu = 0.0200$ kg/m แรงดึง $T = 20.0$ N สั่นที่ $f = 50.0$ Hz, $A = 0.0500$ m
+จงเขียนสมการคลื่น (ที่ $t=0$, $x=0$: $y=0$ และเคลื่อนในทิศ $+x$)
+
+\begin{solutionbox}
+$v = \sqrt{T/\mu} = \sqrt{20.0/0.0200} = 31.6$ m/s
+
+$\omega = 2\pi(50.0) = 314$ rad/s, \quad $k = \omega/v = 314/31.6 = 9.94$ rad/m
+
+$y(x,t) = (0.0500)\sin(9.94x - 314t)$ m
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[คลื่น]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ความเร็วคลื่น $v = \lambda f$ ไม่ใช่ความเร็วของอนุภาคตัวกลาง
+  \item ความเร็วอนุภาค $v_y = \partial y/\partial t$ มีทิศตั้งฉากกับ $v_{wave}$
+  \item พลังงานคลื่นแปรตาม $A^2$ ไม่ใช่ $A$
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E16.1]
+คลื่น $y = (0.150\ \text{m})\sin(2.00x - 4.00t)$ (SI)
+จงหา (a) $A$ (b) $\lambda$ (c) $f$ (d) $v$ (e) ทิศทางการเดินทาง
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E16.2]
+เส้นเชือกมวล $m = 0.450$ kg ยาว $L = 9.00$ m ดึงด้วย $T = 450$ N
+จงหา (a) $\mu$ (b) $v$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E16.3]
+คลื่น $y = (0.100\ \text{m})\sin(5.00x + 15.0t)$ (SI)
+จงหา (a) ทิศทาง (b) $v$ (c) ความเร็วอนุภาคสูงสุด
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E16.4]
+เส้นเชือก $\mu = 0.0400$ kg/m, $T = 160$ N, $A = 0.0600$ m, $f = 60.0$ Hz
+จงหากำลังเฉลี่ย
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E16.5]
+เส้นเชือกยาว 8.00 m ดึงด้วย $T = 320$ N มวลรวม $m = 0.128$ kg
+คลื่นความถี่ $f = 25.0$ Hz
+จงหา (a) ความเร็วคลื่น (b) ความยาวคลื่น
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E16.6]
+จงเขียนสมการคลื่นตามขวางในเส้นเชือกที่มี:
+$A = 0.0300$ m, $\lambda = 0.800$ m, $f = 20.0$ Hz เคลื่อนในทิศ $-x$
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P16.1]
+คลื่น $y = (0.0500\ \text{m})\sin(2.50x - 6.00t + \pi/3)$ (SI)
+จงหา (a) $A$ (b) $k$ (c) $\omega$ (d) $\lambda$ (e) $T$ (f) $f$ (g) $v$ \\
+และหาตำแหน่งและความเร็วของอนุภาคที่ $x = 1.00$ m ณ $t = 0.200$ s
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P16.2]
+สายกีตาร์ยาว $L = 0.640$ m แรงดึง $T = 54.0$ N มวล $m = 4.00 \times 10^{-3}$ kg
+จงหา (a) ความเร็วคลื่น (b) ถ้าต้องการให้ $v = 200$ m/s ต้องใช้แรงดึงเท่าใด
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P16.3]
+เส้นเชือก $\mu = 0.0120$ kg/m, $T = 108$ N
+คลื่น $A = 0.0700$ m เดินทางในทิศ $+x$
+จงหา (a) $v$ (b) $P_{avg}$ (c) $\lambda$ ถ้า $f = 15.0$ Hz
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P16.4]
+เส้นเชือกสองเส้นต่อกัน: เส้น 1 ($\mu_1 = 0.0400$ kg/m) และเส้น 2 ($\mu_2 = 0.0100$ kg/m)
+ดึงด้วยแรงเดียวกัน $T = 250$ N
+คลื่นในเส้น 1 มีความถี่ $f = 60.0$ Hz ยาวคลื่น $\lambda_1$
+จงหา $\lambda_1$ และ $\lambda_2$ และอัตราส่วน $v_2/v_1$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P16.5]
+คลื่นตามขวางในเส้นเชือกมีสมการ $y = (0.350\ \text{m})\sin(10\pi t - 3\pi x + \pi/4)$ (SI)
+จงหา (a) แอมพลิจูด (b) ความถี่ (c) ความเร็ว (d) ความเร็วอนุภาคสูงสุด \\
+(e) ความเร่งอนุภาคสูงสุด
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P16.6]
+เส้นเชือกสั่นที่ $f = 120$ Hz ด้วย $A = 0.0800$ m
+เส้นเชือกมี $\mu = 0.0200$ kg/m ดึงด้วย $T = 80.0$ N
+จงหา (a) $v$ (b) $\lambda$ (c) $P_{avg}$ (d) เขียนสมการคลื่น ($\phi = 0$)
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P16.1: $A=0.0500$ m, $k=2.50$ rad/m, $\omega=6.00$ rad/s, $\lambda=2.51$ m, $T=1.05$ s, $f=0.955$ Hz, $v=2.40$ m/s; ที่ $x=1$, $t=0.2$: $y\approx0.0469$ m, $v_y\approx -0.156$ m/s \\
+P16.2: (a) $v = 93.0$ m/s \quad (b) $T = 93.8$ N \\
+P16.3: (a) $v = 95.0$ m/s \quad (b) $P_{avg} = 272$ W \quad (c) $\lambda = 6.33$ m \\
+P16.4: $v_1 = 79.1$ m/s, $\lambda_1 = 1.32$ m; $v_2 = 158$ m/s, $\lambda_2 = 2.63$ m; $v_2/v_1 = 2.00$ \\
+P16.5: (a) 0.350 m \quad (b) 5.00 Hz \quad (c) 3.33 m/s \quad (d) 11.0 m/s \quad (e) 346 m/s$^2$ \\
+P16.6: (a) 63.2 m/s \quad (b) 0.527 m \quad (c) 193 W \quad (d) $y=(0.0800)\sin(11.9x-754t)$ m
+\end{tcolorbox}
+
+\end{document}

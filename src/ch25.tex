@@ -1,0 +1,357 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 25 — ศักย์ไฟฟ้า}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{25.\arabic{equation}}
+\renewcommand{\thesection}{25.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 25}\\[0.5em]
+  {\fontsize{16}{22}\selectfont\bfseries ศักย์ไฟฟ้า}\\[0.3em]
+  {\fontsize{12}{17}\selectfont\color{gray} Electric Potential}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{25.1} & ความต่างศักย์และศักย์ไฟฟ้า \\[4pt]
+      \textbf{25.2} & ความต่างศักย์ในสนามไฟฟ้าสม่ำเสมอ \\[4pt]
+      \textbf{25.3} & ศักย์ไฟฟ้าจากประจุจุด \\[4pt]
+      \textbf{25.4} & หาสนามไฟฟ้าจากศักย์ไฟฟ้า \\[4pt]
+      \textbf{25.5} & ศักย์ไฟฟ้าจากการกระจายประจุต่อเนื่อง \\[4pt]
+      \textbf{25.6} & ตัวนำที่มีประจุและศักย์ไฟฟ้า \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+ศักย์ไฟฟ้าเป็นปริมาณสเกลาร์ที่สะดวกกว่าสนามไฟฟ้าในการคำนวณพลังงาน
+\textbf{ความต่างศักย์ (Voltage)} คือพลังงานต่อหน่วยประจุ และเกี่ยวข้องโดยตรงกับงานที่ทำในการเคลื่อนประจุ
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{ความต่างศักย์และศักย์ไฟฟ้า}
+
+\begin{definebox}[ศักย์ไฟฟ้าและความต่างศักย์]
+\textbf{ความต่างศักย์ไฟฟ้า} (potential difference) หรือ \textbf{แรงดันไฟฟ้า}:
+\[ \Delta V = V_B - V_A = \frac{\Delta U}{q} = -\int_A^B \vec{E}\cdot d\vec{s} \]
+
+งานที่สนามไฟฟ้าทำในการเคลื่อนประจุ $q$ จาก $A$ ถึง $B$:
+\[ W = q(V_A - V_B) = -q\Delta V \]
+
+หน่วย: $[V] = $ J/C $= $ โวลต์ (Volt)
+
+\textbf{ศักย์ไฟฟ้า} (electric potential): ปริมาณสเกลาร์, กำหนดจุดอ้างอิง $V(\infty) = 0$
+\end{definebox}
+
+\begin{examplebox}[25.1 — งานจากแรงไฟฟ้า]
+โปรตอน ($q = +e = 1.602\times10^{-19}$ C) เคลื่อนจากจุดที่ $V_A = +200$ V
+ถึงจุดที่ $V_B = -100$ V
+จงหา (a) งานที่แรงไฟฟ้าทำ (b) งานที่แรงภายนอกต้องทำ (c) การเปลี่ยน KE
+
+\begin{solutionbox}
+(a) $W_{elec} = q(V_A - V_B) = (1.602\times10^{-19})(200-(-100)) = \mathbf{4.81\times10^{-17}\ \text{J}}$
+
+(b) $W_{ext} = -W_{elec} = \mathbf{-4.81\times10^{-17}\ \text{J}}$ (สนามช่วยเร่ง ไม่ต้องทำงานเพิ่ม)
+
+(c) $\Delta KE = W_{elec} = +4.81\times10^{-17}$ J (โปรตอนเร็วขึ้น)
+\end{solutionbox}
+\end{examplebox}
+
+\section{ความต่างศักย์ในสนามไฟฟ้าสม่ำเสมอ}
+
+\begin{definebox}[ศักย์ในสนามสม่ำเสมอ]
+ในสนามสม่ำเสมอ $\vec{E}$ ทิศ $+x$:
+\[ \Delta V = V_B - V_A = -E\,\Delta x = -E(x_B - x_A) \]
+
+\textbf{หน่วยของ $E$:} V/m $=$ N/C
+
+\textbf{Equipotential surfaces:} ระนาบตั้งฉากกับ $\vec{E}$
+
+ระหว่างแผ่นคู่ขนาน: $E = |\Delta V|/d$
+\end{definebox}
+
+\begin{examplebox}[25.2 — ความต่างศักย์ระหว่างแผ่นคู่ขนาน]
+แผ่นคู่ขนานห่างกัน $d = 0.0500$ m สนาม $E = 800$ N/C (ทิศ $+x$)
+จงหา (a) $V_A - V_B$ ที่ระยะ $d$ (b) ถ้าปล่อยอิเล็กตรอนจากแผ่นลบ หาความเร็วเมื่อชนแผ่นบวก
+
+\begin{solutionbox}
+(a) $\Delta V = -Ed = -(800)(0.0500) = -40.0$ V
+
+$V_A - V_B = 40.0$ V (แผ่นบวกมีศักย์สูงกว่า)
+
+(b) อิเล็กตรอน ($q = -e$) ถูกดูดโดยแผ่นบวก (ศักย์สูงกว่า):
+
+$\Delta KE = |q|\Delta V = (1.602\times10^{-19})(40.0) = 6.408\times10^{-18}$ J
+
+$v = \sqrt{2\Delta KE/m_e} = \sqrt{2(6.408\times10^{-18})/(9.109\times10^{-31})} = \mathbf{3.75\times10^6\ \text{m/s}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{ศักย์ไฟฟ้าจากประจุจุด}
+
+\begin{definebox}[ศักย์จากประจุจุดและกลุ่มประจุ]
+ศักย์ไฟฟ้าจากประจุจุด $q$ ที่ระยะ $r$ (อ้างอิง $V = 0$ ที่ $\infty$):
+\[ V = k_e\frac{q}{r} \]
+
+ศักย์เป็นปริมาณสเกลาร์ — รวมด้วยการบวกธรรมดา:
+\[ V_{total} = k_e\sum_i\frac{q_i}{r_i} \]
+
+พลังงานศักย์ไฟฟ้าของระบบประจุสองตัว:
+\[ U = k_e\frac{q_1 q_2}{r_{12}} \]
+\end{definebox}
+
+\begin{examplebox}[25.3 — ศักย์จากไดโพลไฟฟ้า]
+ไดโพลไฟฟ้า: $q_1 = +3.00\ \mu$C ที่ $(0, 0.300\ \text{m})$; $q_2 = -3.00\ \mu$C ที่ $(0, -0.300\ \text{m})$
+จงหาศักย์ที่จุด $P = (0.400\ \text{m},\ 0)$ และพลังงานต้องใช้นำประจุ $q = +2.00\ \mu$C จาก $\infty$ มาที่ $P$
+
+\begin{solutionbox}
+$r_1 = r_2 = \sqrt{0.4^2+0.3^2} = 0.500$ m
+
+$V_P = k_e(q_1/r_1 + q_2/r_2) = k_e(3.00\times10^{-6}/0.5 + (-3.00\times10^{-6})/0.5) = \mathbf{0}$ V
+
+(สมมาตร — ไดโพลที่ตำแหน่ง $\perp$ แกนมีศักย์เป็นศูนย์)
+
+งาน $= qV_P = (2.00\times10^{-6})(0) = \mathbf{0\ \text{J}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{หาสนามไฟฟ้าจากศักย์ไฟฟ้า}
+
+\begin{definebox}[ความสัมพันธ์ $\vec{E}$ และ $V$]
+สนามไฟฟ้าเป็น gradient ของศักย์ไฟฟ้า (เครื่องหมายลบ):
+\[ E_x = -\frac{\partial V}{\partial x}, \quad E_y = -\frac{\partial V}{\partial y}, \quad E_z = -\frac{\partial V}{\partial z} \]
+
+หรือ $\vec{E} = -\nabla V$
+
+ถ้า $V = V(r)$ เท่านั้น (สมมาตรทรงกลม):
+\[ E = -\frac{dV}{dr} \]
+
+\textbf{สรุป:} $\vec{E}$ ชี้จากศักย์สูงสู่ศักย์ต่ำ; $\vec{E}$ ตั้งฉากกับ equipotential surfaces
+\end{definebox}
+
+\begin{examplebox}[25.4 — หาสนามจากศักย์]
+ศักย์ไฟฟ้า $V = 3x^2y - 2yz^2$ (โวลต์, SI)
+จงหา $\vec{E}$ ที่จุด $(1.00, 0, -2.00)$ m
+
+\begin{solutionbox}
+$E_x = -\partial V/\partial x = -6xy$; ที่จุดนั้น $= -6(1)(0) = 0$
+
+$E_y = -\partial V/\partial y = -(3x^2 - 2z^2)$; ที่จุดนั้น $= -(3(1)^2 - 2(-2)^2) = -(3-8) = +5$ V/m
+
+$E_z = -\partial V/\partial z = -(-4yz) = 4yz$; ที่จุดนั้น $= 4(0)(-2) = 0$
+
+$\vec{E} = \mathbf{5.00\hat{j}\ \text{V/m}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{ศักย์ไฟฟ้าจากการกระจายประจุต่อเนื่อง}
+
+\begin{definebox}[ศักย์จากประจุต่อเนื่อง]
+\[ V = k_e\int\frac{dq}{r} \]
+
+\textbf{วงแหวนประจุ} รัศมี $a$, ประจุรวม $Q$, ที่จุดบนแกนระยะ $x$:
+\[ V = \frac{k_eQ}{\sqrt{x^2+a^2}} \]
+
+\textbf{ดิสก์ประจุ} รัศมี $R$, ความหนาแน่น $\sigma$, บนแกน:
+\[ V = \frac{\sigma}{2\epsilon_0}\left(\sqrt{x^2+R^2} - x\right) \]
+\end{definebox}
+
+\begin{examplebox}[25.5 — ศักย์จากวงแหวนและยืนยันสนามไฟฟ้า]
+วงแหวนรัศมี $a = 0.100$ m มีประจุ $Q = +6.00\ \mu$C
+(a) หา $V$ บนแกนที่ $x = 0.200$ m
+(b) ยืนยัน $E_x = -dV/dx$ ตรงกับสูตรโดยตรง
+
+\begin{solutionbox}
+(a) $r = \sqrt{x^2+a^2} = \sqrt{0.04+0.01} = \sqrt{0.05} = 0.2236$ m
+
+$V = k_eQ/r = (8.988\times10^9)(6\times10^{-6})/0.2236 = \mathbf{2.41\times10^5\ \text{V}}$
+
+(b) $E_x = -\dfrac{dV}{dx} = k_eQ\cdot\dfrac{x}{(x^2+a^2)^{3/2}}$
+
+$= (8.988\times10^9)(6\times10^{-6})\cdot\dfrac{0.200}{(0.05)^{3/2}} = \mathbf{9.65\times10^5\ \text{N/C}}$ ✓
+\end{solutionbox}
+\end{examplebox}
+
+\section{ตัวนำที่มีประจุและศักย์ไฟฟ้า}
+
+\begin{definebox}[ตัวนำในสมดุลสถิต — ศักย์]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ผิวตัวนำเป็น equipotential — $V$ เท่ากันทุกจุดบนผิว
+  \item ภายในตัวนำ $V$ เท่ากับ $V$ บนผิว
+  \item ทรงกลมตัวนำรัศมี $R$, ประจุ $Q$: $V_{surface} = k_eQ/R$
+  \item บริเวณที่มีความโค้งสูง (ปลายแหลม): $\sigma$ สูง $\to$ $E$ สูง
+\end{itemize}
+
+ศักย์ภายนอกตัวนำทรงกลม:
+\[ V = k_e\frac{Q}{r} \quad (r \geq R) \]
+\end{definebox}
+
+\begin{pitfallbox}[ศักย์ไฟฟ้า]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $V$ เป็นสเกลาร์ — บวกพีชคณิต ไม่ต้องคำนึงทิศ (ต่างจาก $\vec{E}$)
+  \item $V = 0$ ไม่ได้แปลว่า $\vec{E} = 0$ (และในทางกลับกัน)
+  \item อิเล็กตรอน ($q < 0$) เคลื่อนจาก $V$ ต่ำ $\to$ สูง โดยธรรมชาติ (ตรงข้ามกับประจุบวก)
+  \item หน่วย: eV $= 1.602\times10^{-19}$ J — ใช้ในฟิสิกส์อนุภาค
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E25.1]
+โปรตอนเร่งจากหยุดนิ่งผ่านความต่างศักย์ $\Delta V = 5000$ V
+จงหา (a) งานที่สนามทำ (b) ความเร็วสุดท้าย
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E25.2]
+แผ่นคู่ขนานมีความต่างศักย์ $120$ V ห่างกัน $d = 0.0150$ m
+จงหา (a) สนามไฟฟ้าระหว่างแผ่น (b) งานที่ทำในการเคลื่อนอิเล็กตรอนจากแผ่นหนึ่งไปอีกแผ่น
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E25.3]
+ประจุ $q_1 = +4.00\ \mu$C ที่จุดกำเนิด; $q_2 = -2.00\ \mu$C ที่ $(0.300\ \text{m}, 0)$
+จงหาศักย์ที่จุด $P = (0, 0.400\ \text{m})$ และพลังงานศักย์ของระบบ
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E25.4]
+ศักย์ไฟฟ้า $V = 4x^2 - 3y$ (V, SI) จงหา $\vec{E}$ ที่จุด $(2.00, -1.00, 0)$ m
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E25.5]
+วงแหวนรัศมี $a = 0.0500$ m มีประจุ $Q = +3.00\ \mu$C
+จงหา $V$ บนแกนที่ $x = 0$ m, $x = 0.0500$ m, $x = 0.200$ m
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E25.6]
+ตัวนำทรงกลมรัศมี $R = 0.0400$ m มีประจุ $Q = +8.00\ \mu$C
+จงหา $V$ ที่ผิวทรงกลม และ $V$ ที่ $r = 0.100$ m
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P25.1]
+อิเล็กตรอนถูกยิงด้วยความเร็ว $v_0 = 4.00\times10^6$ m/s เข้าหาแผ่นบวก
+ห่างจากแผ่น $d = 0.0200$ m ความต่างศักย์ระหว่างแผ่น $\Delta V = 100$ V
+(a) อิเล็กตรอนมีพลังงานพอถึงแผ่นบวกหรือไม่
+(b) ถ้าถึง หาความเร็วเมื่อชน; ถ้าไม่ถึง หาระยะใกล้สุด
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P25.2]
+ประจุสี่ตัวที่มุมสี่เหลี่ยมจัตุรัสด้านยาว $a = 0.200$ m:
+$q_1 = +q$, $q_2 = -q$, $q_3 = +q$, $q_4 = -q$ (สลับมุม, $q = 3.00\ \mu$C)
+จงหา (a) $V$ ที่ศูนย์กลาง (b) พลังงานรวมของระบบประจุ
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P25.3]
+สองทรงกลมตัวนำต่อกันด้วยลวด: รัศมี $R_1 = 0.020$ m, $R_2 = 0.060$ m
+ประจุรวม $Q_{total} = 12.0\ \mu$C เมื่อสมดุล
+(a) หาประจุบนแต่ละทรงกลม (b) สนามที่ผิวแต่ละทรงกลม
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P25.4]
+วงแหวนสม่ำเสมอรัศมี $a = 0.100$ m ประจุรวม $Q = +5.00\ \mu$C
+อิเล็กตรอนหยุดนิ่งที่จุดศูนย์กลางวงแหวน
+(a) หาศักย์ที่ศูนย์กลาง (b) ถ้าปล่อยอิเล็กตรอนจากศูนย์กลาง
+จงหาความเร็วบนแกนที่ $x = 0.300$ m
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P25.5]
+ศักย์ไฟฟ้าในบริเวณหนึ่ง: $V = 2xy^2 - xz^3$ (V, SI)
+(a) จงหา $\vec{E}$ ที่จุด $(1.00, 2.00, -1.00)$ m
+(b) หาความหนาแน่นประจุ $\rho$ ณ จุดนั้น โดยใช้ $\nabla^2 V = -\rho/\epsilon_0$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P25.6]
+ดิสก์ฉนวนรัศมี $R = 0.100$ m ความหนาแน่น $\sigma = +6.00\ \mu$C/m$^2$
+จงหา $V$ บนแกนที่ $x = 0.050$ m และ $x = 0.200$ m
+ใช้สูตร $V = \dfrac{\sigma}{2\epsilon_0}\left(\sqrt{x^2+R^2}-x\right)$
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P25.1: $KE_0 = \frac{1}{2}m_e v_0^2 = 7.27\times10^{-18}$ J; $\Delta U = e\Delta V = 1.60\times10^{-17}$ J $> KE_0$ ดังนั้นไม่ถึง; $x_{max} = d\cdot KE_0/\Delta U = 9.09$ mm \\
+P25.2: (a) $V_{center} = 0$ (สมมาตร, ประจุเครื่องหมายตรงข้ามอยู่มุมตรงข้าม) \quad (b) $U = -2k_eq^2/a - 2k_eq^2/a + 4k_eq^2/(a\sqrt{2}) = -4.59\times10^{-1}$ J \\
+P25.3: (a) $q_1/q_2 = R_1/R_2 = 1/3$; $q_1 = 3.00\ \mu$C, $q_2 = 9.00\ \mu$C \quad (b) $E_1 = k_eq_1/R_1^2 = 6.74\times10^7$ N/C; $E_2 = k_eq_2/R_2^2 = 2.25\times10^7$ N/C \\
+P25.4: (a) $V = k_eQ/a = 4.49\times10^5$ V (b) $\Delta KE = e(V_0 - V_f)$; $V_f = k_eQ/\sqrt{x^2+a^2} = 1.35\times10^5$ V; $v = 2.82\times10^8$ m/s \\
+P25.5: (a) $E_x = -(2y^2-z^3) = -(8-(-1)) = -9$ V/m; $E_y = -4xy = -8$ V/m; $E_z = 3xz^2 = 3$ V/m; $\vec{E} = -9\hat{i}-8\hat{j}+3\hat{k}$ V/m \quad (b) $\nabla^2 V = 0 - 2x - 0 = -2$; $\rho = 2\epsilon_0 = 1.77\times10^{-11}$ C/m$^3$ \\
+P25.6: $x = 0.050$ m: $V = \frac{\sigma}{2\epsilon_0}(\sqrt{0.0125}-0.050) = 3.12\times10^5$ V; $x = 0.200$ m: $V = \frac{\sigma}{2\epsilon_0}(\sqrt{0.05}-0.200) = 1.02\times10^5$ V
+\end{tcolorbox}
+
+\end{document}

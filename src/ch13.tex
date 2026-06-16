@@ -1,0 +1,326 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 13 — ความโน้มถ่วงสากล}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{13.\arabic{equation}}
+\renewcommand{\thesection}{13.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 13}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries ความโน้มถ่วงสากล}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Universal Gravitation}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{13.1} & กฎความโน้มถ่วงสากลของนิวตัน \\[4pt]
+      \textbf{13.2} & ความเร่งโน้มถ่วงอิสระและน้ำหนัก \\[4pt]
+      \textbf{13.3} & กฎของเคปเลอร์และการเคลื่อนที่ในวงโคจร \\[4pt]
+      \textbf{13.4} & พลังงานศักย์โน้มถ่วงและพลังงานวงโคจร \\[4pt]
+      \textbf{13.5} & ความเร็วหลุดพ้น \\[4pt]
+      \textbf{13.6} & สนามโน้มถ่วง \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้ขยายจากแรงโน้มถ่วง $g = 9.80$ m/s$^2$ ที่ผิวโลก สู่\textbf{กฎความโน้มถ่วงสากล}
+ซึ่งอธิบายแรงระหว่างมวลทุกคู่ในเอกภพ
+กฎของเคปเลอร์ พลังงานวงโคจร และความเร็วหลุดพ้น ล้วนเป็นผลลัพธ์จากกฎนี้
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{กฎความโน้มถ่วงสากลของนิวตัน}
+
+\begin{definebox}[กฎความโน้มถ่วงสากล (Newton's Law of Universal Gravitation)]
+แรงดึงดูดระหว่างมวล $m_1$ และ $m_2$ ที่ระยะห่าง $r$:
+\[ F_g = G\frac{m_1 m_2}{r^2} \]
+ค่าคงที่ $G = 6.674 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$
+
+แรงเป็นแรงดึงดูด ชี้จากแต่ละมวลไปหามวลอื่น (กฎข้อสาม: $\vec{F}_{12} = -\vec{F}_{21}$)
+\end{definebox}
+
+\begin{examplebox}[13.1 — แรงโน้มถ่วงระหว่างดาว]
+ดาวสองดวง มวล $m_1 = 2.00 \times 10^{30}$ kg และ $m_2 = 5.00 \times 10^{29}$ kg
+ห่างกัน $r = 4.00 \times 10^{11}$ m
+จงหาแรงโน้มถ่วงระหว่างกัน
+
+\begin{solutionbox}
+\[ F_g = G\frac{m_1 m_2}{r^2} = (6.674\times10^{-11})\frac{(2.00\times10^{30})(5.00\times10^{29})}{(4.00\times10^{11})^2} \]
+\[ F_g = \frac{6.674\times10^{-11} \times 1.00\times10^{60}}{1.60\times10^{23}} \approx \mathbf{4.17\times10^{26}\ \text{N}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{ความเร่งโน้มถ่วงอิสระและน้ำหนัก}
+
+\begin{definebox}[ความเร่งโน้มถ่วง $g$ ที่ระยะ $r$ จากศูนย์กลางโลก]
+\[ g = \frac{GM_E}{r^2} \]
+ที่ผิวโลก ($r = R_E = 6.371 \times 10^6$ m):
+$g_s = \dfrac{GM_E}{R_E^2} \approx 9.80$ m/s$^2$
+
+น้ำหนักจริง (True Weight) $= mg$ กับน้ำหนักปรากฏ (Apparent Weight) ต่างกันเมื่อมีความเร่ง
+\end{definebox}
+
+\section{กฎของเคปเลอร์และการเคลื่อนที่ในวงโคจร}
+
+\begin{definebox}[กฎของเคปเลอร์ (Kepler's Laws)]
+\textbf{กฎที่ 1 (กฎวงรี):} ดาวเคราะห์เคลื่อนที่เป็นวงรี โดยดวงอาทิตย์อยู่ที่โฟกัสหนึ่ง
+
+\textbf{กฎที่ 2 (กฎพื้นที่):} เส้นที่ลากจากดวงอาทิตย์ถึงดาวเคราะห์กวาดพื้นที่เท่ากันในเวลาเท่ากัน
+$\Rightarrow$ อนุรักษ์โมเมนตัมเชิงมุม: $L = mr^2\omega = \text{คงตัว}$
+
+\textbf{กฎที่ 3 (กฎคาบ):}
+\[ T^2 = \left(\frac{4\pi^2}{GM_s}\right)r^3 = K_s r^3 \]
+โดย $K_s = 2.97 \times 10^{-19}$ s$^2$/m$^3$ สำหรับระบบสุริยะ
+\end{definebox}
+
+\begin{examplebox}[13.2 — วงโคจรดาวเทียม]
+ดาวเทียมโคจรรอบโลกที่ความสูง $h = 200$ km เหนือผิวโลก
+$R_E = 6.371 \times 10^6$ m, $M_E = 5.974 \times 10^{24}$ kg
+จงหาคาบการโคจร $T$ และความเร็ว $v$
+
+\begin{solutionbox}
+$r = R_E + h = 6.371\times10^6 + 2.00\times10^5 = 6.571\times10^6$ m
+
+แรงโน้มถ่วง = แรงสู่ศูนย์กลาง:
+\[ \frac{GM_E m}{r^2} = \frac{mv^2}{r} \implies v = \sqrt{\frac{GM_E}{r}} \]
+\[ v = \sqrt{\frac{(6.674\times10^{-11})(5.974\times10^{24})}{6.571\times10^6}} \approx \mathbf{7788\ \text{m/s}} \]
+\[ T = \frac{2\pi r}{v} = \frac{2\pi(6.571\times10^6)}{7788} \approx \mathbf{5302\ \text{s} \approx 88.4\ \text{min}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[13.3 — กฎที่ 3 ของเคปเลอร์]
+ดาวพฤหัสมีคาบ $T = 11.86$ ปี
+จงหาระยะห่างเฉลี่ยจากดวงอาทิตย์ (เป็น AU)
+($1\ \text{AU} = 1.496 \times 10^{11}$ m)
+
+\begin{solutionbox}
+จาก $T^2 = K_s r^3$ และ $T_E^2 = K_s r_E^3$:
+\[ \frac{T_J^2}{T_E^2} = \frac{r_J^3}{r_E^3} \implies r_J = r_E \left(\frac{T_J}{T_E}\right)^{2/3} = 1\ \text{AU} \times (11.86)^{2/3} \]
+\[ r_J \approx 1 \times 5.20 = \mathbf{5.20\ \text{AU}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{พลังงานศักย์โน้มถ่วงและพลังงานวงโคจร}
+
+\begin{definebox}[พลังงานศักย์โน้มถ่วง]
+ระหว่างมวล $m$ และ $M$ ที่ระยะ $r$ (อ้างอิงที่ $r \to \infty$):
+\[ U = -\frac{GMm}{r} \]
+
+พลังงานรวมวงโคจรวงกลม (radius $r$):
+\[ E = K + U = \frac{1}{2}mv^2 - \frac{GMm}{r} = -\frac{GMm}{2r} \]
+$E < 0$: วงโคจรปิด (bound), $E = 0$: พาราโบลา, $E > 0$: ไฮเปอร์โบลา
+\end{definebox}
+
+\section{ความเร็วหลุดพ้น}
+
+\begin{definebox}[ความเร็วหลุดพ้น (Escape Speed)]
+ความเร็วต่ำสุดที่วัตถุสามารถหลุดพ้นจากสนามโน้มถ่วงได้ (ไปถึง $r \to \infty$):
+\[ v_{esc} = \sqrt{\frac{2GM}{R}} \]
+สำหรับโลก: $v_{esc} = \sqrt{\dfrac{2GM_E}{R_E}} \approx 11.2\ \text{km/s}$
+\end{definebox}
+
+\section{สนามโน้มถ่วง}
+
+\begin{definebox}[สนามโน้มถ่วง]
+สนามโน้มถ่วง ณ จุดใด คือแรงต่อหน่วยมวล:
+\[ \vec{g} = \frac{\vec{F}_g}{m} = -\frac{GM}{r^2}\hat{r} \]
+หน่วย: N/kg = m/s$^2$
+
+สนามโน้มถ่วงภายในทรงกลมสม่ำเสมอที่รัศมี $r < R$:
+\[ g_{inside} = \frac{GM_{\text{in}}}{r^2} = \frac{GM}{R^3}r \]
+($g$ เป็นสัดส่วนกับ $r$ ข้างใน)
+\end{definebox}
+
+\begin{examplebox}[13.4 — พลังงานส่งดาวเทียม]
+ดาวเทียมมวล $m = 500$ kg โคจรวงกลมที่ระยะ $r = 2R_E$ จากศูนย์กลางโลก
+จงหา (a) พลังงานรวม (b) พลังงานที่ต้องใช้ส่งขึ้นจากผิวโลก
+
+\begin{solutionbox}
+$r = 2R_E = 2(6.371\times10^6) = 1.274\times10^7$ m
+
+(a) พลังงานรวมในวงโคจร:
+\[ E_{orb} = -\frac{GM_Em}{2r} = -\frac{(6.674\times10^{-11})(5.974\times10^{24})(500)}{2(1.274\times10^7)} \approx \mathbf{-7.82\times10^9\ \text{J}} \]
+
+(b) พลังงานที่ผิวโลก: $E_i = -\dfrac{GM_Em}{R_E} = -3.13\times10^{10}$ J (ละ KE เริ่มต้น)
+
+$\Delta E = E_{orb} - E_i = -7.82\times10^9 - (-3.13\times10^{10}) \approx \mathbf{2.35\times10^{10}\ \text{J}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[13.5 — ความเร็วหลุดพ้นจากดาวเคราะห์]
+ดาวเคราะห์ดวงหนึ่งมวล $M_p = 4.00 \times 10^{24}$ kg รัศมี $R_p = 3.50 \times 10^6$ m
+จงหาความเร็วหลุดพ้น
+
+\begin{solutionbox}
+\[ v_{esc} = \sqrt{\frac{2GM_p}{R_p}} = \sqrt{\frac{2(6.674\times10^{-11})(4.00\times10^{24})}{3.50\times10^6}} \]
+\[ v_{esc} = \sqrt{\frac{5.339\times10^{14}}{3.50\times10^6}} = \sqrt{1.525\times10^8} \approx \mathbf{1.235\times10^4\ \text{m/s} = 12.35\ \text{km/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[ความโน้มถ่วงสากล]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $r$ วัดจาก\textbf{ศูนย์กลาง} ของมวล ไม่ใช่จากผิว
+  \item พลังงานศักย์ $U = -GMm/r$ เป็น\textbf{ลบเสมอ} (อ้างอิงที่อนันต์)
+  \item ความเร็วหลุดพ้นไม่ขึ้นกับทิศทาง แต่ขึ้นกับจุดที่ยิง
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E13.1]
+จงหาแรงโน้มถ่วงระหว่างโลก ($M_E = 5.974 \times 10^{24}$ kg)
+และดวงจันทร์ ($M_m = 7.348 \times 10^{22}$ kg)
+ที่ระยะห่าง $r = 3.844 \times 10^8$ m
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E13.2]
+ดาวเทียมโคจรวงกลมรอบโลกที่ระยะ $r = 3R_E$
+จงหาความเร็ว คาบ และพลังงานรวมของดาวเทียม ($m = 200$ kg)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E13.3]
+ดาวอังคารมีคาบ $T = 1.881$ ปี
+จงหาระยะห่างเฉลี่ยจากดวงอาทิตย์ (เป็น AU)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E13.4]
+จงหาความเร็วหลุดพ้นจากดวงจันทร์
+($M_m = 7.348 \times 10^{22}$ kg, $R_m = 1.737 \times 10^6$ m)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E13.5]
+จงหา $g$ ที่ระยะสูง $h = 500$ km เหนือผิวโลก
+($R_E = 6.371 \times 10^6$ m, $g_s = 9.80$ m/s$^2$)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E13.6]
+ดาวเทียมวงกลมคาบ $T = 24.0$ ชั่วโมง (ดาวเทียมค้างฟ้า)
+จงหารัศมีวงโคจรจากศูนย์กลางโลก
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P13.1]
+จงหาแรงโน้มถ่วงสุทธิที่กระทำต่อวัตถุมวล $m = 1.00$ kg
+ซึ่งอยู่กึ่งกลางระหว่างโลก ($M_E = 5.974 \times 10^{24}$ kg)
+และดวงจันทร์ ($M_m = 7.348 \times 10^{22}$ kg, $d = 3.844 \times 10^8$ m)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P13.2]
+สถานีอวกาศ ISS โคจรที่ความสูง $h = 408$ km เหนือผิวโลก
+(a) จงหาความเร็วโคจร
+(b) จงหาคาบการโคจร
+(c) จงหา $g$ ที่ระดับนั้น
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P13.3]
+ดาวเคราะห์นอกระบบสุริยะมีระยะห่างจากดาวฤกษ์ $r = 0.520$ AU
+ดาวฤกษ์มีมวล $M_* = 1.20 M_{\odot}$ ($M_{\odot} = 1.989 \times 10^{30}$ kg)
+จงหาคาบการโคจรของดาวเคราะห์
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P13.4]
+ยานอวกาศมวล $m = 1000$ kg โคจรวงกลมรอบดาวอังคาร ($M_M = 6.418 \times 10^{23}$ kg, $R_M = 3.39 \times 10^6$ m) ที่ความสูง $h = 200$ km
+จงหา (a) ความเร็ว (b) พลังงานรวม (c) พลังงานที่ต้องใช้เพิ่มวงโคจรเป็น $h = 600$ km
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P13.5]
+ดาวนิวตรอนมวล $M = 2.00 M_{\odot}$ รัศมี $R = 10.0$ km
+จงหา (a) $g$ ที่ผิว (b) ความเร็วหลุดพ้น
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P13.6]
+วัตถุมวล $m$ ตกอิสระจากหยุดนิ่ง ณ ระยะ $r = 4R_E$ จากศูนย์กลางโลก
+จงหาความเร็วเมื่อถึงผิวโลก (ไม่มีชั้นบรรยากาศ)
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P13.1: $F_{net} \approx 3.32 \times 10^{-5}$ N (ชี้ไปทางดวงจันทร์) \\
+P13.2: (a) $v \approx 7659$ m/s \quad (b) $T \approx 5540$ s $\approx$ 92.3 min \quad (c) $g \approx 8.70$ m/s$^2$ \\
+P13.3: $T \approx 0.333$ ปี $\approx 122$ วัน \\
+P13.4: (a) $v \approx 3453$ m/s \quad (b) $E \approx -3.15 \times 10^9$ J \quad (c) $\Delta E \approx 1.43 \times 10^8$ J \\
+P13.5: (a) $g \approx 1.33 \times 10^{12}$ m/s$^2$ \quad (b) $v_{esc} \approx 1.63 \times 10^8$ m/s \\
+P13.6: $v \approx 9910$ m/s
+\end{tcolorbox}
+
+\end{document}

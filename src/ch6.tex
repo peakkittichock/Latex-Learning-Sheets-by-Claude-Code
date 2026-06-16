@@ -1,0 +1,633 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta, calc}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 6 — การเคลื่อนที่เป็นวงกลมและการประยุกต์กฎนิวตัน}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt,
+  boxrule=0.4pt
+}
+
+\newtcolorbox{exercisebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=sectionblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=sectionblue,
+  title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{problembox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={โจทย์\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% ── Scratch space ─────────────────────────────────────────────────────────────
+\newcommand{\scratch}[1][6]{%
+  \vskip 5pt%
+  \foreach \i in {1,...,#1}{%
+    \vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}%
+  }%
+  \vskip 6pt%
+}
+
+% ── Line breaking ─────────────────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Numbering ────────────────────────────────────────────────────────────────
+\renewcommand{\theequation}{6.\arabic{equation}}
+\renewcommand{\thesection}{6.\arabic{section}}
+
+% ── Vector commands ───────────────────────────────────────────────────────────
+\newcommand{\ihat}{\hat{\imath}}
+\newcommand{\jhat}{\hat{\jmath}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4, angle=45, opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 6}\\[0.5em]
+  {\fontsize{17}{24}\selectfont\bfseries การเคลื่อนที่เป็นวงกลมและการประยุกต์กฎนิวตัน}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Circular Motion and Other Applications of Newton's Laws}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightblue, colframe=primaryblue,
+    width=0.78\linewidth,
+    boxrule=0.7pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{6.1} & การเคลื่อนที่วงกลมสม่ำเสมอ: แรงสู่ศูนย์กลาง \\[4pt]
+      \textbf{6.2} & การเคลื่อนที่วงกลมไม่สม่ำเสมอ \\[4pt]
+      \textbf{6.3} & การเคลื่อนที่ในกรอบอ้างอิงที่มีความเร่ง \\[4pt]
+      \textbf{6.4} & การเคลื่อนที่ในตัวกลางมีแรงต้าน \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primaryblue!10, colframe=primaryblue,
+  title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue,
+  top=6pt, bottom=6pt
+]
+บทนี้ประยุกต์กฎนิวตันกับสถานการณ์ที่ซับซ้อนขึ้น โดยเฉพาะ\textbf{การเคลื่อนที่เป็นวงกลม}
+ซึ่งต้องมีแรงสุทธิชี้เข้าสู่ศูนย์กลางตลอดเวลา นอกจากนี้ยังครอบคลุมกรอบอ้างอิงที่มีความเร่ง
+(แรงสมมติ) และการเคลื่อนที่ในตัวกลางที่มีแรงต้าน (แรงต้านอากาศ ความเร็วสุดท้าย)
+\end{tcolorbox}
+
+\vspace{0.4cm}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{0}
+\section{การเคลื่อนที่วงกลมสม่ำเสมอ: แรงสู่ศูนย์กลาง}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{ที่มาของความเร่งสู่ศูนย์กลาง:} พิจารณาวัตถุเคลื่อนที่วงกลมรัศมี $r$
+ด้วยอัตราเร็วคงตัว $v$ ในเวลา $\Delta t$ สั้น วัตถุเคลื่อนจากจุด $A$ ถึงจุด $B$
+โดยเวกเตอร์ความเร็ว $\vec{v}$ หมุนมุม $\Delta\theta$ แต่ขนาดคงตัว
+การเปลี่ยนแปลง $|\Delta\vec{v}|$ ชี้เข้าสู่ศูนย์กลาง
+
+จากรูปสามเหลี่ยมความเร็วที่คล้ายกับรูปสามเหลี่ยมตำแหน่ง:
+\[
+\frac{|\Delta\vec{v}|}{v} = \frac{\Delta s}{r}
+\implies |\Delta\vec{v}| = \frac{v\,\Delta s}{r}
+\implies a_c = \lim_{\Delta t\to 0}\frac{|\Delta\vec{v}|}{\Delta t}
+             = \frac{v}{r}\cdot\frac{d s}{d t} = \frac{v^2}{r}
+\]
+
+\begin{definebox}[แรงสู่ศูนย์กลาง (Centripetal Force) — Eq. 6.1]
+แรงสุทธิที่ต้องกระทำต่อวัตถุมวล $m$ เพื่อให้เคลื่อนที่วงกลมรัศมี $r$
+ด้วยอัตราเร็ว $v$:
+\[ \sum F_r = ma_c = \frac{mv^2}{r} \]
+แรงนี้\textbf{ชี้เข้าสู่ศูนย์กลางเสมอ} — อาจเกิดจากแรงดึงเชือก แรงโน้มถ่วง
+แรงปฏิกิริยา หรือแรงเสียดทาน ขึ้นกับสถานการณ์
+\end{definebox}
+
+% Circular motion diagram — Fig 6.1
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.1]
+  \draw[thick, gray!50] (0,0) circle (2cm);
+  \fill (0,0) circle (2pt);
+  \node[below right, font=\small] at (0,0) {ศูนย์กลาง};
+  \fill[primaryblue] (2,0) circle (4pt);
+  \node[right, font=\small] at (2,0) {$m$};
+  \draw[->, thick, red] (2,0) -- (0.5,0) node[above, font=\small] {$\vec{F}_r$ (สู่ศูนย์กลาง)};
+  \draw[->, thick, green!60!black] (2,0) -- (2,1.2) node[right, font=\small] {$\vec{v}$};
+  \draw[dashed, gray] (0,0) -- (2,0) node[midway, below, font=\small] {$r$};
+\end{tikzpicture}
+\end{center}
+
+\begin{pitfallbox}[แรงสู่ศูนย์กลางไม่ใช่แรงชนิดใหม่]
+"แรงสู่ศูนย์กลาง" ไม่ใช่แรงชนิดใหม่ที่เพิ่มเข้ามา
+มันคือ\textbf{ผลลัพธ์} ของแรงจริงๆ (แรงดึง แรงโน้มถ่วง ฯลฯ)
+ที่รวมกันแล้วชี้เข้าสู่ศูนย์กลาง อย่าวาดแรงสู่ศูนย์กลางในแผนภาพแรง
+\end{pitfallbox}
+
+\begin{examplebox}[6.1 — ลูกตุ้มกรวย (Conical Pendulum)]
+ลูกบอลมวล $m$ ผูกเชือกยาว $L$ หมุนเป็นวงกลมแนวระดับรัศมี $r = L\sin\theta$
+เชือกทำมุม $\theta$ กับแนวดิ่ง จงหาอัตราเร็ว $v$ และคาบ $T$
+
+% FBD conical pendulum — Fig 6.8
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.2]
+  % string
+  \draw[thick] (0,3) -- (1.5,1.2);
+  \fill[primaryblue] (1.5,1.2) circle (4pt);
+  \node[right, font=\small] at (1.5,1.2) {$m$};
+  % T arrow
+  \draw[->, thick, primaryblue] (1.5,1.2) -- (0.4,2.6)
+    node[left, font=\small] {$T$};
+  % mg arrow
+  \draw[->, thick, red] (1.5,1.2) -- (1.5,0.0)
+    node[below, font=\small] {$mg$};
+  % T components
+  \draw[dashed, gray] (1.5,1.2) -- (1.5,2.6);
+  \draw[dashed, gray] (0.4,2.6) -- (1.5,2.6);
+  \node[right, font=\tiny] at (1.5,2.0) {$T\cos\theta$};
+  \node[above, font=\tiny] at (1.0,2.6) {$T\sin\theta$};
+  % radius
+  \draw[dashed, gray] (0,1.2) -- (1.5,1.2) node[midway, above, font=\small] {$r$};
+  % angle
+  \draw[gray] (0,3) -- (0,1.0);
+  \draw (0,2.5) arc[start angle=270, end angle=308, radius=0.5]
+    node[midway, below right, font=\small] {$\theta$};
+  % ceiling
+  \fill[gray!40] (-0.3,3.0) rectangle (0.3,3.2);
+  \draw[thick] (-0.3,3.0) -- (0.3,3.0);
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+\textbf{สมดุลแนวดิ่ง} ($\sum F_y = 0$):
+\[ T\cos\theta - mg = 0 \implies T = \frac{mg}{\cos\theta} \]
+
+\textbf{แนวรัศมี} (แรงสุทธิสู่ศูนย์กลาง):
+\[ T\sin\theta = \frac{mv^2}{r} \]
+
+แทน $T$ และ $r = L\sin\theta$:
+\[ \frac{mg}{\cos\theta}\cdot\sin\theta = \frac{mv^2}{L\sin\theta}
+   \implies v^2 = Lg\sin\theta\tan\theta \]
+\[ \boxed{v = \sqrt{Lg\sin\theta\tan\theta}} \]
+
+คาบ: $T_{\text{period}} = \dfrac{2\pi r}{v} = 2\pi\sqrt{\dfrac{L\cos\theta}{g}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[6.2 — อัตราเร็วสูงสุดในโค้งราบ]
+รถยนต์วิ่งในโค้งราบรัศมี $r = 35.0$ m
+สัมประสิทธิ์แรงเสียดทานสถิต $\mu_s = 0.523$
+จงหาอัตราเร็วสูงสุดที่รถไม่ไถล
+
+\begin{solutionbox}
+แรงเสียดทานทำหน้าที่เป็นแรงสู่ศูนย์กลาง สูงสุดที่ $f_{s,\max} = \mu_s n = \mu_s mg$:
+\[ \frac{mv^2}{r} \leq \mu_s mg \implies v_{\max} = \sqrt{\mu_s r g} \]
+\[ v_{\max} = \sqrt{(0.523)(35.0)(9.80)} \approx \mathbf{13.4\ \text{m/s}} \approx 48.3\ \text{km/h} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[6.3 — รถไฟเหาะวงกลมแนวดิ่ง]
+เด็กมวล $m = 40.0$ kg นั่งรถไฟเหาะวงกลมแนวดิ่งรัศมี $r = 10.0$ m
+ด้วยอัตราเร็วคงตัว $v = 3.00$ m/s
+จงหาแรงที่เบาะกระทำต่อเด็กที่ \textbf{(ก)} จุดต่ำสุด \textbf{(ข)} จุดสูงสุด
+
+% FBD vertical circle — Fig 6.6
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % circle path
+  \draw[thick, gray!40] (0,0) circle (1.8cm);
+  % bottom point
+  \fill[primaryblue] (0,-1.8) circle (4pt);
+  \node[right, font=\small] at (0.1,-1.8) {จุดต่ำสุด};
+  \draw[->, thick, green!60!black] (0,-1.8) -- (0,-0.5)
+    node[right, font=\small] {$n_{\text{bot}}$};
+  \draw[->, thick, red] (0,-1.8) -- (0,-3.1)
+    node[right, font=\small] {$mg$};
+  % top point
+  \fill[primaryblue] (0,1.8) circle (4pt);
+  \node[right, font=\small] at (0.1,1.8) {จุดสูงสุด};
+  \draw[->, thick, green!60!black] (0,1.8) -- (0,0.5)
+    node[right, font=\small] {$n_{\text{top}}$};
+  \draw[->, thick, red] (0,1.8) -- (0,3.1)
+    node[right, font=\small] {$mg$};
+  % center
+  \fill (0,0) circle (2pt);
+  \node[right, font=\small] at (0.05,0) {ศูนย์กลาง};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+\textbf{(ก) จุดต่ำสุด} — ทิศสู่ศูนย์กลางคือ\textbf{ขึ้น}, แรงสุทธิขึ้น:
+\[ n_{\text{bot}} - mg = \frac{mv^2}{r}
+   \implies n_{\text{bot}} = m\!\left(g + \frac{v^2}{r}\right)
+   = 40.0\!\left(9.80 + \frac{9.00}{10.0}\right) = \mathbf{428\ \text{N}} \]
+
+\textbf{(ข) จุดสูงสุด} — ทิศสู่ศูนย์กลางคือ\textbf{ลง}, ทั้ง $n$ และ $mg$ ชี้ลง:
+\[ n_{\text{top}} + mg = \frac{mv^2}{r}
+   \implies n_{\text{top}} = m\!\left(\frac{v^2}{r} - g\right)
+   = 40.0\!\left(0.900 - 9.80\right) = \mathbf{-356\ \text{N}} \]
+ค่าลบหมายความว่ารางต้องดึงเด็กลง (เด็กเบาเกินไปสำหรับความเร็วนี้)
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การเคลื่อนที่วงกลมไม่สม่ำเสมอ}
+% ══════════════════════════════════════════════════════════════════════════════
+
+เมื่ออัตราเร็วในวงกลมเปลี่ยน วัตถุมีความเร่งสองส่วน:
+
+\begin{definebox}[ความเร่งรวมในวงกลมไม่สม่ำเสมอ]
+\[ a_r = \frac{v^2}{r} \quad\text{(รัศมี, สู่ศูนย์กลาง)} \qquad
+   a_t = \frac{d|\vec{v}|}{dt} \quad\text{(สัมผัส, ตามเส้นทาง)} \]
+\[ |\vec{a}| = \sqrt{a_r^2 + a_t^2}
+   \qquad \tan\phi = \frac{a_t}{a_r} \]
+\end{definebox}
+
+% nonuniform circular motion diagram
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.1]
+  \draw[thick, gray!40] (0,0) circle (2cm);
+  \fill (0,0) circle (2pt);
+  % particle at 45 degrees
+  \coordinate (P) at ({2*cos(45)},{2*sin(45)});
+  \fill[primaryblue] (P) circle (4pt);
+  % radial acceleration (toward center)
+  \draw[->, thick, red] (P) -- (0.3,0.3)
+    node[below right, font=\small] {$\vec{a}_r$};
+  % tangential acceleration (tangent to circle)
+  \draw[->, thick, primaryblue] (P) -- ({2*cos(45)-1.0},{2*sin(45)+1.0})
+    node[above, font=\small] {$\vec{a}_t$};
+  % total acceleration
+  \draw[->, thick, dashed, green!60!black] (P) -- ({2*cos(45)-0.7},{2*sin(45)+1.3})
+    node[above right, font=\small] {$\vec{a}$};
+  % angle phi
+  \node[font=\tiny, right] at (1.1,1.7) {$\phi$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[6.4 — ลูกตุ้มแกว่ง: ความเร่งที่มุม $\theta$]
+ลูกตุ้มมวล $m$ เชือกยาว $L$ แกว่งจาก $\theta_0 = 30°$ จากแนวดิ่ง
+ที่มุม $\theta = 20°$ ลูกตุ้มมีอัตราเร็ว $v = 1.50$ m/s ($L = 1.00$ m)
+จงหา $a_r$, $a_t$ และ $|\vec{a}|$
+
+\begin{solutionbox}
+\textbf{ความเร่งรัศมี} (สู่ศูนย์กลาง):
+\[ a_r = \frac{v^2}{L} = \frac{(1.50)^2}{1.00} = 2.25\ \text{m/s}^2 \]
+
+\textbf{ความเร่งสัมผัส} (จาก $\sum F_t = ma_t$; องค์ประกอบของ $mg$ ตามเส้นทาง):
+\[ ma_t = mg\sin\theta \implies a_t = g\sin 20° = 9.80 \times 0.342 = 3.35\ \text{m/s}^2 \]
+
+\textbf{ความเร่งรวม:}
+\[ |\vec{a}| = \sqrt{(2.25)^2 + (3.35)^2} = \sqrt{5.06 + 11.2} = \sqrt{16.3} \approx \mathbf{4.04\ \text{m/s}^2} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การเคลื่อนที่ในกรอบอ้างอิงที่มีความเร่ง}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{กรอบเฉื่อย (inertial frame)} คือกรอบที่กฎนิวตันใช้ได้
+\textbf{กรอบไม่เฉื่อย (non-inertial frame)} คือกรอบที่มีความเร่ง $\vec{a}_0$
+ผู้สังเกตในกรอบไม่เฉื่อยต้องเพิ่มแรงสมมติเพื่อให้กฎนิวตันใช้ได้:
+
+\begin{definebox}[แรงสมมติ (Fictitious Force) — Eq. 6.8]
+ในกรอบที่มีความเร่ง $\vec{a}_0$ ผู้สังเกตเห็นแรงสมมติ:
+\[ \vec{F}_{\text{fictitious}} = -m\vec{a}_0 \]
+แรงนี้ไม่มีคู่ปฏิกิริยา และไม่ปรากฏในกรอบเฉื่อย
+\end{definebox}
+
+\textbf{ตัวอย่าง:} คนในรถที่เร่ง $a_0 = 3\ \text{m/s}^2$
+รู้สึกถูกผลักไปข้างหลังด้วยแรง $F = ma_0 = 3m$ N
+แต่ผู้สังเกตนอกรถมองเห็นเพียงว่าคนในรถยังไม่เร่งตามรถ (เฉื่อย)
+
+\begin{pitfallbox}[แรงหนีศูนย์กลาง (Centrifugal Force)]
+แรงหนีศูนย์กลางเป็น\textbf{แรงสมมติ} ที่ผู้สังเกตในกรอบหมุนรับรู้เท่านั้น
+ในกรอบเฉื่อยมีเพียงแรงสู่ศูนย์กลาง (centripetal force) ที่เป็นจริง
+\end{pitfallbox}
+
+\begin{examplebox}[6.5 — น้ำหนักปรากฏในลิฟต์]
+คนมวล $m = 70.0$ kg อยู่ในลิฟต์ จงหา\textbf{น้ำหนักปรากฏ} (แรงที่เครื่องชั่งอ่าน)
+ในสามกรณี: \textbf{(ก)} ลิฟต์เร่งขึ้น $a = 3.00\ \text{m/s}^2$
+\textbf{(ข)} ลิฟต์เร่งลง $a = 3.00\ \text{m/s}^2$
+\textbf{(ค)} ลิฟต์ตกอิสระ
+
+\begin{solutionbox}
+กฎข้อสองของนิวตัน ทิศขึ้นเป็นบวก: $n - mg = ma$
+
+\textbf{(ก)} เร่งขึ้น ($a = +3.00$):
+\[ n = m(g + a) = 70.0(9.80 + 3.00) = 70.0 \times 12.8 = \mathbf{896\ \text{N}} \]
+
+\textbf{(ข)} เร่งลง ($a = -3.00$):
+\[ n = m(g + a) = 70.0(9.80 - 3.00) = 70.0 \times 6.80 = \mathbf{476\ \text{N}} \]
+
+\textbf{(ค)} ตกอิสระ ($a = -g$):
+\[ n = m(g - g) = \mathbf{0\ \text{N}} \quad \text{(ไร้น้ำหนัก)} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การเคลื่อนที่ในตัวกลางมีแรงต้าน}
+% ══════════════════════════════════════════════════════════════════════════════
+
+วัตถุที่เคลื่อนที่ในของเหลวหรืออากาศได้รับ\textbf{แรงต้าน (resistive force)}
+ที่ขนานกับแนวเคลื่อนที่แต่ทิศตรงข้าม
+
+\begin{definebox}[โมเดลแรงต้าน]
+\textbf{โมเดล 1} (ของเหลวหนืด, ความเร็วต่ำ):
+\[ R = bv \]
+\textbf{โมเดล 2} (อากาศ, ความเร็วสูง):
+\[ R = \tfrac{1}{2}D\rho A v^2 \]
+โดย $b$ = สัมประสิทธิ์หนืด, $D$ = drag coefficient, $\rho$ = ความหนาแน่นอากาศ,
+$A$ = พื้นที่หน้าตัดของวัตถุ
+\end{definebox}
+
+\textbf{การหาความเร็วสุดท้ายสำหรับโมเดล 1:}
+เมื่อวัตถุตกในของเหลว กฎข้อสองให้:
+\[ mg - bv = ma = m\frac{dv}{dt} \]
+เมื่อ $a \to 0$ ระบบถึงสมดุล ($\sum F = 0$):
+\[ mg - bv_T = 0 \implies \boxed{v_T = \frac{mg}{b}} \]
+
+\textbf{การหาความเร็วสุดท้ายสำหรับโมเดล 2:}
+\[ mg = \tfrac{1}{2}D\rho A v_T^2 \implies \boxed{v_T = \sqrt{\frac{2mg}{D\rho A}}} \]
+
+\begin{examplebox}[6.6 — ลูกบอลตกในอากาศ (Terminal Speed)]
+ลูกบาสเกตบอลมวล $m = 0.600$ kg เส้นผ่านศูนย์กลาง $d = 24.0$ cm
+ตกในอากาศ ($\rho = 1.20\ \text{kg/m}^3$, $D = 0.500$)
+จงหาความเร็วสุดท้าย $v_T$
+
+\begin{solutionbox}
+พื้นที่หน้าตัด: $A = \pi r^2 = \pi(0.120)^2 = 0.04524\ \text{m}^2$
+\[ v_T = \sqrt{\frac{2mg}{D\rho A}}
+       = \sqrt{\frac{2(0.600)(9.80)}{(0.500)(1.20)(0.04524)}}
+       = \sqrt{\frac{11.76}{0.02714}} \approx \mathbf{20.8\ \text{m/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{keybox}
+\textbf{ขั้นตอนการแก้ปัญหาการเคลื่อนที่วงกลม:}
+\begin{enumerate}[noitemsep, leftmargin=1.5em]
+  \item วาด FBD ระบุแรงทุกตัวที่กระทำต่อวัตถุ
+  \item กำหนดแกนรัศมี ($r$) ชี้เข้าสู่ศูนย์กลาง และแกนสัมผัส ($t$)
+  \item เขียน $\sum F_r = mv^2/r$ (รัศมี) และ $\sum F_t = ma_t$ (สัมผัส)
+  \item แก้สมการหาปริมาณที่ต้องการ
+\end{enumerate}
+\end{keybox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 2 — EXERCISES
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}
+\end{center}
+
+\begin{exercisebox}[E6.1]
+ลูกตุ้มกรวย (conical pendulum): เชือกยาว $L = 1.50$ m ผูกลูกบอลมวล $0.200$ kg
+หมุนเป็นวงกลมแนวระดับ เชือกทำมุม $\theta = 30.0°$ กับแนวดิ่ง
+
+\textbf{(ก)} จงหารัศมีวงกลม \quad \textbf{(ข)} จงหาอัตราเร็วของลูกบอล
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E6.2]
+รถมวล $800$ kg วิ่งบนถนนโค้งรัศมี $50.0$ m
+\textbf{(ก)} ถ้าถนนราบ $\mu_s = 0.600$ จงหาอัตราเร็วสูงสุดที่รถไม่ไถล \\
+\textbf{(ข)} ถ้าถนนลาดเอียง $\theta = 15.0°$ (ไม่มีแรงเสียดทาน) จงหาอัตราเร็วที่รถวิ่งได้พอดี
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E6.3]
+รถไฟเหาะวงกลมแนวดิ่งรัศมี $r = 8.00$ m วัตถุมวล $m = 50.0$ kg
+จงหาอัตราเร็วขั้นต่ำที่จุดสูงสุดซึ่งยังไม่หลุดออกจากราง
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E6.4]
+คนมวล $m = 60.0$ kg ยืนบนเครื่องชั่งในลิฟต์
+จงหาแรงที่เครื่องชั่งอ่านเมื่อ: \\
+\textbf{(ก)} ลิฟต์เร่งขึ้น $2.50\ \text{m/s}^2$ \\
+\textbf{(ข)} ลิฟต์เบรก (เคลื่อนที่ขึ้นแต่ชะลอ) $1.50\ \text{m/s}^2$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E6.5]
+วัตถุมวล $m = 2.00$ kg ตกในของเหลวหนืด แรงต้าน $R = bv$, $b = 0.400$ kg/s
+จงหา: \\
+\textbf{(ก)} ความเร็วสุดท้าย \\
+\textbf{(ข)} ความเร่งเมื่อ $v = 20.0\ \text{m/s}$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E6.6]
+ลูกบอลมวล $m = 0.400$ kg หมุนในวงกลมแนวดิ่งรัศมี $r = 0.800$ m
+ด้วยอัตราเร็วคงตัว $v = 4.00\ \text{m/s}$ จงหาแรงดึงเชือก ณ \\
+\textbf{(ก)} จุดต่ำสุด \quad \textbf{(ข)} จุดสูงสุด
+\end{exercisebox}
+\scratch
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 3 — HOMEWORK PROBLEMS
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}
+\end{center}
+
+\begin{problembox}[P6.1]
+ลูกตุ้มกรวย: เชือกยาว $L = 2.00$ m ผูกลูกบอลมวล $0.300$ kg
+หมุนเป็นวงกลมแนวระดับ 1 รอบใน $1.20$ s จงหา:
+
+\textbf{(ก)} มุมที่เชือกทำกับแนวดิ่ง \quad \textbf{(ข)} แรงดึงในเชือก
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P6.2]
+ถนนโค้งรัศมี $r = 200$ m ลาดเอียง $\theta = 18.0°$
+มีสัมประสิทธิ์แรงเสียดทานสถิต $\mu_s = 0.400$
+จงหาอัตราเร็วสูงสุดและต่ำสุดที่รถสามารถวิ่งโดยไม่ไถล
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P6.3]
+นักสกายไดฟ์มวล $80.0$ kg (รวมอุปกรณ์) กระโดดจากเครื่องบิน
+แรงต้านอากาศ $R = \tfrac{1}{2}D\rho A v^2$, $D = 0.700$, $\rho = 1.20\ \text{kg/m}^3$, $A = 0.500\ \text{m}^2$
+
+\textbf{(ก)} จงหาความเร็วสุดท้าย \\
+\textbf{(ข)} เมื่อกางร่ม $A' = 30.0\ \text{m}^2$ จงหาความเร็วสุดท้ายใหม่
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P6.4]
+รถไฟเหาะ (roller coaster) วงกลมแนวดิ่งรัศมี $r = 12.0$ m
+รถมวล $m = 500$ kg วิ่งด้วยอัตราเร็ว $v = 10.0\ \text{m/s}$ ที่จุดสูงสุด
+
+\textbf{(ก)} จงหาแรงที่รางกระทำต่อรถที่จุดสูงสุด \\
+\textbf{(ข)} จงหาอัตราเร็วขั้นต่ำที่จุดสูงสุดที่รถยังติดราง
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P6.5]
+เครื่องหมุน (centrifuge) รัศมี $r = 0.100$ m หมุน $1200$ rpm
+
+\textbf{(ก)} จงหาอัตราเร็วในหน่วย m/s \\
+\textbf{(ข)} จงหาความเร่งสู่ศูนย์กลางในหน่วย $g$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P6.6]
+ลูกบอลมวล $m = 0.400$ kg หมุนในวงกลมแนวดิ่งรัศมี $r = 0.800$ m
+ด้วยอัตราเร็วคงตัว แรงดึงเชือกที่จุดต่ำสุดเป็น 3 เท่าของที่จุดสูงสุด
+
+\textbf{(ก)} จงหาอัตราเร็วของลูกบอล \\
+\textbf{(ข)} จงหาแรงดึงเชือกที่จุดต่ำสุดและสูงสุด
+\end{problembox}
+\scratch[8]
+
+\vspace{0.5cm}
+\begin{keybox}
+\textbf{เฉลยตัวเลข:} \\
+P6.1: (ก) $\theta \approx 41.2°$ \quad (ข) $T \approx 3.90$ N \\
+P6.2: $v_{\max} \approx 50.3$ m/s, $v_{\min} \approx 22.6$ m/s \\
+P6.3: (ก) $v_T \approx 55.3$ m/s \quad (ข) $v_T' \approx 7.14$ m/s \\
+P6.4: (ก) $n = m(v^2/r - g) = 500(100/12 - 9.80) \approx 285$ N (ลง) \quad
+      (ข) $v_{\min} = \sqrt{rg} \approx 10.8$ m/s \\
+P6.5: (ก) $v \approx 12.6$ m/s \quad (ข) $a_c \approx 161g$ \\
+P6.6: (ก) $v \approx 2.80$ m/s \quad (ข) $T_{\text{bot}} \approx 7.84$ N, $T_{\text{top}} \approx 2.61$ N
+\end{keybox}
+
+\end{document}

@@ -1,0 +1,617 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta, calc}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 7 — พลังงานของระบบ}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt,
+  boxrule=0.4pt
+}
+
+\newtcolorbox{exercisebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=sectionblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=sectionblue,
+  title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{problembox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={โจทย์\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% ── Scratch space ─────────────────────────────────────────────────────────────
+\newcommand{\scratch}[1][6]{%
+  \vskip 5pt%
+  \foreach \i in {1,...,#1}{%
+    \vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}%
+  }%
+  \vskip 6pt%
+}
+
+% ── Line breaking ─────────────────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Numbering ────────────────────────────────────────────────────────────────
+\renewcommand{\theequation}{7.\arabic{equation}}
+\renewcommand{\thesection}{7.\arabic{section}}
+
+% ── Vector commands ───────────────────────────────────────────────────────────
+\newcommand{\ihat}{\hat{\imath}}
+\newcommand{\jhat}{\hat{\jmath}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4, angle=45, opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 7}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries พลังงานของระบบ}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Energy of a System}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightblue, colframe=primaryblue,
+    width=0.76\linewidth,
+    boxrule=0.7pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{7.1} & ระบบและสิ่งแวดล้อม \\[4pt]
+      \textbf{7.2} & งานที่กระทำโดยแรงคงตัว \\[4pt]
+      \textbf{7.3} & ผลคูณสเกลาร์ของเวกเตอร์สองตัว \\[4pt]
+      \textbf{7.4} & งานที่กระทำโดยแรงแปรตามตำแหน่ง (สปริง) \\[4pt]
+      \textbf{7.5} & พลังงานจลน์และทฤษฎีบทงาน-พลังงาน \\[4pt]
+      \textbf{7.6} & พลังงานศักย์ของระบบ \\[4pt]
+      \textbf{7.7} & แรงอนุรักษ์และแรงไม่อนุรักษ์ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primaryblue!10, colframe=primaryblue,
+  title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue,
+  top=6pt, bottom=6pt
+]
+บทนี้แนะนำแนวคิด\textbf{พลังงาน} ซึ่งเป็นอีกหนึ่งเครื่องมือนอกจากกฎนิวตัน
+กุญแจสำคัญคือ\textbf{ทฤษฎีบทงาน-พลังงาน}: งานสุทธิที่กระทำต่อวัตถุเท่ากับ
+การเปลี่ยนแปลงพลังงานจลน์ บทนี้ยังครอบคลุมพลังงานศักย์โน้มถ่วงและพลังงานศักย์ยืดหยุ่น
+(สปริง) พร้อมแนวคิดแรงอนุรักษ์และแรงไม่อนุรักษ์
+\end{tcolorbox}
+
+\vspace{0.4cm}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{0}
+\section{ระบบและสิ่งแวดล้อม}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{ระบบ (system)} คือส่วนของจักรวาลที่เราเลือกศึกษา
+\textbf{สิ่งแวดล้อม (environment)} คือส่วนที่เหลือนอกระบบ
+ขอบเขต (boundary) กั้นระบบจากสิ่งแวดล้อม
+
+การเลือกระบบที่เหมาะสมทำให้แก้ปัญหาง่ายขึ้น
+แรงจากสิ่งแวดล้อมต่อระบบเรียก\textbf{แรงภายนอก (external force)}
+ส่วนแรงระหว่างสมาชิกในระบบเรียก\textbf{แรงภายใน (internal force)}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{งานที่กระทำโดยแรงคงตัว}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[งาน (Work) โดยแรงคงตัว — Eq. 7.1]
+งานที่แรงคงตัว $\vec{F}$ กระทำต่อวัตถุที่เคลื่อนกระจัด $\Delta\vec{r}$:
+\[ W = \vec{F}\cdot\Delta\vec{r} = F\,\Delta r\cos\theta \]
+โดย $\theta$ คือมุมระหว่าง $\vec{F}$ กับ $\Delta\vec{r}$
+
+หน่วย: $1\ \text{J} = 1\ \text{N{\cdot}m} = 1\ \text{kg{\cdot}m}^2/\text{s}^2$
+
+งานเป็น\textbf{สเกลาร์} เป็นบวกเมื่อแรงมีองค์ประกอบตามทิศเคลื่อนที่
+เป็นลบเมื่อแรงทวนทิศ
+\end{definebox}
+
+% Work diagram — Fig 7.1
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.1]
+  % displacement vector
+  \draw[->, thick, primaryblue] (0,0) -- (4,0)
+    node[right, font=\small] {$\Delta\vec{r}$};
+  % force vector
+  \draw[->, thick, red] (0,0) -- (3.0,2.0)
+    node[above right, font=\small] {$\vec{F}$};
+  % F component along displacement
+  \draw[dashed, gray] (3.0,2.0) -- (3.0,0);
+  \draw[dashed, gray] (0,0) -- (3.0,0);
+  \draw[->, thick, green!60!black] (0,0) -- (3.0,0)
+    node[below, font=\small] {$F\cos\theta$};
+  % angle theta
+  \draw (0.8,0) arc[start angle=0, end angle=33.7, radius=0.8]
+    node[midway, right, font=\small] {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}
+\textbf{สามกรณีสำคัญ:}
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $\theta = 0°$: $W = F\Delta r$ (งานสูงสุด — แรงตามทิศเดียวกับการเคลื่อนที่)
+  \item $\theta = 90°$: $W = 0$ (แรงตั้งฉาก ทำงานเป็นศูนย์ เช่น แรงปฏิกิริยาปกติ)
+  \item $\theta = 180°$: $W = -F\Delta r$ (แรงต้าน ทำงานลบ)
+\end{itemize}
+\end{keybox}
+
+\begin{examplebox}[7.1 — เครื่องดูดฝุ่นดึงพรม]
+เครื่องดูดฝุ่นดึงพรมด้วยแรง $F = 50.0$ N ทำมุม $\theta = 30.0°$ กับแนวระดับ
+พรมเคลื่อนที่ $\Delta r = 3.00$ m ในแนวระดับ จงหางานของแรงนี้
+
+\begin{solutionbox}
+\[ W = F\,\Delta r\cos\theta = (50.0)(3.00)\cos 30.0° = 150 \times 0.866 \approx \mathbf{130\ \text{J}} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ผลคูณสเกลาร์ของเวกเตอร์สองตัว}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[ผลคูณสเกลาร์ (Dot Product) — Eq. 7.2 และ 7.3]
+\[ \vec{A}\cdot\vec{B} = AB\cos\theta \]
+ในรูปองค์ประกอบ:
+\[ \vec{A}\cdot\vec{B} = A_xB_x + A_yB_y + A_zB_z \]
+งาน: $W = \vec{F}\cdot\Delta\vec{r} = F_x\,\Delta x + F_y\,\Delta y + F_z\,\Delta z$
+\end{definebox}
+
+\begin{examplebox}[7.2 — งานจากเวกเตอร์]
+แรง $\vec{F} = (5.00\ihat + 2.00\jhat)$ N กระทำต่ออนุภาคที่กระจัด
+$\Delta\vec{r} = (2.00\ihat + 3.00\jhat)$ m จงหางานของแรงนี้
+
+\begin{solutionbox}
+\[ W = \vec{F}\cdot\Delta\vec{r} = F_x\Delta x + F_y\Delta y
+     = (5.00)(2.00) + (2.00)(3.00) = 10.0 + 6.00 = \mathbf{16.0\ \text{J}} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{งานที่กระทำโดยแรงแปรตามตำแหน่ง — กฎของฮุก}
+% ══════════════════════════════════════════════════════════════════════════════
+
+เมื่อแรงเปลี่ยนตามตำแหน่ง ต้องแบ่งการกระจัดเป็นช่วงเล็กๆ
+$\Delta x \to 0$ แล้วรวม (อินทิเกรต):
+\[ W = \lim_{\Delta x\to 0}\sum F_x\,\Delta x = \int_{x_i}^{x_f} F_x\,dx
+     = \text{พื้นที่ใต้กราฟ}\ F_x\text{-}x \]
+
+\begin{definebox}[กฎของฮุก และงานของสปริง — Eq. 7.9 และ 7.10]
+สปริงค่าคงตัว $k$ ยืด/กด ระยะ $x$ จากสมดุล:
+\[ F_s = -kx \]
+\textbf{งานที่สปริงกระทำต่อวัตถุ} (จากกฎฮุกและการอินทิเกรต):
+\begin{align*}
+  W_s &= \int_{x_i}^{x_f}(-kx)\,dx = \left[-\tfrac{1}{2}kx^2\right]_{x_i}^{x_f}
+       = \tfrac{1}{2}kx_i^2 - \tfrac{1}{2}kx_f^2
+\end{align*}
+\textbf{งานที่แรงภายนอกกระทำต่อสปริง:}
+$W_{ext} = \tfrac{1}{2}kx_f^2 - \tfrac{1}{2}kx_i^2$
+\end{definebox}
+
+% Spring F-x graph — Fig 7.10
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{axis}[
+  width=8.5cm, height=5.5cm,
+  xmin=-0.05, xmax=0.25,
+  ymin=-1, ymax=12,
+  xlabel={$x$ (m)},
+  ylabel={$F_{\text{ext}}$ (N)},
+  xlabel style={font=\small},
+  ylabel style={font=\small},
+  tick label style={font=\small},
+  axis lines=left,
+  grid=both, grid style={line width=0.2pt, draw=gray!15},
+  title={\small งาน = พื้นที่สามเหลี่ยมใต้กราฟ $F$-$x$},
+  xtick={0, 0.10, 0.20},
+  xticklabels={$0$, $0.10$, $x_f$},
+  ytick={0, 5, 10},
+]
+  \addplot[fill=lightblue, opacity=0.6]
+    coordinates {(0,0)(0.20,0)(0.20,10)(0,0)};
+  \addplot[thick, primaryblue, domain=0:0.20] {50*x};
+  \node[font=\small, primaryblue] at (axis cs:0.12, 3.5) {$W_{ext} = \frac{1}{2}kx_f^2$};
+  \node[font=\small] at (axis cs:0.18, 9.5) {slope = $k$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[7.3 — บล็อกและสปริง]
+บล็อกมวล $m = 0.500$ kg บนพื้นลื่น กดสปริง ($k = 800$ N/m) ระยะ $x_i = 0.050$ m
+แล้วปล่อย จงหาอัตราเร็วของบล็อกที่ตำแหน่งสมดุล ($x = 0$)
+
+\begin{solutionbox}
+งานของสปริงจาก $x_i = 0.050$ m ถึง $x_f = 0$:
+\[ W_s = \tfrac{1}{2}kx_i^2 - \tfrac{1}{2}kx_f^2
+       = \tfrac{1}{2}(800)(0.050)^2 - 0 = 1.00\ \text{J} \]
+
+ทฤษฎีบทงาน-พลังงาน ($v_i = 0$):
+\[ W_s = \tfrac{1}{2}mv_f^2 \implies v_f = \sqrt{\frac{2W_s}{m}}
+       = \sqrt{\frac{2(1.00)}{0.500}} = \mathbf{2.00\ \text{m/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{พลังงานจลน์และทฤษฎีบทงาน-พลังงาน}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{การพิสูจน์ทฤษฎีบทงาน-พลังงาน:} พิจารณาวัตถุมวล $m$ เคลื่อนที่ 1 มิติ
+ภายใต้แรงสุทธิ $\sum F = ma$:
+\begin{align*}
+  W_{\text{net}} &= \int_{x_i}^{x_f}\!\sum F\,dx
+                  = \int_{x_i}^{x_f}\!ma\,dx
+                  = m\int_{x_i}^{x_f}\!\frac{dv}{dt}\,dx \\
+                 &= m\int_{x_i}^{x_f}\!\frac{dv}{dx}\cdot\frac{dx}{dt}\,dx
+                  = m\int_{v_i}^{v_f}\!v\,dv
+                  = m\left[\tfrac{1}{2}v^2\right]_{v_i}^{v_f}
+                  = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2
+\end{align*}
+
+\begin{definebox}[พลังงานจลน์และทฤษฎีบทงาน-พลังงาน — Eq. 7.15 และ 7.16]
+\textbf{พลังงานจลน์ (Kinetic Energy):}
+\[ K = \tfrac{1}{2}mv^2 \]
+\textbf{ทฤษฎีบทงาน-พลังงาน (Work-Kinetic Energy Theorem):}
+\[ W_{\text{net}} = \Delta K = K_f - K_i = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2 \]
+งานสุทธิที่กระทำต่อวัตถุ = การเปลี่ยนแปลงพลังงานจลน์ของวัตถุ
+\end{definebox}
+
+\begin{pitfallbox}[งานของทุกแรง ไม่ใช่แค่แรงใดแรงหนึ่ง]
+ทฤษฎีบทงาน-พลังงานใช้ $W_{\text{net}}$ — งานรวมของ\textbf{ทุกแรง}
+ที่กระทำต่อวัตถุ ถ้าละเลยแรงใดไป จะได้คำตอบผิด
+\end{pitfallbox}
+
+\begin{examplebox}[7.4 — ลูกบอลตกและงานโน้มถ่วง]
+ลูกบอลมวล $m = 0.300$ kg ตกจากความสูง $h = 2.00$ m จากหยุดนิ่ง
+(ไม่มีแรงเสียดทาน) จงหาความเร็วก่อนกระทบพื้นโดยใช้ทฤษฎีบทงาน-พลังงาน
+
+\begin{solutionbox}
+งานเดียวที่ทำต่อลูกบอล คือแรงโน้มถ่วง:
+\[ W_g = F_g\cdot h\cos 0° = mgh = (0.300)(9.80)(2.00) = 5.88\ \text{J} \]
+
+ทฤษฎีบทงาน-พลังงาน ($v_i = 0$):
+\[ W_g = \tfrac{1}{2}mv_f^2 \implies v_f = \sqrt{\frac{2W_g}{m}}
+       = \sqrt{\frac{2(5.88)}{0.300}} = \sqrt{39.2} \approx \mathbf{6.26\ \text{m/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{พลังงานศักย์ของระบบ}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{พลังงานศักย์ (potential energy)} เป็นพลังงานที่\textbf{สะสมในระบบ}
+เนื่องจากตำแหน่งสัมพัทธ์ของสมาชิกในระบบ
+ต่างจากพลังงานจลน์ซึ่งเกี่ยวกับการเคลื่อนที่
+
+\textbf{ที่มาของ $U_g = mgy$:} งานที่แรงโน้มถ่วงกระทำเมื่อวัตถุเคลื่อนจาก $y_i$ ถึง $y_f$:
+\[ W_g = mg(y_i - y_f) = -(mgy_f - mgy_i) = -\Delta U_g \]
+นิยาม $U_g \equiv mgy$ ทำให้ $W_g = -\Delta U_g$ เสมอ
+
+\begin{definebox}[พลังงานศักย์ — Eq. 7.18 และ 7.20]
+\textbf{พลังงานศักย์โน้มถ่วง} (ตั้ง $U_g = 0$ ที่ตำแหน่งอ้างอิง):
+\[ U_g = mgy \]
+\textbf{พลังงานศักย์ยืดหยุ่น} (สปริง):
+\[ U_s = \tfrac{1}{2}kx^2 \]
+ความสัมพันธ์ระหว่างงานและพลังงานศักย์:
+$\Delta U = -W_{\text{conservative}}$
+\end{definebox}
+
+\begin{examplebox}[7.5 — พลังงานศักย์ของถ้วยรางวัล]
+ถ้วยรางวัลมวล $m = 2.00$ kg วางที่ความสูง $y = 3.00$ m เหนือพื้น
+จงหา $U_g$ เมื่อตั้งอ้างอิงที่ (ก) พื้น (ข) โต๊ะที่สูง $1.00$ m
+
+\begin{solutionbox}
+\textbf{(ก)} อ้างอิงที่พื้น ($y = 0$):
+\[ U_g = mgy = (2.00)(9.80)(3.00) = \mathbf{58.8\ \text{J}} \]
+
+\textbf{(ข)} อ้างอิงที่โต๊ะ ($y' = 3.00 - 1.00 = 2.00$ m เหนือโต๊ะ):
+\[ U_g' = mgy' = (2.00)(9.80)(2.00) = \mathbf{39.2\ \text{J}} \]
+
+$\Delta U_g$ เมื่อวัตถุตกถึงพื้นจาก $y = 3.00$ m
+คือ $-58.8$ J ในกรณี (ก) และ $-39.2 - (-19.6) = -58.8$ J ในกรณี (ข)
+ค่า $\Delta U$ เท่ากันทั้งสองกรณี ตำแหน่งอ้างอิงไม่กระทบ $\Delta U$
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{แรงอนุรักษ์และแรงไม่อนุรักษ์}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[แรงอนุรักษ์ (Conservative Force)]
+แรงที่งานที่กระทำ\textbf{ไม่ขึ้นกับเส้นทาง} — ขึ้นกับเฉพาะตำแหน่งเริ่มต้น
+และสุดท้ายเท่านั้น
+
+เทียบเท่ากับ: งานของแรงตามเส้นทางปิดใดๆ = 0
+
+ตัวอย่าง: แรงโน้มถ่วง, แรงสปริง
+\end{definebox}
+
+\begin{definebox}[แรงไม่อนุรักษ์ (Nonconservative Force)]
+แรงที่งานขึ้นกับเส้นทาง — ทำให้พลังงานกลของระบบเปลี่ยน
+
+ตัวอย่าง: แรงเสียดทาน, แรงต้านอากาศ
+
+\textbf{พลังงานกล (Mechanical Energy):}
+\[ E_{\text{mech}} = K + U \]
+สำหรับระบบที่มีแต่แรงอนุรักษ์: $\Delta E_{\text{mech}} = 0$
+\end{definebox}
+
+\begin{pitfallbox}[พลังงานศักย์กับตำแหน่งอ้างอิง]
+ค่า $U$ ขึ้นกับตำแหน่งอ้างอิงที่เลือก
+แต่\textbf{การเปลี่ยนแปลง} $\Delta U$ ไม่ขึ้นกับตำแหน่งอ้างอิง
+ในสมการการอนุรักษ์พลังงาน เลือกอ้างอิงที่สะดวกที่สุด
+\end{pitfallbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 2 — EXERCISES
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}
+\end{center}
+
+\begin{exercisebox}[E7.1]
+ลากกล่องมวล $10.0$ kg บนพื้นราบด้วยแรง $F = 35.0$ N
+ทำมุม $\theta = 25.0°$ กับแนวระดับ ระยะทาง $d = 5.00$ m
+
+\textbf{(ก)} จงหางานของแรง $F$ \\
+\textbf{(ข)} จงหางานของแรงโน้มถ่วง \\
+\textbf{(ค)} จงหางานของแรงปฏิกิริยา $n$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E7.2]
+แรง $\vec{F} = (3.00\ihat - 2.00\jhat + 5.00\hat{k})$ N กระทำต่ออนุภาค
+ที่เคลื่อนที่จาก $\vec{r}_i = (2.00\ihat + 4.00\jhat - 3.00\hat{k})$ m
+ถึง $\vec{r}_f = (5.00\ihat - 1.00\jhat + 2.00\hat{k})$ m
+
+จงหางานที่แรงนี้กระทำ
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E7.3]
+สปริงค่าคงตัว $k = 500$ N/m ถูกกดระยะ $x = 8.00$ cm
+
+\textbf{(ก)} จงหาแรงของสปริงที่ตำแหน่งนั้น \\
+\textbf{(ข)} จงหางานที่ต้องทำเพื่อกดสปริงจากตำแหน่งสมดุลถึง $x = 8.00$ cm
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E7.4]
+รถมวล $800$ kg วิ่งด้วยความเร็ว $v_i = 20.0$ m/s เบรกหยุด
+ในระยะ $d = 40.0$ m จงหา:
+
+\textbf{(ก)} พลังงานจลน์เริ่มต้น \\
+\textbf{(ข)} งานของแรงเสียดทาน \\
+\textbf{(ค)} แรงเสียดทานเฉลี่ย
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E7.5]
+บล็อกมวล $2.00$ kg ถูกผลักด้วยแรง $F = 20.0$ N แนวระดับ ระยะ $d = 3.00$ m
+บนพื้นลื่น จากหยุดนิ่ง จงหา:
+
+\textbf{(ก)} งานสุทธิ \quad \textbf{(ข)} ความเร็วปลาย
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E7.6]
+ยกวัตถุมวล $m = 4.00$ kg ขึ้นสูง $h = 2.50$ m อย่างช้าๆ ด้วยความเร็วคงตัว
+
+\textbf{(ก)} จงหางานของแรงยก \\
+\textbf{(ข)} จงหาพลังงานศักย์โน้มถ่วงที่เพิ่มขึ้น \\
+\textbf{(ค)} งานของแรงโน้มถ่วงระหว่างการยก
+\end{exercisebox}
+\scratch
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 3 — HOMEWORK PROBLEMS
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}
+\end{center}
+
+\begin{problembox}[P7.1]
+รถไฟบรรทุกสินค้ามวล $m = 2500$ kg ขึ้นทางลาดมุม $\theta = 5.00°$
+ระยะทาง $d = 500$ m ด้วยความเร็วคงตัว สัมประสิทธิ์แรงเสียดทาน $\mu_k = 0.100$
+
+\textbf{(ก)} จงหางานของแรงโน้มถ่วง \\
+\textbf{(ข)} จงหางานของแรงเสียดทาน \\
+\textbf{(ค)} จงหางานที่เครื่องยนต์ต้องทำ
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P7.2]
+สปริงค่าคงตัว $k = 1200$ N/m มีบล็อกมวล $m = 3.00$ kg
+บล็อกกดสปริงระยะ $x_i = 0.100$ m แล้วปล่อย
+
+\textbf{(ก)} จงหาพลังงานศักย์ยืดหยุ่นในสปริงขณะกด \\
+\textbf{(ข)} จงหาอัตราเร็วของบล็อกที่ตำแหน่งสมดุล ($x = 0$) \\
+\textbf{(ค)} จงหาอัตราเร็วของบล็อกที่ $x = 0.050$ m
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P7.3]
+ออกแรง $F = (4x)$ N ขนานแกน $x$ กระทำต่ออนุภาคจาก $x = 0$ ถึง $x = 3.00$ m
+
+\textbf{(ก)} จงหางานทั้งหมดโดยใช้การอินทิเกรต \\
+\textbf{(ข)} จงหางานโดยคำนวณพื้นที่ใต้กราฟ $F$-$x$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P7.4]
+ลูกบอลมวล $m = 0.500$ kg ขว้างขึ้นด้วยความเร็ว $v_i = 15.0$ m/s
+จากความสูง $h_i = 1.00$ m เหนือพื้น (ตั้งอ้างอิงที่พื้น)
+
+\textbf{(ก)} จงหา $K$ และ $U_g$ ขณะขว้าง \\
+\textbf{(ข)} จงหาความสูงสูงสุด \\
+\textbf{(ค)} จงหา $K$ ขณะกระทบพื้น
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P7.5]
+บล็อกมวล $m = 0.800$ kg ถูกผลักด้วยแรง $F = 6.00$ N แนวระดับ
+ตามพื้นลาดเอียงมุม $\theta = 20.0°$ (ขึ้นลาด) ระยะ $d = 2.00$ m
+พื้นลื่นไม่มีแรงเสียดทาน จงหางานสุทธิและความเร็วปลาย
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P7.6]
+สปริงค่าคงตัว $k = 600$ N/m อยู่บนพื้นราบ บล็อกมวล $m = 2.00$ kg
+เคลื่อนเข้าชนสปริงด้วยความเร็ว $v_i = 3.00$ m/s
+พื้นมีสัมประสิทธิ์แรงเสียดทานจลน์ $\mu_k = 0.200$
+จงหาระยะที่สปริงถูกกดมากที่สุด
+\end{problembox}
+\scratch[8]
+
+\vspace{0.5cm}
+\begin{keybox}
+\textbf{เฉลยตัวเลข:} \\
+P7.1: (ก) $W_g \approx -107$ kJ \quad (ข) $W_f \approx -122$ kJ
+      \quad (ค) $W_{\text{engine}} \approx 229$ kJ \\
+P7.2: (ก) $U_s = 6.00$ J \quad (ข) $v \approx 2.00$ m/s \quad (ค) $v \approx 1.73$ m/s \\
+P7.3: $W = 18.0$ J \\
+P7.4: (ก) $K_i = 56.3$ J, $U_i = 4.90$ J \quad
+      (ข) $h_{\max} \approx 12.5$ m \quad (ค) $K_f \approx 61.2$ J \\
+P7.5: $W_{\text{net}} \approx 6.51$ J, $v_f \approx 4.03$ m/s \\
+P7.6: $x_{\max} \approx 0.202$ m
+\end{keybox}
+
+\end{document}

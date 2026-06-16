@@ -1,0 +1,327 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 18 — การซ้อนทับและคลื่นนิ่ง}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{18.\arabic{equation}}
+\renewcommand{\thesection}{18.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 18}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries การซ้อนทับและคลื่นนิ่ง}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Superposition and Standing Waves}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{18.1} & หลักการซ้อนทับและการแทรกสอด \\[4pt]
+      \textbf{18.2} & คลื่นนิ่ง \\[4pt]
+      \textbf{18.3} & คลื่นนิ่งในเส้นเชือกสองปลาตาย \\[4pt]
+      \textbf{18.4} & การสั่นพ้อง \\[4pt]
+      \textbf{18.5} & คลื่นนิ่งในคอลัมน์อากาศ \\[4pt]
+      \textbf{18.6} & บีตส์ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้ศึกษาผลของการรวมกันของคลื่นหลายคลื่น
+\textbf{การแทรกสอด} (interference) ทำให้เกิดการเสริมหรือหักล้างกัน
+\textbf{คลื่นนิ่ง} (standing waves) เกิดในระบบที่มีขอบเขต เป็นรากฐานของดนตรีและอะคูสติก
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{หลักการซ้อนทับและการแทรกสอด}
+
+\begin{definebox}[หลักการซ้อนทับ (Superposition Principle)]
+เมื่อคลื่นสองคลื่นผ่านจุดเดียวกัน การกระจัดรวม = ผลบวกเวกเตอร์ของการกระจัดแต่ละคลื่น:
+\[ y_{total} = y_1 + y_2 \]
+
+\textbf{การแทรกสอดเสริม (Constructive):} คลื่นเฟสตรงกัน ($\Delta\phi = 0, 2\pi, 4\pi, \ldots$) $\Rightarrow$ แอมพลิจูดรวมสูงสุด
+
+\textbf{การแทรกสอดหักล้าง (Destructive):} คลื่นเฟสตรงข้าม ($\Delta\phi = \pi, 3\pi, \ldots$) $\Rightarrow$ แอมพลิจูดรวมต่ำสุด
+\end{definebox}
+
+\section{คลื่นนิ่ง}
+
+\begin{definebox}[คลื่นนิ่ง (Standing Wave)]
+เกิดจากคลื่นสองคลื่นที่มี $f$, $\lambda$, $A$ เท่ากัน เดินทางสวนทางกัน:
+\[ y_1 = A\sin(kx - \omega t), \quad y_2 = A\sin(kx + \omega t) \]
+\[ y_{total} = 2A\sin(kx)\cos(\omega t) \]
+
+\textbf{โหนด (Nodes):} จุดที่ไม่สั่น $\Rightarrow$ $\sin(kx) = 0$ $\Rightarrow$ $x = 0, \lambda/2, \lambda, \ldots$
+
+\textbf{แอนติโหนด (Antinodes):} จุดสั่นมากที่สุด $\Rightarrow$ $|\sin(kx)| = 1$ $\Rightarrow$ $x = \lambda/4, 3\lambda/4, \ldots$
+
+ระยะโหนดถึงโหนด = $\lambda/2$; ระยะโหนดถึงแอนติโหนด = $\lambda/4$
+\end{definebox}
+
+\section{คลื่นนิ่งในเส้นเชือกสองปลาตาย}
+
+\begin{definebox}[ฮาร์มอนิกในเส้นเชือกสองปลาตาย]
+เส้นเชือกยาว $L$ (ปลายตายทั้งสอง) มีโหนดที่ปลาย:
+\[ \lambda_n = \frac{2L}{n} \quad (n = 1, 2, 3, \ldots) \]
+\[ f_n = \frac{nv}{2L} = nf_1 \quad \text{โดย } f_1 = \frac{v}{2L} = \frac{1}{2L}\sqrt{\frac{T}{\mu}} \]
+$n = 1$: ฮาร์มอนิกที่ 1 (มูลฐาน / fundamental)
+$n = 2, 3, \ldots$: ฮาร์มอนิกที่ 2, 3, \ldots (overtones)
+\end{definebox}
+
+\begin{examplebox}[18.1 — ฮาร์มอนิกในเส้นเชือก]
+เส้นเชือกยาว $L = 2.00$ m มวล $m = 0.100$ kg ดึงด้วย $T = 400$ N
+จงหา (a) ความเร็วคลื่น (b) ความถี่ฮาร์มอนิกที่ 1 2 และ 3
+
+\begin{solutionbox}
+(a) $\mu = m/L = 0.100/2.00 = 0.0500$ kg/m
+
+$v = \sqrt{T/\mu} = \sqrt{400/0.0500} = \sqrt{8000} = \mathbf{89.4\ \text{m/s}}$
+
+(b) $f_1 = v/(2L) = 89.4/(2\times2.00) = \mathbf{22.4\ \text{Hz}}$
+
+$f_2 = 2f_1 = \mathbf{44.7\ \text{Hz}}$, \quad $f_3 = 3f_1 = \mathbf{67.1\ \text{Hz}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{การสั่นพ้อง}
+
+\begin{definebox}[การสั่นพ้อง (Resonance)]
+ระบบสั่นมากที่สุดเมื่อถูกบังคับด้วยความถี่ธรรมชาติของระบบนั้น
+ตัวอย่าง: กีตาร์, ไวโอลิน, ขลุ่ย — เสียงจากเครื่องดนตรีเกิดจากการสั่นพ้องของสาย/คอลัมน์อากาศ
+\end{definebox}
+
+\section{คลื่นนิ่งในคอลัมน์อากาศ}
+
+\begin{definebox}[ท่อเปิดสองปลาและปลาปิดหนึ่งปลา]
+\textbf{ท่อเปิดสองปลา (Open-open):} แอนติโหนดที่ปลาย
+\[ f_n = \frac{nv}{2L} \quad (n = 1, 2, 3, \ldots) \quad \text{ฮาร์มอนิกทุกตัว} \]
+
+\textbf{ท่อปิดหนึ่งปลา (Closed-open):} โหนดที่ปลาปิด, แอนติโหนดที่ปลาเปิด
+\[ f_n = \frac{nv}{4L} \quad (n = 1, 3, 5, \ldots) \quad \text{เฉพาะฮาร์มอนิกคี่} \]
+\end{definebox}
+
+\begin{examplebox}[18.2 — ท่ออวัยวะ]
+ท่ออวัยวะ (organ pipe) เปิดสองปลา ยาว $L = 0.680$ m, $v = 343$ m/s
+จงหาความถี่มูลฐานและฮาร์มอนิกที่ 2 และ 3
+
+\begin{solutionbox}
+$f_1 = v/(2L) = 343/(2\times0.680) = 343/1.36 = \mathbf{252\ \text{Hz}}$
+
+$f_2 = 2(252) = \mathbf{504\ \text{Hz}}$, \quad $f_3 = 3(252) = \mathbf{756\ \text{Hz}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[18.3 — ท่อปิดหนึ่งปลา]
+ท่อปิดหนึ่งปลา ยาว $L = 0.500$ m, $v = 343$ m/s
+จงหาความถี่สามตัวแรก
+
+\begin{solutionbox}
+เฉพาะ $n$ คี่: $f_n = nv/(4L)$
+
+$f_1 = \frac{(1)(343)}{4(0.500)} = \frac{343}{2.00} = \mathbf{171\ \text{Hz}}$
+
+$f_3 = 3(171) = \mathbf{514\ \text{Hz}}$, \quad $f_5 = 5(171) = \mathbf{857\ \text{Hz}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{บีตส์}
+
+\begin{definebox}[บีตส์ (Beats)]
+เมื่อคลื่นสองคลื่นความถี่ต่างกันเล็กน้อย $f_1$ และ $f_2$ ซ้อนทับกัน:
+\[ y_{total} = 2A\cos\left(2\pi\frac{f_1-f_2}{2}t\right)\cos\left(2\pi\frac{f_1+f_2}{2}t\right) \]
+
+\textbf{ความถี่บีตส์:} $f_{beat} = |f_1 - f_2|$
+
+ได้ยินเป็นเสียงดัง-เบาสลับกัน $f_{beat}$ ครั้งต่อวินาที
+\end{definebox}
+
+\begin{examplebox}[18.4 — จูนเสียงกีตาร์]
+สายกีตาร์สองเส้นส่งเสียง $f_1 = 440$ Hz และ $f_2 = 436$ Hz พร้อมกัน
+จงหาความถี่บีตส์และความถี่เสียงที่ได้ยิน
+
+\begin{solutionbox}
+ความถี่บีตส์: $f_{beat} = |440 - 436| = \mathbf{4\ \text{Hz}}$ (ได้ยินเสียงดัง-เบา 4 ครั้ง/วินาที)
+
+ความถี่เสียงที่ได้ยิน: $f_{avg} = (440 + 436)/2 = \mathbf{438\ \text{Hz}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[18.5 — ความยาวคลื่นนิ่ง]
+เส้นเชือกยาว $L = 1.50$ m สั่นในฮาร์มอนิกที่ 4 ด้วยความถี่ $f_4 = 100$ Hz
+จงหา (a) ความยาวคลื่น (b) ความเร็วคลื่น (c) ความถี่มูลฐาน
+
+\begin{solutionbox}
+(a) $\lambda_4 = 2L/4 = 2(1.50)/4 = \mathbf{0.750\ \text{m}}$
+
+(b) $v = f_4\lambda_4 = (100)(0.750) = \mathbf{75.0\ \text{m/s}}$
+
+(c) $f_1 = f_4/4 = 100/4 = \mathbf{25.0\ \text{Hz}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[คลื่นนิ่ง]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item คลื่นนิ่งไม่เคลื่อนที่ ไม่ถ่ายโอนพลังงานสุทธิ (ต่างจากคลื่นเดินทาง)
+  \item ท่อปิดหนึ่งปลามีเฉพาะฮาร์มอนิก\textbf{คี่} เท่านั้น
+  \item บีตส์เกิดเมื่อ $|f_1 - f_2|$ น้อย ถ้า $|f_1 - f_2|$ มากเกินไปจะได้ยินเป็นสองเสียงแยกกัน
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E18.1]
+เส้นเชือกยาว $L = 3.00$ m มวล $m = 0.0600$ kg ดึงด้วย $T = 267$ N
+จงหา (a) $v$ (b) $f_1$ (c) $f_3$ (d) $\lambda_2$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E18.2]
+คลื่นสองคลื่น $y_1 = (0.100\ \text{m})\sin(4\pi x - 6\pi t)$ และ $y_2 = (0.100\ \text{m})\sin(4\pi x + 6\pi t)$
+จงเขียนสมการคลื่นรวม และหาตำแหน่งโหนดสองตำแหน่งแรก
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E18.3]
+ท่อเปิดสองปลา ยาว $L = 1.00$ m, $v = 343$ m/s
+จงหาฮาร์มอนิกสามตัวแรก
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E18.4]
+ท่อปิดหนึ่งปลา ยาว $L = 0.250$ m, $v = 343$ m/s
+จงหาความถี่ฮาร์มอนิกคี่สามตัวแรก
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E18.5]
+นักดนตรีจูนเปียโนด้วยส้อมเสียง $f = 440$ Hz
+ได้ยินบีตส์ 3 ครั้งต่อวินาที
+ความถี่สายเปียโนอาจเป็นเท่าใดได้บ้าง
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E18.6]
+เส้นเชือกสั่นในฮาร์มอนิกที่ 3 ด้วย $f_3 = 165$ Hz ยาว $L = 0.660$ m
+จงหา (a) $f_1$ (b) $\lambda_3$ (c) $v$
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P18.1]
+สายกีตาร์ยาว $L = 0.640$ m ดึงด้วย $T = 80.0$ N มวลสาย $m = 3.20 \times 10^{-3}$ kg
+จงหา (a) ความถี่มูลฐาน (b) ฮาร์มอนิกที่ 2 และ 3 (c) ความยาวคลื่นมูลฐาน
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P18.2]
+ท่ออวัยวะปิดหนึ่งปลา ยาว $L = 0.850$ m ($v = 343$ m/s)
+จงหา (a) ความถี่มูลฐาน (b) ฮาร์มอนิกที่ 3 และ 5 \\
+(c) ความยาวท่อที่ทำให้ $f_1 = 110$ Hz (ใกล้เคียงโน้ต A2)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P18.3]
+คลื่นสองคลื่น: $y_1 = (2.00\ \text{m})\sin(2.00x - 3.00t)$ และ $y_2 = (2.00\ \text{m})\sin(2.00x + 3.00t)$
+จงหา (a) $y_{total}(x,t)$ (b) ตำแหน่งโหนด (c) ตำแหน่งแอนติโหนด (d) แอมพลิจูดสูงสุด
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P18.4]
+ลำโพงสองตัวห่างกัน $d = 4.00$ m ส่งเสียง $f = 860$ Hz เฟสตรงกัน, $v = 343$ m/s
+ผู้ฟังเดินแนวขนานห่างจากลำโพง $D = 5.00$ m
+จงหาระยะ $y$ จากแนวกึ่งกลางที่เกิดการแทรกสอดเสริมครั้งแรก ($m = 1$)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P18.5]
+ส้อมเสียงสองอัน ความถี่ $f_1 = 512$ Hz และ $f_2$ ไม่ทราบค่า
+เมื่อดังพร้อมกัน ได้ยินบีตส์ 4 ครั้ง/วินาที
+เมื่อปิดปลายส้อมตัวที่ 2 ความถี่บีตส์ลดเป็น 3 ครั้ง/วินาที
+จงหา $f_2$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P18.6]
+เส้นเชือกสองเส้นต่อกัน: เส้น 1 ($\mu_1 = 0.0400$ kg/m, ยาว $L_1 = 1.20$ m)
+และเส้น 2 ($\mu_2 = 0.0100$ kg/m, ยาว $L_2 = 0.800$ m)
+ดึงด้วย $T = 96.0$ N ปลายทั้งสองตาย
+จงหาความถี่สามตัวต่ำสุดที่ทำให้ทั้งสองเส้นสั่นพร้อมกัน
+(หาฮาร์มอนิกที่ตรงกันของทั้งสองเส้น)
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P18.1: (a) $f_1 = 125$ Hz \quad (b) $f_2 = 250$ Hz, $f_3 = 375$ Hz \quad (c) $\lambda_1 = 1.28$ m \\
+P18.2: (a) $f_1 = 101$ Hz \quad (b) $f_3 = 303$ Hz, $f_5 = 505$ Hz \quad (c) $L = 0.781$ m \\
+P18.3: (a) $y = (4.00)\sin(2.00x)\cos(3.00t)$ m \quad (b) $x = n\pi/2$ m \quad (c) $x = (2n+1)\pi/4$ m \quad (d) 4.00 m \\
+P18.4: $y \approx 1.54$ m \\
+P18.5: $f_2 = 516$ Hz \\
+P18.6: $v_1 = 49.0$ m/s, $f_{1,1} = 20.4$ Hz; $v_2 = 98.0$ m/s, $f_{1,2} = 61.3$ Hz; ความถี่ร่วม $\approx 122.5$ Hz, 245 Hz, 368 Hz
+\end{tcolorbox}
+
+\end{document}

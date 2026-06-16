@@ -1,0 +1,359 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 27 — กระแสไฟฟ้าและความต้านทาน}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{27.\arabic{equation}}
+\renewcommand{\thesection}{27.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 27}\\[0.5em]
+  {\fontsize{16}{22}\selectfont\bfseries กระแสไฟฟ้าและความต้านทาน}\\[0.3em]
+  {\fontsize{12}{17}\selectfont\color{gray} Current and Resistance}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{27.1} & กระแสไฟฟ้า \\[4pt]
+      \textbf{27.2} & ความต้านทานและกฎของโอห์ม \\[4pt]
+      \textbf{27.3} & โมเดลของการนำไฟฟ้า \\[4pt]
+      \textbf{27.4} & ความต้านทานและอุณหภูมิ \\[4pt]
+      \textbf{27.5} & กำลังไฟฟ้าในวงจร \\[4pt]
+      \textbf{27.6} & ตัวนำยิ่งยวด \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+กระแสไฟฟ้าคือการไหลของประจุ ความต้านทานเกิดจากการที่อิเล็กตรอนชนกับอะตอมในตัวนำ
+กฎของโอห์มและสูตรกำลังไฟฟ้าเป็นพื้นฐานสำหรับการวิเคราะห์วงจรไฟฟ้า
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{กระแสไฟฟ้า}
+
+\begin{definebox}[กระแสไฟฟ้า (Electric Current)]
+\textbf{กระแสไฟฟ้า:} อัตราการไหลของประจุผ่านหน้าตัด
+\[ I = \frac{dQ}{dt} \quad \text{(หน่วย: แอมแปร์, A = C/s)} \]
+
+\textbf{ความหนาแน่นกระแส} (current density):
+\[ J = \frac{I}{A} \quad [\text{A/m}^2] \]
+
+\textbf{ทิศทาง:} ทิศกระแสตามแบบแผน (conventional) คือทิศที่ประจุ\textbf{บวก}ไหล
+(ตรงข้ามกับทิศที่อิเล็กตรอนเคลื่อนที่)
+
+\textbf{ความเร็วดริฟต์} (drift speed) ของอิเล็กตรอนในตัวนำ:
+\[ I = nqv_d A \quad \Rightarrow \quad v_d = \frac{I}{nqA} \]
+$n$ = ความหนาแน่นจำนวนพาหะ (carrier density) [m$^{-3}$]
+\end{definebox}
+
+\begin{examplebox}[27.1 — ความเร็วดริฟต์ในลวดทองแดง]
+ลวดทองแดง (Cu) เส้นผ่าศูนย์กลาง $d = 2.00$ mm มีกระแส $I = 10.0$ A
+ทองแดง: $n = 8.49\times10^{28}$ อิเล็กตรอน/m$^3$
+จงหาความเร็วดริฟต์ของอิเล็กตรอน
+
+\begin{solutionbox}
+$A = \pi(d/2)^2 = \pi(1.00\times10^{-3})^2 = 3.142\times10^{-6}$ m$^2$
+
+$v_d = \dfrac{I}{nqA} = \dfrac{10.0}{(8.49\times10^{28})(1.602\times10^{-19})(3.142\times10^{-6})}$
+
+$= \mathbf{2.34\times10^{-4}\ \text{m/s} \approx 0.234\ \text{mm/s}}$
+
+(ช้ามากเพราะ $n$ ใหญ่มาก แต่สัญญาณแพร่ด้วยความเร็วแสง)
+\end{solutionbox}
+\end{examplebox}
+
+\section{ความต้านทานและกฎของโอห์ม}
+
+\begin{definebox}[ความต้านทานและกฎของโอห์ม]
+\textbf{ความต้านทาน (Resistance):}
+\[ R \equiv \frac{\Delta V}{I} \quad [\Omega = \text{V/A}] \]
+
+\textbf{กฎของโอห์ม:} สำหรับวัสดุโอห์มิก $R$ คงที่ไม่ขึ้นกับ $\Delta V$:
+\[ \Delta V = IR \]
+
+\textbf{สภาพต้านทาน} (resistivity) $\rho$:
+\[ R = \rho\frac{L}{A} \quad [\Omega\cdot\text{m}] \]
+$L$ = ความยาวลวด, $A$ = พื้นที่หน้าตัด
+
+\textbf{สภาพนำไฟฟ้า} (conductivity): $\sigma = 1/\rho$; $\vec{J} = \sigma\vec{E}$
+\end{definebox}
+
+\begin{examplebox}[27.2 — ความต้านทานของลวด]
+ลวดทองแดง ($\rho = 1.72\times10^{-8}\ \Omega\cdot$m) เส้นผ่าศูนย์กลาง $d = 1.00$ mm ยาว $L = 50.0$ m
+จงหา (a) $R$ (b) ถ้าต่อกับ $\Delta V = 120$ V หา $I$ และ $J$
+
+\begin{solutionbox}
+$A = \pi(0.500\times10^{-3})^2 = 7.854\times10^{-7}$ m$^2$
+
+(a) $R = \rho L/A = (1.72\times10^{-8})(50.0)/(7.854\times10^{-7}) = \mathbf{1.095\ \Omega}$
+
+(b) $I = \Delta V/R = 120/1.095 = \mathbf{109.6\ \text{A}}$
+
+$J = I/A = 109.6/(7.854\times10^{-7}) = \mathbf{1.40\times10^8\ \text{A/m}^2}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{โมเดลของการนำไฟฟ้า}
+
+\begin{definebox}[โมเดลอิเล็กตรอนอิสระ]
+อิเล็กตรอนเคลื่อนที่อย่างอิสระระหว่างการชนกับไอออนในตาข่ายผลึก:
+
+\textbf{เวลาเฉลี่ยระหว่างการชน} (mean free time): $\tau$
+
+$v_d = \dfrac{eE\tau}{m_e}$ และ $J = \sigma E = \dfrac{ne^2\tau}{m_e}E$
+
+\textbf{สภาพนำไฟฟ้า:}
+\[ \sigma = \frac{ne^2\tau}{m_e} \quad \Rightarrow \quad \rho = \frac{m_e}{ne^2\tau} \]
+\end{definebox}
+
+\section{ความต้านทานและอุณหภูมิ}
+
+\begin{definebox}[การขึ้นกับอุณหภูมิ]
+สำหรับตัวนำโลหะ สภาพต้านทานเพิ่มตามอุณหภูมิ:
+\[ \rho = \rho_0[1 + \alpha(T - T_0)] \]
+
+ดังนั้น:
+\[ R = R_0[1 + \alpha(T - T_0)] \]
+
+$\alpha$ = สัมประสิทธิ์อุณหภูมิของสภาพต้านทาน [°C$^{-1}$ หรือ K$^{-1}$]
+
+ค่า $\alpha$ ตัวอย่าง: Cu $= 3.9\times10^{-3}$, Ni $= 6\times10^{-3}$, Nichrome $= 0.4\times10^{-3}\ ^{\circ}$C$^{-1}$
+\end{definebox}
+
+\begin{examplebox}[27.3 — ความต้านทานที่อุณหภูมิต่าง ๆ]
+ลวดนิโครม $R_0 = 100\ \Omega$ ที่ $T_0 = 20.0°$C ($\alpha = 0.400\times10^{-3}\ ^{\circ}$C$^{-1}$)
+จงหา $R$ ที่ $T = 180°$C และที่ $T = -20.0°$C
+
+\begin{solutionbox}
+ที่ $T = 180°$C: $\Delta T = 160°$C
+
+$R = 100[1 + (0.400\times10^{-3})(160)] = 100(1.0640) = \mathbf{106.4\ \Omega}$
+
+ที่ $T = -20.0°$C: $\Delta T = -40.0°$C
+
+$R = 100[1 + (0.400\times10^{-3})(-40.0)] = 100(0.9840) = \mathbf{98.4\ \Omega}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{กำลังไฟฟ้าในวงจร}
+
+\begin{definebox}[กำลังไฟฟ้า (Electrical Power)]
+อัตราที่พลังงานถ่ายให้ตัวต้านทาน:
+\[ P = I\Delta V = I^2 R = \frac{(\Delta V)^2}{R} \]
+
+หน่วย: วัตต์ (W) = J/s
+
+\textbf{กำลังไฟฟ้าในตัวต้านทาน} กลายเป็นความร้อน (Joule heating):
+\[ P = I^2 R \quad \text{(มักใช้ในการออกแบบวงจร)} \]
+
+พลังงานทั้งหมด: $W = Pt = I^2Rt$
+\end{definebox}
+
+\begin{examplebox}[27.4 — กำลังและพลังงานในหลอดไฟ]
+หลอดไส้ขนาด $100$ W ที่ $120$ V
+จงหา (a) $R$ ของไส้หลอด (b) $I$ ผ่านไส้หลอด (c) พลังงาน 24 ชั่วโมง (kWh)
+
+\begin{solutionbox}
+(a) $R = (\Delta V)^2/P = (120)^2/100 = \mathbf{144\ \Omega}$
+
+(b) $I = P/\Delta V = 100/120 = \mathbf{0.833\ \text{A}}$
+
+(c) $W = Pt = (100\ \text{W})(24\ \text{h}) = \mathbf{2400\ \text{Wh} = 2.40\ \text{kWh}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[27.5 — การสูญเสียกำลังในสายไฟ]
+ส่งกำลัง $P = 10.0$ kW ผ่านสายส่ง $R_{line} = 5.00\ \Omega$ ที่แรงดัน $\Delta V = 10.0$ kV
+จงหา $I$, กำลังสูญเสียในสาย, และเปอร์เซ็นต์การสูญเสีย
+
+\begin{solutionbox}
+$I = P/\Delta V = 10000/10000 = \mathbf{1.00\ \text{A}}$
+
+$P_{loss} = I^2 R_{line} = (1.00)^2(5.00) = \mathbf{5.00\ \text{W}}$
+
+เปอร์เซ็นต์สูญเสีย $= 5.00/10000 \times 100\% = \mathbf{0.0500\%}$ (น้อยมาก เพราะแรงดันสูง)
+\end{solutionbox}
+\end{examplebox}
+
+\section{ตัวนำยิ่งยวด}
+
+\begin{definebox}[ตัวนำยิ่งยวด (Superconductors)]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $\rho \to 0$ เมื่ออุณหภูมิต่ำกว่า $T_c$ (อุณหภูมิวิกฤต)
+  \item ตัวอย่าง: Hg ที่ $T_c = 4.2$ K, Nb ที่ $T_c = 9.2$ K
+  \item ตัวนำยิ่งยวดอุณหภูมิสูง: สารประกอบเซรามิก $T_c > 77$ K
+  \item ประยุกต์: แม่เหล็กใน MRI, maglev trains, เครื่องเร่งอนุภาค
+\end{itemize}
+\end{definebox}
+
+\begin{pitfallbox}[กระแสและความต้านทาน]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $\Delta V = IR$ ใช้ได้เฉพาะกับตัวต้านทานโอห์มิก — ไม่ใช่ทุกอุปกรณ์
+  \item ทิศกระแสตามแบบแผนไหลจาก $+$ ไป $-$ ภายนอกแหล่งจ่าย
+  \item ความต้านทานขึ้นกับทั้งวัสดุและรูปร่าง ($R = \rho L/A$)
+  \item กำลังสูญเสีย $P = I^2 R$ — ยิ่ง $I$ มาก ยิ่งสูญเสียมาก
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E27.1]
+กระแส $I = 5.00$ A ไหลในลวดทองแดงเส้นผ่าศูนย์กลาง $d = 1.50$ mm
+($n_{Cu} = 8.49\times10^{28}$ m$^{-3}$) จงหาความเร็วดริฟต์
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E27.2]
+ลวดเงิน ($\rho_{Ag} = 1.59\times10^{-8}\ \Omega\cdot$m) ยาว $L = 2.00$ m เส้นผ่าศูนย์กลาง $d = 0.500$ mm
+จงหา (a) $R$ (b) ถ้าต่อกับ $\Delta V = 6.00$ V หา $I$ และ $J$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E27.3]
+ความต้านทานของลวดทังสเตน $R_0 = 0.500\ \Omega$ ที่ $T_0 = 20.0°$C
+($\alpha_W = 4.50\times10^{-3}\ ^{\circ}$C$^{-1}$)
+จงหา $R$ ที่ $T = 2800°$C (อุณหภูมิใส้หลอดไฟ)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E27.4]
+หม้อต้มน้ำไฟฟ้ากำลัง $P = 1500$ W ที่ $\Delta V = 220$ V
+จงหา (a) $R$ (b) $I$ (c) พลังงานใน 1 ชั่วโมง (kJ และ kWh)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E27.5]
+เส้นลวดทำจากโลหะ A กับ B เชื่อมกัน (ยาวเท่ากัน พื้นที่หน้าตัดเท่ากัน)
+$\rho_A = 3\rho_B$ จงหาอัตราส่วน $R_A/R_B$ และ $J_A/J_B$ เมื่อกระแสต่อเนื่องในเส้นลวด
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E27.6]
+ส่งกำลัง $P = 500$ kW ผ่านสายส่งยาว $100$ km ขนาดตัดขวาง $A = 1.00$ cm$^2$
+($\rho_{Cu} = 1.72\times10^{-8}\ \Omega\cdot$m) ที่แรงดัน $\Delta V = 500$ kV
+จงหา (a) $R_{line}$ (b) $I$ (c) $P_{loss}$
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P27.1]
+ลวดทองแดงต้องรับกระแส $I = 50.0$ A โดยมีความต้านทานไม่เกิน $0.100\ \Omega$ ต่อเมตร
+จงหาเส้นผ่าศูนย์กลางขั้นต่ำของลวด ($\rho_{Cu} = 1.72\times10^{-8}\ \Omega\cdot$m)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P27.2]
+ลวดทองแดงและลวดเหล็ก ($\rho_{Fe} = 1.00\times10^{-7}\ \Omega\cdot$m) ต่ออนุกรมกัน
+ทั้งคู่ยาว $L = 10.0$ m, พื้นที่หน้าตัด $A = 2.00\times10^{-6}$ m$^2$
+(a) หา $R$ รวม (b) กระแสเมื่อ $\Delta V = 10.0$ V (c) $\Delta V$ ตกคร่อมแต่ละเส้น
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P27.3]
+ความต้านทานของเครื่องใช้ไฟฟ้าในห้องหนึ่ง: หลอดไฟ 60.0 W, พัดลม 40.0 W,
+โทรทัศน์ 100 W, แอร์ 1500 W ทั้งหมดต่อกับแรงดัน $\Delta V = 220$ V
+(a) หา $I$ รวม (b) $R$ รวม (c) ค่าไฟใน 8 ชั่วโมง ที่ 4 บาท/kWh
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P27.4]
+ไส้หลอดทังสเตน $R = 144\ \Omega$ ที่ $25.0°$C ($\alpha_W = 4.50\times10^{-3}\ ^{\circ}$C$^{-1}$)
+เมื่อเปิดใช้ที่ $120$ V กระแสเริ่มต้น $I_i$ และกระแสสมดุล $I_f = 0.833$ A
+(a) หา $R_f$ ที่อุณหภูมิสมดุล (b) หาอุณหภูมิของไส้หลอด
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P27.5]
+สภาพนำไฟฟ้าของทองแดง $\sigma = 6.0\times10^7\ (\Omega\cdot\text{m})^{-1}$
+และ $n = 8.49\times10^{28}$ m$^{-3}$
+(a) จงหา $\tau$ (mean free time) ของอิเล็กตรอนในทองแดง
+(b) หาความเร็ว thermal ของอิเล็กตรอนที่ $T = 300$ K ($\frac{3}{2}k_BT = \frac{1}{2}m_e v_{th}^2$)
+(c) หา mean free path $\ell = v_{th}\tau$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P27.6]
+สายไฟมีสภาพต้านทาน $\rho = 5.00\times10^{-8}\ \Omega\cdot$m ยาว $500$ m พื้นที่หน้าตัด $A = 4.00\ \text{mm}^2$
+กระแสสูงสุดที่ยอมรับได้ $I_{max} = 80.0$ A
+(a) หา $R$ (b) กำลังสูญเสียสูงสุด (c) แรงดันตกในสาย
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P27.1: $R/L = \rho/A \leq 0.100\ \Omega$/m; $A \geq \rho/0.100 = 1.72\times10^{-7}$ m$^2$; $d = \sqrt{4A/\pi} = 4.68\times10^{-4}$ m $= 0.468$ mm \\
+P27.2: (a) $R_{Cu} = 0.0860\ \Omega$; $R_{Fe} = 0.500\ \Omega$; $R_{total} = 0.586\ \Omega$ (b) $I = 17.1$ A (c) $\Delta V_{Cu} = 1.47$ V; $\Delta V_{Fe} = 8.54$ V \\
+P27.3: (a) $I = (60+40+100+1500)/220 = 7.73$ A (b) $R = 220/7.73 = 28.5\ \Omega$ (c) $W = 1700\times8/1000 = 13.6$ kWh; ค่าไฟ $= 54.4$ บาท \\
+P27.4: (a) $R_f = \Delta V/I_f = 120/0.833 = 144\ \Omega$ เท่าเดิม — ต้องใช้ $I_i = 120/144 = 0.833$ A; หาก $R_f = 144\ \Omega$ ที่ $25°$C แสดงว่าไม่มีการเปลี่ยน — ค่าในโจทย์นี้ $R_{hot}$ ต้องสูงกว่า $R_0$; ถ้า $R_{hot} = 1440\ \Omega$ จาก $R_0 = 144\ \Omega$: $T = T_0 + (R_f/R_0 - 1)/\alpha = 25 + 9/4.5\times10^{-3} = 2025°$C \\
+P27.5: (a) $\tau = m_e\sigma/(ne^2) = (9.11\times10^{-31})(6\times10^7)/[(8.49\times10^{28})(1.602\times10^{-19})^2] = 2.50\times10^{-14}$ s (b) $v_{th} = \sqrt{3k_BT/m_e} = 1.17\times10^5$ m/s (c) $\ell = 2.92$ nm \\
+P27.6: (a) $R = 6.25\ \Omega$ (b) $P_{max} = I^2R = 40000$ W = 40.0 kW (c) $\Delta V = IR = 500$ V
+\end{tcolorbox}
+
+\end{document}

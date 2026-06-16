@@ -1,0 +1,336 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 21 — ทฤษฎีจลน์ของแก๊ส}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{21.\arabic{equation}}
+\renewcommand{\thesection}{21.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 21}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries ทฤษฎีจลน์ของแก๊ส}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} The Kinetic Theory of Gases}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{21.1} & แบบจำลองโมเลกุลของแก๊สอุดมคติ \\[4pt]
+      \textbf{21.2} & ความจุความร้อนโมลาร์ของแก๊สอุดมคติ \\[4pt]
+      \textbf{21.3} & การแบ่งสรรพลังงานเท่ากัน \\[4pt]
+      \textbf{21.4} & กระบวนการ Adiabatic ของแก๊สอุดมคติ \\[4pt]
+      \textbf{21.5} & การกระจายความเร็วของโมเลกุล \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้เชื่อมระหว่างมุมมองระดับมหภาค (กฎแก๊สอุดมคติ) กับระดับจุลภาค (การเคลื่อนที่ของโมเลกุล)
+\textbf{ทฤษฎีจลน์} อธิบายว่าความดัน อุณหภูมิ และพลังงานภายในเกิดจากพฤติกรรมทางสถิติของโมเลกุลจำนวนมหาศาล
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{แบบจำลองโมเลกุลของแก๊สอุดมคติ}
+
+\begin{definebox}[ทฤษฎีจลน์: ความดันและพลังงานจลน์]
+จากการวิเคราะห์การชนของโมเลกุลกับผนัง:
+\[ P = \frac{Nm\overline{v^2}}{3V} = \frac{2}{3}\frac{N}{V}\left(\frac{1}{2}m\overline{v^2}\right) \]
+
+พลังงานจลน์เฉลี่ยต่อโมเลกุล ($\overline{v^2}$ = ค่าเฉลี่ยของ $v^2$):
+\[ \overline{KE} = \frac{1}{2}m\overline{v^2} = \frac{3}{2}k_BT \]
+
+$k_B = 1.381\times10^{-23}$ J/K (ค่าคงที่โบลต์ซมันน์)
+
+\textbf{ความเร็ว rms:} $v_{rms} = \sqrt{\overline{v^2}} = \sqrt{\dfrac{3k_BT}{m}} = \sqrt{\dfrac{3RT}{M}}$
+\end{definebox}
+
+\begin{examplebox}[21.1 — ความเร็ว rms ของโมเลกุลออกซิเจน]
+จงหาความเร็ว rms ของโมเลกุล O$_2$ ที่ $T = 300$ K
+($M_{O_2} = 0.0320$ kg/mol, $R = 8.314$ J/(mol$\cdot$K))
+
+\begin{solutionbox}
+\[ v_{rms} = \sqrt{\frac{3RT}{M}} = \sqrt{\frac{3(8.314)(300)}{0.0320}} = \sqrt{\frac{7483}{0.0320}} = \sqrt{233844} \approx \mathbf{484\ \text{m/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{ความจุความร้อนโมลาร์ของแก๊สอุดมคติ}
+
+\begin{definebox}[ความจุความร้อนโมลาร์]
+ความร้อนที่ต้องใช้เพิ่มอุณหภูมิ $n$ โมลขึ้น $\Delta T$:
+
+\textbf{ที่ปริมาตรคงที่:} $Q = nC_V\Delta T$
+
+\textbf{ที่ความดันคงที่:} $Q = nC_P\Delta T$
+
+ความสัมพันธ์ Mayer: $C_P - C_V = R$
+
+สำหรับแก๊สอุดมคติ: $C_V = \dfrac{f}{2}R$ เมื่อ $f$ = จำนวนองศาอิสระ
+
+$\gamma = C_P/C_V = (f+2)/f$
+\end{definebox}
+
+\begin{keybox}
+\begin{tabular}{@{}lllll}
+\textbf{ชนิดแก๊ส} & \textbf{ตัวอย่าง} & \textbf{$f$} & \textbf{$C_V$} & \textbf{$\gamma$} \\
+\hline
+เอกปรมาณู & He, Ar & 3 & $\tfrac{3}{2}R$ & 1.67 \\
+ทวิปรมาณู & N$_2$, O$_2$ & 5 & $\tfrac{5}{2}R$ & 1.40 \\
+หลายปรมาณู & CH$_4$, CO$_2$ & 6 & $3R$ & 1.33 \\
+\end{tabular}
+\end{keybox}
+
+\begin{examplebox}[21.2 — ความร้อนโมลาร์]
+ให้ความร้อน $n = 2.00$ mol ไนโตรเจน ($C_V = \tfrac{5}{2}R$) จาก 300 K ถึง 500 K
+(a) ที่ $V$ คงที่ จงหา $Q$, $\Delta E_{int}$, $W$
+(b) ที่ $P$ คงที่ จงหา $Q$, $\Delta E_{int}$, $W$
+
+\begin{solutionbox}
+$\Delta T = 200$ K, \quad $C_V = \tfrac{5}{2}(8.314) = 20.79$ J/(mol$\cdot$K), \quad $C_P = C_V + R = 29.10$ J/(mol$\cdot$K)
+
+(a) $V$ คงที่: $Q = nC_V\Delta T = (2.00)(20.79)(200) = \mathbf{8314\ \text{J}}$;
+$\Delta E_{int} = Q = \mathbf{8314\ \text{J}}$; $W = \mathbf{0}$
+
+(b) $P$ คงที่: $Q = nC_P\Delta T = (2.00)(29.10)(200) = \mathbf{11640\ \text{J}}$;
+$\Delta E_{int} = nC_V\Delta T = \mathbf{8314\ \text{J}}$; $W = Q - \Delta E_{int} = \mathbf{3326\ \text{J}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{การแบ่งสรรพลังงานเท่ากัน}
+
+\begin{definebox}[ทฤษฎีการแบ่งสรรพลังงาน (Equipartition Theorem)]
+พลังงานเฉลี่ยต่อองศาอิสระของโมเลกุลคือ $\dfrac{1}{2}k_BT$
+
+พลังงานภายในทั้งหมด $n$ โมล:
+\[ E_{int} = \frac{f}{2}nRT \]
+เมื่อ $f$ = จำนวนองศาอิสระทั้งหมด
+
+แก๊สทวิปรมาณู: $f = 3$ (เลื่อน) + $2$ (หมุน) = 5 (ที่อุณหภูมิปกติ)
+\end{definebox}
+
+\section{กระบวนการ Adiabatic ของแก๊สอุดมคติ}
+
+\begin{definebox}[กระบวนการ Adiabatic ($Q = 0$)]
+สำหรับแก๊สอุดมคติที่ขยาย/หดตัวแบบ adiabatic ($Q = 0$):
+\[ PV^\gamma = \text{คงตัว} \]
+\[ TV^{\gamma-1} = \text{คงตัว} \]
+\[ T_iV_i^{\gamma-1} = T_fV_f^{\gamma-1} \quad \text{และ} \quad P_iV_i^\gamma = P_fV_f^\gamma \]
+
+งานทำโดยแก๊ส: $W = \dfrac{P_iV_i - P_fV_f}{\gamma - 1} = -\Delta E_{int} = nC_V(T_i - T_f)$
+\end{definebox}
+
+\begin{examplebox}[21.3 — การบีบอัดแบบ Adiabatic]
+แก๊สเอกปรมาณู $n = 1.00$ mol ที่ $T_i = 400$ K, $P_i = 1.00$ atm, $V_i = 33.3$ L
+บีบอัดแบบ adiabatic จนปริมาตรลดเหลือ $V_f = 12.5$ L ($\gamma = 5/3$)
+จงหา $T_f$, $P_f$, และงานทำต่อแก๊ส
+
+\begin{solutionbox}
+$T_f = T_i(V_i/V_f)^{\gamma-1} = 400(33.3/12.5)^{2/3} = 400(2.664)^{0.667} = 400(1.896) = \mathbf{758\ \text{K}}$
+
+$P_f = P_i(V_i/V_f)^\gamma = 1.00(33.3/12.5)^{5/3} = (2.664)^{1.667} = \mathbf{5.06\ \text{atm}}$
+
+$W_{on} = nC_V\Delta T = (1.00)\tfrac{3}{2}(8.314)(758-400) = \mathbf{4470\ \text{J}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{การกระจายความเร็วของโมเลกุล}
+
+\begin{definebox}[การกระจายแบบ Maxwell-Boltzmann]
+ฟังก์ชันการกระจายความเร็ว:
+\[ f(v) = 4\pi N\left(\frac{m}{2\pi k_BT}\right)^{3/2}v^2 e^{-mv^2/2k_BT} \]
+
+\textbf{ความเร็วที่น่าจะเป็นมากที่สุด:} $v_p = \sqrt{\dfrac{2k_BT}{m}} = \sqrt{\dfrac{2RT}{M}}$
+
+\textbf{ความเร็วเฉลี่ย:} $\bar{v} = \sqrt{\dfrac{8k_BT}{\pi m}} = \sqrt{\dfrac{8RT}{\pi M}}$
+
+\textbf{ความเร็ว rms:} $v_{rms} = \sqrt{\dfrac{3k_BT}{m}} = \sqrt{\dfrac{3RT}{M}}$
+
+ความสัมพันธ์: $v_p < \bar{v} < v_{rms}$
+\end{definebox}
+
+\begin{examplebox}[21.4 — ความเร็วสามแบบของ N$_2$]
+จงหา $v_p$, $\bar{v}$, $v_{rms}$ ของไนโตรเจน ($M = 0.0280$ kg/mol) ที่ $T = 300$ K
+
+\begin{solutionbox}
+$v_p = \sqrt{2RT/M} = \sqrt{2(8.314)(300)/0.0280} = \sqrt{178157} = \mathbf{422\ \text{m/s}}$
+
+$\bar{v} = \sqrt{8RT/\pi M} = \sqrt{8(8.314)(300)/\pi(0.0280)} = \sqrt{226186} = \mathbf{476\ \text{m/s}}$
+
+$v_{rms} = \sqrt{3RT/M} = \sqrt{3(8.314)(300)/0.0280} = \sqrt{267236} = \mathbf{517\ \text{m/s}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[21.5 — พลังงานภายในของแก๊สผสม]
+แก๊สอาร์กอน (He) $n_1 = 2.00$ mol และไนโตรเจน $n_2 = 1.00$ mol ผสมอยู่ที่ $T = 400$ K
+จงหาพลังงานภายในรวมของแก๊สผสม
+
+\begin{solutionbox}
+$E_{Ar} = \tfrac{3}{2}n_1 RT = \tfrac{3}{2}(2.00)(8.314)(400) = \mathbf{9977\ \text{J}}$
+
+$E_{N_2} = \tfrac{5}{2}n_2 RT = \tfrac{5}{2}(1.00)(8.314)(400) = \mathbf{8314\ \text{J}}$
+
+$E_{total} = 9977 + 8314 = \mathbf{18291\ \text{J}} \approx 18.3\ \text{kJ}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[ทฤษฎีจลน์]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $v_{rms} \neq \bar{v}$: ค่า rms ใช้กับพลังงาน, ค่าเฉลี่ยใช้กับการคำนวณอัตราการชน
+  \item $C_V$ ขึ้นกับจำนวนองศาอิสระ ไม่ใช่มวลโมล
+  \item ในกระบวนการ adiabatic: $TV^{\gamma-1} = $ คงที่ ไม่ใช่ $TV = $ คงที่
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E21.1]
+จงหาความเร็ว rms ของ (a) ฮีเลียม ($M = 0.00400$ kg/mol) และ (b) ออกซิเจน ($M = 0.0320$ kg/mol) ที่ $T = 300$ K
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E21.2]
+แก๊สทวิปรมาณู $n = 3.00$ mol ที่ $T = 500$ K
+จงหา (a) $E_{int}$ (b) $C_V$ (c) $C_P$ (d) $\gamma$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E21.3]
+แก๊สเอกปรมาณู 1.00 mol ขยายตัว adiabatic จาก $T_i = 600$ K, $V_i = 1.00$ L ถึง $V_f = 4.00$ L
+จงหา $T_f$ และงานทำโดยแก๊ส
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E21.4]
+จงหา $v_p$ และ $\bar{v}$ ของโมเลกุลไฮโดรเจน ($M = 2.00 \times 10^{-3}$ kg/mol) ที่ $T = 300$ K
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E21.5]
+แก๊สอุดมคติทวิปรมาณู $n = 2.00$ mol รับความร้อน $Q = 10.0$ kJ ที่ $P$ คงที่
+จงหา $\Delta T$, $\Delta E_{int}$, $W$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E21.6]
+จงหาอุณหภูมิที่ $v_{rms}$ ของ N$_2$ มีค่าเท่ากับ $v_{rms}$ ของ H$_2$ ที่ $T = 300$ K
+($M_{N_2} = 0.0280$, $M_{H_2} = 0.00200$ kg/mol)
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P21.1]
+แก๊สออกซิเจน $n = 1.00$ mol ที่ $T = 25.0°$C
+จงหา (a) พลังงานจลน์เฉลี่ยต่อโมเลกุล (b) พลังงานภายในรวม (c) $v_{rms}$
+($M_{O_2} = 0.0320$ kg/mol)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P21.2]
+แก๊สไนโตรเจน $n = 4.00$ mol ขยายตัวที่ $P$ คงที่ = $2.00$ atm จาก $T_i = 300$ K ถึง $T_f = 600$ K
+จงหา (a) $Q$ (b) $\Delta E_{int}$ (c) $W$ (d) $\Delta V$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P21.3]
+แก๊สเอกปรมาณู $n = 0.500$ mol ที่ $T_i = 300$ K, $P_i = 5.00$ atm
+บีบอัดแบบ adiabatic จนปริมาตรลดครึ่งหนึ่ง
+จงหา (a) $T_f$ (b) $P_f$ (c) $\Delta E_{int}$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P21.4]
+แก๊สในเครื่องยนต์ดีเซล อัดตัว adiabatic อัตราส่วน $r = V_i/V_f = 15.0$
+อุณหภูมิเริ่มต้น $T_i = 27.0°$C ($\gamma = 1.40$ สำหรับอากาศ)
+จงหาอุณหภูมิหลังการอัด
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P21.5]
+จงหาอุณหภูมิที่ $v_p$ ของ He ($M = 4.00 \times 10^{-3}$ kg/mol) เท่ากับ $v_{rms}$ ของ He ที่ $T = 300$ K
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P21.6]
+แก๊สเอกปรมาณู $n = 1.00$ mol ทำวงรอบ: \\
+A$\to$B: Isothermal ที่ $T = 600$ K, $V$ จาก 1.00 L ถึง 2.00 L \\
+B$\to$C: Isochoric, $T$ ลดจาก 600 K ถึง 300 K \\
+C$\to$A: Adiabatic \\
+จงหางานสุทธิในวงรอบ (คำนวณ A$\to$B และ B$\to$C; C$\to$A ใช้ $W = nC_V(T_C - T_A)$ กลับทิศ)
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P21.1: (a) $6.21\times10^{-21}$ J \quad (b) $E_{int} = \tfrac{5}{2}nRT = 6200$ J \quad (c) $484$ m/s \\
+P21.2: (a) $Q = nC_P\Delta T = (4.00)\tfrac{7}{2}(8.314)(300) = 34920$ J \quad (b) $\Delta E_{int} = 24943$ J \quad (c) $W = 9977$ J \quad (d) $\Delta V = nR\Delta T/P = 0.0489$ m$^3$ \\
+P21.3: (a) $T_f = 300(2)^{2/3} = 476$ K \quad (b) $P_f = 5.00(2)^{5/3} = 15.9$ atm \quad (c) $\Delta E_{int} = nC_V\Delta T = 742$ J \\
+P21.4: $T_f = 300(15.0)^{0.40} = 300(2.954) = 886$ K $= 613°$C \\
+P21.5: $v_{rms}(300) = \sqrt{3RT/M} = 1370$ m/s; $v_p = v_{rms} \Rightarrow T_p = \tfrac{3}{2}T = 450$ K \\
+P21.6: $W_{AB} = nRT\ln2 = 3457$ J; $W_{BC} = 0$; $W_{CA} = -nC_V(300-600) = 3742$ J (adiabatic ย้อน); $W_{net} \approx 3457-3742+0 \approx -285$ J (ตรวจสอบเครื่องหมาย)
+\end{tcolorbox}
+
+\end{document}

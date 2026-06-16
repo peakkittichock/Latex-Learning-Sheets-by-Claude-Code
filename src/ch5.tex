@@ -1,0 +1,901 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta, calc}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 5 — กฎการเคลื่อนที่}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt,
+  boxrule=0.4pt
+}
+
+\newtcolorbox{exercisebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=sectionblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=sectionblue,
+  title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{problembox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={โจทย์\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% ── Scratch space ─────────────────────────────────────────────────────────────
+\newcommand{\scratch}[1][6]{%
+  \vskip 5pt%
+  \foreach \i in {1,...,#1}{%
+    \vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}%
+  }%
+  \vskip 6pt%
+}
+
+% ── Line breaking ─────────────────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Numbering ────────────────────────────────────────────────────────────────
+\renewcommand{\theequation}{5.\arabic{equation}}
+\renewcommand{\thesection}{5.\arabic{section}}
+
+% ── Vector commands ───────────────────────────────────────────────────────────
+\newcommand{\ihat}{\hat{\imath}}
+\newcommand{\jhat}{\hat{\jmath}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4, angle=45, opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 5}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries กฎการเคลื่อนที่}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} The Laws of Motion}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightblue, colframe=primaryblue,
+    width=0.72\linewidth,
+    boxrule=0.7pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{5.1} & แนวคิดเรื่องแรง \\[4pt]
+      \textbf{5.2} & กฎข้อหนึ่งของนิวตัน และกรอบอ้างอิงเฉื่อย \\[4pt]
+      \textbf{5.3} & มวล \\[4pt]
+      \textbf{5.4} & กฎข้อสองของนิวตัน \\[4pt]
+      \textbf{5.5} & แรงโน้มถ่วงและน้ำหนัก \\[4pt]
+      \textbf{5.6} & กฎข้อสามของนิวตัน \\[4pt]
+      \textbf{5.7} & โมเดลวิเคราะห์ด้วยกฎข้อสองของนิวตัน \\[4pt]
+      \textbf{5.8} & แรงเสียดทาน \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primaryblue!10, colframe=primaryblue,
+  title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue,
+  top=6pt, bottom=6pt
+]
+ในบทที่ 2 และ 4 เราอธิบาย\textbf{การเคลื่อนที่}ของวัตถุด้วยตำแหน่ง ความเร็ว และความเร่ง
+โดยไม่ได้ถามว่า\textit{อะไรทำให้}วัตถุเคลื่อนที่เช่นนั้น บทนี้เริ่มตอบคำถามนั้น:
+\textbf{กฎการเคลื่อนที่สามข้อของนิวตัน} เป็นรากฐานของ\textbf{พลศาสตร์ (dynamics)}
+กุญแจสำคัญคือการวาด\textbf{ไดอะแกรมแรง (free-body diagram)} แยกแรงทุกแรงที่กระทำต่อวัตถุ
+แล้วใช้ $\sum\vec{F} = m\vec{a}$ แยกทีละแกน นอกจากนี้ยังครอบคลุม\textbf{แรงเสียดทาน}
+ซึ่งปรากฏในปัญหาจริงเกือบทุกข้อ
+\end{tcolorbox}
+
+\vspace{0.4cm}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{0}
+\section{แนวคิดเรื่องแรง}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{แรง (force)} คือการกระทำที่ทำให้วัตถุเปลี่ยนสภาพการเคลื่อนที่
+แรงเป็น\textbf{ปริมาณเวกเตอร์} มีทั้งขนาดและทิศทาง
+และต้องบวกกันด้วยกฎการบวกเวกเตอร์เสมอ
+
+\textbf{ประเภทของแรง:}
+\begin{itemize}[noitemsep, leftmargin=1.5em]
+  \item \textbf{แรงสัมผัส (contact force)} — เกิดจากการสัมผัสทางกาย เช่น
+    แรงดันสปริง แรงตึงเชือก แรงเสียดทาน
+  \item \textbf{แรงสนาม (field force)} — กระทำโดยไม่ต้องสัมผัส เช่น
+    แรงโน้มถ่วง แรงไฟฟ้า แรงแม่เหล็ก
+\end{itemize}
+
+% Fig 5.1 — contact vs field forces (simplified)
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % left box: contact forces
+  \draw[primaryblue, thick, rounded corners] (-5.0,-0.2) rectangle (-0.3,1.0);
+  \node[primaryblue, font=\small\bfseries] at (-2.65, 0.75) {แรงสัมผัส};
+  \node[font=\small, anchor=west] at (-4.8, 0.25) {สปริง \ แรงตึงเชือก \ แรงเสียดทาน};
+  % arrow from left box to block
+  \draw[->, thick, primaryblue] (-0.3, 0.4) -- (0.5, 0.4);
+  % block
+  \draw[thick, fill=gray!20] (0.5,0.0) rectangle (1.5,0.8);
+  \node[font=\small] at (1.0, 0.4) {วัตถุ};
+  % right box: field forces
+  \draw[pitfallred, thick, rounded corners] (2.0,-0.2) rectangle (6.0,1.0);
+  \node[pitfallred, font=\small\bfseries] at (4.0, 0.75) {แรงสนาม};
+  \node[font=\small, anchor=west] at (2.2, 0.25) {โน้มถ่วง \ ไฟฟ้า \ แม่เหล็ก};
+  % arrow from right box to block
+  \draw[->, thick, pitfallred] (2.0, 0.4) -- (1.5, 0.4);
+\end{tikzpicture}
+\end{center}
+
+\textbf{สมบัติเวกเตอร์ของแรง:} การทดลองยืนยันว่าแรงบวกกันตามกฎเวกเตอร์
+แรงสุทธิ (net force) คือผลรวมเวกเตอร์ของแรงทุกแรง:
+\[ \sum\vec{F} = \vec{F}_1 + \vec{F}_2 + \cdots \]
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{กฎข้อหนึ่งของนิวตัน และกรอบอ้างอิงเฉื่อย}
+% ══════════════════════════════════════════════════════════════════════════════
+
+ก่อนปี ค.ศ. 1600 นักวิทยาศาสตร์เชื่อว่าวัตถุที่เคลื่อนที่จะต้องหยุดในที่สุด
+กาลิเลโอเป็นคนแรกที่เปลี่ยนแนวคิดนี้: สิ่งที่หยุดวัตถุคือ\textbf{แรงเสียดทาน}
+ไม่ใช่ธรรมชาติของวัตถุ ถ้าไม่มีแรงภายนอก วัตถุจะเคลื่อนที่ตรงด้วยความเร็วคงตัวตลอดไป
+
+\begin{definebox}[กฎข้อหนึ่งของนิวตัน (Law of Inertia)]
+เมื่อสังเกตจากกรอบอ้างอิงเฉื่อย และไม่มีแรงภายนอกกระทำต่อวัตถุ:
+\begin{itemize}[noitemsep, leftmargin=1.5em]
+  \item วัตถุที่\textbf{หยุดนิ่ง} จะยังคงหยุดนิ่ง
+  \item วัตถุที่\textbf{เคลื่อนที่} จะเคลื่อนที่เป็นเส้นตรงด้วยความเร็วคงตัว
+\end{itemize}
+\[ \sum\vec{F} = 0 \implies \vec{v} = \text{คงตัว} \]
+\end{definebox}
+
+\textbf{กรอบอ้างอิงเฉื่อย (inertial reference frame)}
+คือกรอบที่หยุดนิ่งหรือเคลื่อนที่ด้วยความเร็วคงตัว
+กรอบที่มีความเร่งเป็น\textbf{กรอบไม่เฉื่อย (non-inertial)} — กฎของนิวตันไม่ตรงในกรอบนี้
+
+\textbf{ความเฉื่อย (inertia):} แนวโน้มของวัตถุที่ต้านการเปลี่ยนแปลงความเร็ว
+วัตถุที่มีมวลมากมีความเฉื่อยมาก (ยากต่อการเปลี่ยนสภาพการเคลื่อนที่)
+
+\begin{pitfallbox}[นิยามของแรงจากกฎข้อหนึ่ง]
+กฎข้อหนึ่งนิยาม\textbf{แรง}ว่าคือสิ่งที่ทำให้\textbf{เกิดการเปลี่ยนแปลง}การเคลื่อนที่
+แรงไม่ใช่สาเหตุของการเคลื่อนที่ — วัตถุเคลื่อนที่ได้โดยไม่ต้องมีแรง
+แรงเป็นสาเหตุของ\textbf{ความเร่ง}เท่านั้น
+\end{pitfallbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{มวล}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{มวล (mass)} คือสมบัติที่บอกว่าวัตถุต้านการเร่งมากเพียงใด
+เรียกว่า\textbf{ความเฉื่อย (inertia)} มวลเป็นสเกลาร์ หน่วย SI คือ กิโลกรัม (kg)
+
+\textbf{การวัดมวลเชิงทดลอง:} ใช้แรงเดียวกันกระทำต่อวัตถุสองชิ้นมวล $m_1$ และ $m_2$
+วัดความเร่ง $a_1$ และ $a_2$ ที่ได้ อัตราส่วนมวลนิยามจากอัตราส่วนผกผันของความเร่ง (Eq.~5.1):
+\begin{equation}
+  \frac{m_1}{m_2} \equiv \frac{a_2}{a_1}
+\end{equation}
+
+ตัวอย่าง: แรงเดียวกันทำให้วัตถุ $A$ เร่ง $4\ \text{m/s}^2$ และวัตถุ $B$ เร่ง $2\ \text{m/s}^2$
+ดังนั้น $m_B/m_A = 4/2 = 2$ — วัตถุ $B$ มีมวลสองเท่าของ $A$
+
+\begin{keybox}
+\textbf{มวลกับน้ำหนัก:}
+มวลเป็น\textbf{สมบัติของวัตถุเอง} ไม่ขึ้นกับตำแหน่งหรือดาวเคราะห์
+น้ำหนักเป็น\textbf{แรง} ($w = mg$) ขึ้นกับ $g$ ของดาวเคราะห์ที่อยู่
+วัตถุมวล 70 kg มีน้ำหนัก 686 N บนโลก แต่เพียง 113 N บนดวงจันทร์
+\end{keybox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{กฎข้อสองของนิวตัน}
+% ══════════════════════════════════════════════════════════════════════════════
+
+จากการทดลองพบว่า:
+\begin{itemize}[noitemsep, leftmargin=1.5em]
+  \item ถ้าเพิ่มแรงเป็นสองเท่าที่กระทำต่อวัตถุเดิม ความเร่งเพิ่มเป็นสองเท่า:
+    $\vec{a} \propto \sum\vec{F}$
+  \item ถ้าใช้แรงเดิมแต่เพิ่มมวลเป็นสองเท่า ความเร่งลดลงครึ่งหนึ่ง:
+    $|\vec{a}| \propto 1/m$
+\end{itemize}
+รวมกัน (เลือกค่าคงตัวสัดส่วน = 1) ได้กฎข้อสอง:
+
+\begin{definebox}[กฎข้อสองของนิวตัน (Eq. 5.2)]
+เมื่อสังเกตจากกรอบอ้างอิงเฉื่อย ความเร่งของวัตถุแปรผันตรงกับแรงสุทธิ
+และแปรผกผันกับมวล:
+\[ \sum\vec{F} = m\vec{a} \]
+รูปแบบ component (Eq. 5.3):
+\[ \sum F_x = ma_x \qquad \sum F_y = ma_y \]
+\end{definebox}
+
+\textbf{หน่วยของแรง — นิวตัน (N):} จากนิยาม $\sum\vec{F} = m\vec{a}$ (Eq.~5.4):
+\begin{equation}
+  1\ \text{N} \equiv 1\ \text{kg} \cdot \text{m/s}^2
+\end{equation}
+แรง 1 นิวตัน คือแรงที่ทำให้วัตถุมวล 1 kg เกิดความเร่ง 1 m/s²
+
+\begin{pitfallbox}[$m\vec{a}$ ไม่ใช่แรง]
+กฎข้อสองบอกว่า $m\vec{a}$ เท่ากับ\textbf{แรงสุทธิ} ไม่ใช่แรงใหม่
+อย่านำ $m\vec{a}$ ไปใส่ใน free-body diagram — FBD ต้องแสดงเฉพาะ\textbf{แรงจริง}
+ที่กระทำต่อวัตถุเท่านั้น
+\end{pitfallbox}
+
+\begin{examplebox}[5.1 — แผ่นน้ำแข็งถูกแรงสองแรง]
+แผ่นน้ำแข็งมวล $m = 0.30$ kg เลื่อนบนพื้นลื่นไม่มีแรงเสียดทาน
+ถูกแรงสองแรงพร้อมกัน: $F_1 = 5.0$ N ที่มุม $20°$ ใต้แกน $x$
+และ $F_2 = 8.0$ N ที่มุม $60°$ เหนือแกน $x$ จงหาขนาดและทิศทางของความเร่ง
+
+% Fig 5.4: hockey puck with two forces
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.2]
+  % axes
+  \draw[->, gray, thin] (-0.8,0) -- (3.2,0) node[right] {\small $x$};
+  \draw[->, gray, thin] (0,-1.4) -- (0,2.2) node[above] {\small $y$};
+  % puck (gray circle at origin)
+  \filldraw[fill=gray!30, draw=gray!70, thick] (0,0) circle (0.32);
+  % F2: 8.0 N at 60 deg above x
+  \draw[->, very thick, primaryblue] (0,0) -- ({2.0*cos(60)},{2.0*sin(60)})
+    node[above right] {\small $\vec{F}_2 = 8.0\ \text{N}$};
+  \draw[primaryblue, thin] (0.45,0) arc (0:60:0.45);
+  \node[primaryblue, font=\small] at (0.65, 0.22) {$60°$};
+  % F1: 5.0 N at -20 deg (below x)
+  \draw[->, very thick, pitfallred] (0,0) -- ({1.8*cos(-20)},{1.8*sin(-20)})
+    node[below right] {\small $\vec{F}_1 = 5.0\ \text{N}$};
+  \draw[pitfallred, thin] (0.5,0) arc (0:-20:0.5);
+  \node[pitfallred, font=\small] at (0.72, -0.13) {$20°$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+แยก component ของแรงสุทธิ:
+\begin{align*}
+  \sum F_x &= F_1\cos(-20°) + F_2\cos(60°) \\
+           &= (5.0)(0.940) + (8.0)(0.500) = 8.70\ \text{N}\\
+  \sum F_y &= F_1\sin(-20°) + F_2\sin(60°) \\
+           &= (5.0)(-0.342) + (8.0)(0.866) \\
+           &= {-1.71} + 6.93 = 5.22\ \text{N}
+\end{align*}
+หาความเร่งจาก $\sum\vec{F} = m\vec{a}$:
+\begin{align*}
+  a_x &= \frac{\sum F_x}{m} = \frac{8.70}{0.30} = 29\ \text{m/s}^2 \qquad
+  a_y = \frac{\sum F_y}{m} = \frac{5.22}{0.30} = 17\ \text{m/s}^2
+\end{align*}
+\[ |\vec{a}| = \sqrt{29^2 + 17^2} \approx \boxed{34\ \text{m/s}^2}
+   \qquad \theta = \tan^{-1}\!\left(\frac{17}{29}\right) \approx 31°\ \text{เหนือแกน }x \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{แรงโน้มถ่วงและน้ำหนัก}
+% ══════════════════════════════════════════════════════════════════════════════
+
+โลกดึงดูดวัตถุทุกชิ้นด้วย\textbf{แรงโน้มถ่วง} $\vec{F}_g$ ชี้สู่จุดศูนย์กลางโลก
+ขนาดของแรงนี้คือ\textbf{น้ำหนัก (weight)}
+
+\textbf{การได้มาของสูตร $F_g = mg$:}
+จากบทที่ 2 วัตถุตกอิสระมีความเร่ง $\vec{a} = \vec{g}$ (ชี้ลง)
+นำไปใช้กฎข้อสองของนิวตันกับวัตถุมวล $m$ ที่ตกอิสระ
+(แรงเดียวที่กระทำคือแรงโน้มถ่วง $\vec{F}_g$):
+\[ \sum\vec{F} = m\vec{a} \implies \vec{F}_g = m\vec{g} \]
+
+\begin{definebox}[แรงโน้มถ่วงและน้ำหนัก (Eq. 5.5 และ 5.6)]
+\begin{align*}
+  \vec{F}_g &= m\vec{g} \qquad \text{(รูปแบบเวกเตอร์)} \\
+  F_g       &= mg       \qquad \text{(ขนาด, น้ำหนัก)}
+\end{align*}
+บนผิวโลก $g = 9.80\ \text{m/s}^2$
+น้ำหนักขึ้นกับตำแหน่ง (เนื่องจาก $g$ เปลี่ยนตามความสูง) แต่มวลคงตัวเสมอ
+\end{definebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{กฎข้อสามของนิวตัน}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[กฎข้อสามของนิวตัน — Action–Reaction (Eq. 5.7)]
+ถ้าวัตถุ 1 กระทำแรง $\vec{F}_{12}$ ต่อวัตถุ 2
+วัตถุ 2 จะกระทำแรง $\vec{F}_{21}$ ต่อวัตถุ 1 ที่มีขนาดเท่ากันและทิศทางตรงข้ามเสมอ:
+\[ \vec{F}_{12} = -\vec{F}_{21} \]
+\end{definebox}
+
+% Fig 5.5: action-reaction pair
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.1]
+  % object 1 (blue circle)
+  \filldraw[fill=primaryblue!20, draw=primaryblue, thick] (-3.0,0) circle (0.45);
+  \node[primaryblue, font=\small\bfseries] at (-3.0,0) {1};
+  % object 2 (red circle)
+  \filldraw[fill=pitfallred!20, draw=pitfallred, thick] (3.0,0) circle (0.45);
+  \node[pitfallred, font=\small\bfseries] at (3.0,0) {2};
+  % F12: from 1 toward 2 (action, drawn at object 2 pointing from 1 to 2 direction)
+  \draw[->, very thick, pitfallred] (-2.55, 0.18) -- (2.55, 0.18)
+    node[midway, above, font=\small] {$\vec{F}_{12}$ (1 กระทำต่อ 2)};
+  % F21: from 2 toward 1 (reaction)
+  \draw[->, very thick, primaryblue] (2.55, -0.18) -- (-2.55, -0.18)
+    node[midway, below, font=\small] {$\vec{F}_{21}$ (2 กระทำต่อ 1)};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}
+\textbf{จุดสำคัญของ action–reaction:}
+คู่แรงนี้กระทำต่อ\underline{วัตถุคนละชิ้น}เสมอ จึงไม่นับรวมกันใน free-body diagram ของวัตถุเดียว
+และ\textbf{ไม่มีวันหักล้างกันได้} แม้มีขนาดเท่ากัน
+\end{keybox}
+
+\textbf{แรงปฏิกิริยาตั้งฉาก (normal force) $\vec{n}$:}
+เมื่อวัตถุสัมผัสพื้นผิว พื้นจะออกแรงตั้งฉากกดกลับ
+พิจารณาวัตถุวางบนโต๊ะในสภาวะสมดุล ($\vec{a} = 0$):
+
+% Fig 5.6: FBD of object on table
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Left panel: actual situation
+  \fill[gray!20] (-3.5,-0.5) rectangle (-0.5,-0.3);
+  \draw[thick] (-3.5,-0.3) -- (-0.5,-0.3);
+  \draw[thick, fill=sectionblue!20] (-2.7,-0.3) rectangle (-1.3,0.7);
+  \node[font=\small] at (-2.0, 0.2) {วัตถุ};
+  \draw[->, thick, primaryblue] (-2.0,0.7) -- (-2.0,1.7) node[right] {\small $\vec{n}$};
+  \draw[->, thick, pitfallred] (-2.0,-0.3) -- (-2.0,-1.3)
+    node[right] {\small $\vec{F}_g = m\vec{g}$};
+  \node[font=\small, below] at (-2.0,-1.5) {(ก) สถานการณ์จริง};
+
+  % Right panel: FBD
+  \filldraw[black] (2.5,0.2) circle (0.07);
+  \draw[->, thick, primaryblue] (2.5,0.2) -- (2.5,1.5) node[right] {\small $\vec{n}$};
+  \draw[->, thick, pitfallred] (2.5,0.2) -- (2.5,-1.1) node[right] {\small $m\vec{g}$};
+  \node[font=\small, below] at (2.5,-1.4) {(ข) Free-body diagram};
+  % note
+  \node[font=\scriptsize, gray] at (2.5,-1.7) {(แสดงวัตถุเป็นจุด)};
+
+  % equilibrium note
+  \node[font=\small] at (-0.0,-2.2)
+    {$\sum F_y = n - mg = 0 \implies n = mg$};
+\end{tikzpicture}
+\end{center}
+
+\begin{pitfallbox}[$\vec{n}$ และ $m\vec{g}$ ไม่ใช่คู่ action–reaction]
+ทั้งสองแรงกระทำต่อ\textbf{วัตถุเดียวกัน} จึงไม่ใช่คู่ action–reaction
+คู่ action–reaction จริงคือ: แรงที่โลกดึงวัตถุลง ($\vec{F}_g$)
+และแรงที่วัตถุดึงโลกขึ้น (เท่ากันแต่ตรงข้าม)
+\end{pitfallbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{โมเดลวิเคราะห์ด้วยกฎข้อสองของนิวตัน}
+% ══════════════════════════════════════════════════════════════════════════════
+
+เราใช้สองโมเดลในการแก้ปัญหาส่วนใหญ่:
+
+\begin{definebox}[โมเดล 1: อนุภาคในภาวะสมดุล (Particle in Equilibrium, Eq. 5.8)]
+วัตถุหยุดนิ่งหรือเคลื่อนที่ด้วยความเร็วคงตัว ($\vec{a} = 0$):
+\[ \sum\vec{F} = 0 \implies \sum F_x = 0 \quad \text{และ} \quad \sum F_y = 0 \]
+\end{definebox}
+
+\begin{definebox}[โมเดล 2: อนุภาคภายใต้แรงสุทธิ (Particle Under a Net Force, Eq. 5.2)]
+วัตถุมีความเร่ง $\vec{a} \neq 0$:
+\[ \sum\vec{F} = m\vec{a} \implies \sum F_x = ma_x \quad \text{และ} \quad \sum F_y = ma_y \]
+\end{definebox}
+
+\textbf{ขั้นตอนการแก้ปัญหา:}
+\begin{enumerate}[noitemsep, leftmargin=1.5em]
+  \item วาด\textbf{free-body diagram (FBD)} — แสดงแรงทุกแรงที่กระทำต่อวัตถุที่สนใจ
+  \item เลือกแกนพิกัดให้สะดวก (มักให้แกนหนึ่งขนานทิศความเร่ง)
+  \item เขียนสมการ $\sum F_x = ma_x$ และ $\sum F_y = ma_y$
+  \item แก้สมการหาค่าที่ต้องการ
+\end{enumerate}
+
+\begin{examplebox}[5.2 — ไฟสัญญาณจราจรแขวนด้วยเชือกสามเส้น]
+ไฟสัญญาณน้ำหนัก $F_g = 122$ N แขวนด้วยเชือกสามเส้น เชือกบนสองเส้นทำมุม
+$\theta_1 = 37.0°$ และ $\theta_2 = 53.0°$ กับแนวระดับ
+เชือกเหล่านี้จะขาดถ้าแรงดึงเกิน 100 N จงหาแรงดึงในแต่ละเชือก
+
+% Fig 5.10: traffic light FBD at the knot
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.15]
+  % ceiling
+  \fill[gray!25] (-3.2,1.6) rectangle (3.2,1.9);
+  \draw[thick] (-3.2,1.6) -- (3.2,1.6);
+  % knot
+  \coordinate (K) at (0,0);
+  \filldraw[black] (K) circle (0.07);
+  % T3: vertical downward (traffic light weight)
+  \draw[->, thick, primaryblue] (K) -- (0,-1.5)
+    node[right, font=\small] {$T_3 = F_g = 122\ \text{N}$};
+  % T1: upper-left at 37 deg above horizontal (from knot)
+  \draw[->, thick, examplegold] (K) -- ({-2.0*cos(37)},{2.0*sin(37)})
+    node[left, font=\small] {$T_1$};
+  % T2: upper-right at 53 deg
+  \draw[->, thick, pitfallred] (K) -- ({2.0*cos(53)},{2.0*sin(53)})
+    node[right, font=\small] {$T_2$};
+  % angle labels — far enough from arrows
+  \draw[examplegold, thin] (-0.55,0) arc (180:{180-37}:0.55);
+  \node[examplegold, font=\small] at (-0.85, 0.22) {$37°$};
+  \draw[pitfallred, thin] (0.5,0) arc (0:53:0.5);
+  \node[pitfallred, font=\small] at (0.78, 0.25) {$53°$};
+  % x axis reference
+  \draw[gray, thin, dashed] (-2.5,0) -- (2.5,0);
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+เชือกแนวตั้ง: $T_3 = F_g = 122\ \text{N}$
+
+ที่จุดเชื่อม ($\sum\vec{F} = 0$):
+\begin{align*}
+  \sum F_x &= -T_1\cos 37° + T_2\cos 53° = 0 \\
+    &\implies T_2 = T_1\frac{\cos 37°}{\cos 53°}
+    = 1.327\,T_1 \\
+  \sum F_y &= T_1\sin 37° + T_2\sin 53° = 122
+\end{align*}
+แทน $T_2 = 1.327\,T_1$ ลงในสมการที่สอง:
+\[ T_1(0.602 + 1.327 \times 0.799) = T_1(0.602 + 1.060) = 122 \]
+\[ T_1 = \frac{122}{1.662} \approx \boxed{73.4\ \text{N}}
+   \qquad T_2 = 1.327 \times 73.4 \approx \boxed{97.4\ \text{N}} \]
+ทั้งสองน้อยกว่า 100 N ดังนั้น\textbf{ไฟสัญญาณแขวนอยู่ได้ปลอดภัย}
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[5.3 — รถบนพื้นเอียงไม่มีแรงเสียดทาน]
+รถมวล $m$ อยู่บนทางลาดเอียงมุม $\theta$ พื้นลื่น
+
+\textbf{(ก)} จงหาความเร่งของรถ \quad
+\textbf{(ข)} ถ้ารถเริ่มจากหยุดนิ่งระยะทาง $d$ ใช้เวลาเท่าใดถึงถึงก้นลาด
+
+% Fig 5.11: car on incline with tilted axes and force components
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % incline triangle
+  \draw[thick, fill=gray!12] (0,0) -- (5,0) -- (5,2.89) -- cycle;
+  % angle theta at bottom left
+  \draw[thick] (0.7,0) arc (0:30:0.7);
+  \node[font=\small] at (1.0, 0.22) {$\theta$};
+  % block on incline
+  \coordinate (BL) at (2.0,1.155);
+  % tilted axes (x' along incline downward, y' perpendicular)
+  \draw[->, gray, thin] (BL) -- ++(30:2.0) node[right, font=\scriptsize] {$x'$};
+  \draw[->, gray, thin] (BL) -- ++(120:1.2) node[above, font=\scriptsize] {$y'$};
+  % block rectangle (oriented with incline)
+  \begin{scope}[shift={(BL)}, rotate=30]
+    \draw[thick, fill=sectionblue!25] (-0.55,-0.35) rectangle (0.55,0.35);
+    \node[font=\small] at (0,0) {$m$};
+  \end{scope}
+  % n: perpendicular to incline (120 deg from horizontal)
+  \draw[->, thick, primaryblue] (BL) -- ++(120:1.4)
+    node[above left, font=\small] {$\vec{n}$};
+  % mg: straight down
+  \draw[->, thick, pitfallred] (BL) -- ++(270:1.8)
+    node[right, font=\small] {$m\vec{g}$};
+  % mg components (dashed)
+  % mg sin theta along incline downward (along x', 30 deg from horiz, pointing down-left)
+  \draw[->, thick, pitfallred!55, dashed] (BL) -- ++(210:1.0)
+    node[below left, font=\scriptsize] {$mg\sin\theta$};
+  % mg cos theta perpendicular into incline (300 deg = -y' direction)
+  \draw[->, thick, primaryblue!55, dashed] (BL) -- ++(300:1.56)
+    node[below right, font=\scriptsize] {$mg\cos\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+เลือกแกน $x'$ ขนานพื้นเอียง (ลงทางลาดเป็นบวก) และ $y'$ ตั้งฉากพื้นเอียง:
+\begin{align*}
+  \sum F_{x'} &= mg\sin\theta = ma \implies \boxed{a = g\sin\theta} \\
+  \sum F_{y'} &= n - mg\cos\theta = 0 \implies n = mg\cos\theta
+\end{align*}
+ความเร่งขึ้นกับมุม $\theta$ เท่านั้น ไม่ขึ้นกับมวล $m$
+
+\textbf{(ข)} จากบทที่ 2 (เริ่มหยุดนิ่ง $v_0 = 0$):
+\[ d = \tfrac{1}{2}at^2 = \tfrac{1}{2}g\sin\theta\cdot t^2
+   \implies t = \sqrt{\frac{2d}{g\sin\theta}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[5.4 — เครื่อง Atwood]
+วัตถุสองก้อนมวล $m_1 > m_2$ แขวนด้วยเชือกเบาผ่านรอกเบาไร้แรงเสียดทาน
+จงหาความเร่งและแรงดึงเชือก
+
+% Fig 5.14: Atwood machine
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % support bar
+  \fill[gray!40] (-0.3,3.6) rectangle (0.3,3.8);
+  \draw[thick] (-0.3,3.6) -- (0.3,3.6);
+  % pulley
+  \filldraw[fill=gray!25, draw=gray, thick] (0,3.0) circle (0.45);
+  \draw[gray] (0,3.45) -- (0,3.6);
+  % left rope (m1)
+  \draw[thick] (-0.45,3.0) -- (-0.45,1.5);
+  % right rope (m2)
+  \draw[thick] (0.45,3.0) -- (0.45,1.8);
+  % m1 (left, heavier block)
+  \draw[thick, fill=primaryblue!25] (-0.9,1.5) rectangle (0.0,0.7);
+  \node[font=\small] at (-0.45,1.1) {$m_1$};
+  % m2 (right, lighter block)
+  \draw[thick, fill=pitfallred!25] (0.0,1.8) rectangle (0.9,1.2);
+  \node[font=\small] at (0.45,1.5) {$m_2$};
+  % T arrows (upward on both masses)
+  \draw[->, thick, examplegold] (-0.45,1.5) -- (-0.45,2.3) node[left, font=\small] {$T$};
+  \draw[->, thick, examplegold] (0.45,1.8) -- (0.45,2.5) node[right, font=\small] {$T$};
+  % weight arrows
+  \draw[->, thick, gray!70] (-0.45,0.7) -- (-0.45,-0.1) node[right, font=\small] {$m_1 g$};
+  \draw[->, thick, gray!70] (0.45,1.2) -- (0.45,0.4) node[right, font=\small] {$m_2 g$};
+  % acceleration arrows (dashed)
+  \draw[->, thick, primaryblue, dashed] (-1.1,1.1) -- (-1.1,0.3)
+    node[left, font=\small] {$a$};
+  \draw[->, thick, pitfallred, dashed] (1.1,1.5) -- (1.1,2.3)
+    node[right, font=\small] {$a$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+สมมติ $m_1$ เคลื่อนลง $m_2$ เคลื่อนขึ้น ด้วยความเร่ง $a$
+แรงดึงเชือก $T$ เท่ากันทั้งสองข้าง (รอกเบาและเชือกเบา)
+
+\textbf{สำหรับ $m_1$} (ลงเป็น $+$): $\quad m_1 g - T = m_1 a \quad \cdots (1)$
+
+\textbf{สำหรับ $m_2$} (ขึ้นเป็น $+$): $\quad T - m_2 g = m_2 a \quad \cdots (2)$
+
+บวก (1) + (2) — $T$ หักล้างกัน:
+\[ (m_1 - m_2)g = (m_1 + m_2)a
+   \implies \boxed{a = \frac{(m_1 - m_2)\,g}{m_1 + m_2}} \]
+แทนกลับใน (1):
+\[ T = m_1(g - a) = m_1\!\left(g - \frac{(m_1-m_2)g}{m_1+m_2}\right)
+   \implies \boxed{T = \frac{2m_1 m_2\,g}{m_1 + m_2}} \]
+ตรวจสอบ: ถ้า $m_1 = m_2$ ได้ $a = 0$ และ $T = m_1 g$ (ระบบสมดุล) $\checkmark$
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{แรงเสียดทาน}
+% ══════════════════════════════════════════════════════════════════════════════
+
+เมื่อวัตถุเคลื่อนที่หรือพยายามเคลื่อนที่บนพื้นผิว จะเกิด\textbf{แรงเสียดทาน (friction force)}
+ในทิศต้านการเคลื่อนที่ แรงเสียดทานเกิดจากปฏิกิริยาระดับโมเลกุลระหว่างผิวสัมผัส
+
+\begin{definebox}[แรงเสียดทาน]
+\textbf{แรงเสียดทานสถิต} $f_s$ (วัตถุยังไม่เคลื่อน):
+ต้านแรงภายนอก มีค่าสูงสุด:
+\[ f_s \leq f_{s,\max} = \mu_s\, n \]
+\textbf{แรงเสียดทานจลน์} $f_k$ (วัตถุกำลังเลื่อน): ค่าคงตัว
+\[ f_k = \mu_k\, n \]
+โดยทั่วไป $\mu_k < \mu_s$ — แรงเสียดทานขึ้นกับ\textbf{แรงกดตั้งฉาก} $n$
+ไม่ขึ้นกับพื้นที่สัมผัสหรือความเร็ว
+\end{definebox}
+
+% Fig 5.16: friction force vs applied force graph
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=9.5cm, height=6.0cm,
+  xlabel={แรงภายนอก $F$},
+  ylabel={แรงเสียดทาน $|f|$},
+  xmin=0, xmax=11,
+  ymin=0, ymax=5.8,
+  xtick={5.0},
+  xticklabels={$F_{s,\max}$},
+  ytick={4.5, 3.0},
+  yticklabels={$f_{s,\max} = \mu_s n$, $f_k = \mu_k n$},
+  axis lines=left,
+  tick label style={font=\small},
+  label style={font=\small},
+  clip=false,
+  yticklabel style={anchor=east}
+]
+  % static region: f = F (slope = 0.9)
+  \addplot[thick, primaryblue, domain=0:5] {0.9*x};
+  % drop at F_smax
+  \addplot[thick, primaryblue, dashed] coordinates {(5.0, 4.5) (5.0, 3.0)};
+  % kinetic region: f = fk (constant)
+  \addplot[thick, pitfallred, domain=5.0:11] {3.0};
+  % annotation: static region label
+  \node[primaryblue, font=\small] at (axis cs:2.0, 3.3) {$f_s = F$};
+  % annotation: kinetic region label
+  \node[pitfallred, font=\small] at (axis cs:8.0, 2.3) {$f_k = \mu_k n$};
+  % region bracket labels below x axis
+  \draw[gray, thin] (axis cs:0.1,-0.35) -- (axis cs:4.9,-0.35);
+  \node[font=\scriptsize, primaryblue] at (axis cs:2.5,-0.75) {บริเวณสถิต};
+  \draw[gray, thin] (axis cs:5.1,-0.35) -- (axis cs:10.9,-0.35);
+  \node[font=\scriptsize, pitfallred] at (axis cs:8.0,-0.75) {บริเวณจลน์};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{การอ่านกราฟ (รูป~5.16):}
+\begin{itemize}[noitemsep, leftmargin=1.5em]
+  \item \textbf{บริเวณสถิต:} $f_s = F$ (แรงเสียดทานเพิ่มตามแรงที่กด วัตถุยังอยู่นิ่ง)
+  \item \textbf{จุดสูงสุด:} $f_{s,\max} = \mu_s n$ (วัตถุกำลังจะเลื่อน)
+  \item \textbf{บริเวณจลน์:} $f_k = \mu_k n < f_{s,\max}$ (เลื่อนแล้ว แรงเสียดทานลดลงและคงตัว)
+\end{itemize}
+
+% FBD for friction on flat surface
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % floor
+  \fill[gray!20] (-1.5,-0.8) rectangle (3.0,-0.6);
+  \draw[thick] (-1.5,-0.6) -- (3.0,-0.6);
+  % block
+  \draw[thick, fill=sectionblue!20] (0.3,-0.6) rectangle (1.7,0.6);
+  \node[font=\small] at (1.0,0.0) {$m$};
+  % n (normal, up)
+  \draw[->, thick, primaryblue] (1.0,0.6) -- (1.0,1.5) node[right] {\small $\vec{n}$};
+  % mg (weight, down)
+  \draw[->, thick, pitfallred] (1.0,-0.6) -- (1.0,-1.5) node[right] {\small $m\vec{g}$};
+  % F (applied, right)
+  \draw[->, thick, examplegold] (1.7,0.0) -- (2.8,0.0) node[right] {\small $\vec{F}$};
+  % friction (left, opposing)
+  \draw[->, thick, gray!80] (0.3,0.0) -- (-0.8,0.0) node[left] {\small $\vec{f}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[5.5 — บล็อกบนพื้นมีแรงเสียดทาน]
+บล็อกมวล $m = 5.00$ kg ถูกแรงแนวระดับ $F = 20.0$ N
+พื้นมีสัมประสิทธิ์ $\mu_s = 0.400$ และ $\mu_k = 0.300$
+จงตรวจว่าบล็อกเคลื่อนที่หรือไม่ และถ้าเคลื่อน จงหาความเร่ง
+
+\begin{solutionbox}
+แรงกดตั้งฉาก ($\sum F_y = 0$): $n = mg = (5.00)(9.80) = 49.0\ \text{N}$
+
+แรงเสียดทานสถิตสูงสุด: $f_{s,\max} = \mu_s n = (0.400)(49.0) = 19.6\ \text{N}$
+
+เนื่องจาก $F = 20.0\ \text{N} > f_{s,\max} = 19.6\ \text{N}$ — \textbf{บล็อกเคลื่อนที่}
+
+เปลี่ยนไปใช้แรงเสียดทานจลน์: $f_k = \mu_k n = (0.300)(49.0) = 14.7\ \text{N}$
+\[ \sum F_x = F - f_k = ma \implies a = \frac{20.0 - 14.7}{5.00} = \frac{5.30}{5.00}
+   \approx \boxed{1.06\ \text{m/s}^2} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[แรงเสียดทานขึ้นกับ $n$ ไม่ใช่ $mg$ โดยตรง]
+บนพื้นเอียงหรือมีแรงกดเพิ่ม $n \neq mg$
+ต้องหา $n$ จากสมการสมดุลในแนวตั้งฉากพื้นก่อนเสมอ
+แล้วค่อยคำนวณ $f = \mu n$
+\end{pitfallbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 2 — EXERCISES
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}
+\end{center}
+
+\begin{exercisebox}[E5.1]
+วัตถุมวล $4.00$ kg อยู่ในสภาวะสมดุล มีแรงสองแรงกระทำ:
+$\vec{F}_1 = (3.00\ihat - 2.00\jhat)$ N และ $\vec{F}_2 = (1.00\ihat + 4.00\jhat)$ N
+
+จงหาแรงที่สามที่ต้องกระทำเพื่อให้วัตถุยังสมดุล
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E5.2]
+วัตถุมวล $m = 6.00$ kg แขวนนิ่งด้วยเชือกสองเส้น เชือกเส้นแรกดึงในแนวระดับ
+เชือกเส้นที่สองทำมุม $55.0°$ กับแนวระดับ จงหาแรงดึงในแต่ละเชือก
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E5.3]
+วัตถุมวล $m = 2.00$ kg บนพื้นราบไม่มีแรงเสียดทาน ถูกแรง $F_1 = 10.0$ N
+ในทิศ $+x$ และแรง $F_2 = 6.00$ N ที่มุม $30.0°$ เหนือแนวระดับ (ทิศ $+x$)
+
+\textbf{(ก)} จงหาความเร่ง \quad \textbf{(ข)} ถ้า $t = 0$ วัตถุเริ่มหยุดนิ่ง จงหา $\vec{r}$ ที่ $t = 3.00$ s
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E5.4]
+บล็อกมวล $m_1 = 8.00$ kg บนโต๊ะเรียบ ต่อด้วยเชือกผ่านรอกที่ขอบโต๊ะ
+กับวัตถุมวล $m_2 = 3.00$ kg แขวนอยู่ในอากาศ ระบบเริ่มจากหยุดนิ่ง
+
+\textbf{(ก)} จงหาความเร่งของระบบ \quad \textbf{(ข)} จงหาแรงดึงในเชือก
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E5.5]
+บล็อกมวล $m = 3.00$ kg บนพื้นเอียงมุม $\theta = 30.0°$ มีสัมประสิทธิ์แรงเสียดทานสถิต
+$\mu_s = 0.300$ และ $\mu_k = 0.200$ จงหา:
+
+\textbf{(ก)} บล็อกจะเลื่อนลงหรือหยุดนิ่ง \quad \textbf{(ข)} ถ้าเลื่อน ความเร่งเป็นเท่าใด
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E5.6]
+วัตถุมวล $m_1 = 5.00$ kg และ $m_2 = 3.00$ kg ต่อกันด้วยเชือกเบา
+วางเคียงกันบนพื้นราบลื่น ออกแรง $F = 16.0$ N แนวระดับที่ $m_1$
+
+\textbf{(ก)} ความเร่งของระบบ \quad \textbf{(ข)} แรงที่เชือกดึง $m_2$
+\end{exercisebox}
+\scratch
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 3 — HOMEWORK PROBLEMS
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}
+\end{center}
+
+\begin{problembox}[P5.1]
+แรงสองแรงกระทำต่อวัตถุมวล $m = 5.00$ kg:
+$\vec{F}_1 = (4.00\ihat - 3.00\jhat)$ N และ $\vec{F}_2 = (-2.00\ihat + 5.00\jhat)$ N
+
+\textbf{(ก)} จงหาความเร่ง (ขนาดและทิศทาง) \quad \textbf{(ข)} ถ้าวัตถุเริ่มหยุดนิ่ง จงหาความเร็วที่ $t = 3.00$ s
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P5.2]
+วัตถุมวล $m = 10.0$ kg แขวนนิ่งด้วยเชือกสองเส้น: เชือกที่หนึ่งทำมุม $40.0°$
+กับแนวระดับ เชือกที่สองทำมุม $60.0°$ กับแนวระดับ (ตรงข้ามกัน)
+จงหาแรงดึงในเชือกแต่ละเส้น
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P5.3]
+รถมวล $1500$ kg บนทางลาดมุม $\theta = 25.0°$ มีสัมประสิทธิ์แรงเสียดทานจลน์ $\mu_k = 0.150$
+
+\textbf{(ก)} จงหาความเร่งขณะรถไถลลงทางลาด \\
+\textbf{(ข)} จงหาแรงที่ต้องใช้ดึงรถขึ้นทางลาดด้วยความเร่งคงตัว $2.00$ m/s$^2$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P5.4]
+เครื่อง Atwood: $m_1 = 12.0$ kg และ $m_2 = 8.00$ kg เริ่มจากหยุดนิ่ง
+
+\textbf{(ก)} จงหาความเร่งและแรงดึงเชือก \\
+\textbf{(ข)} หลังจาก $t = 2.00$ s จงหาความเร็วและระยะที่ $m_1$ เคลื่อนที่
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P5.5]
+บล็อกมวล $m = 2.00$ kg บนพื้นราบ ถูกแรงในแนวระดับ $F = 15.0$ N
+พื้นมี $\mu_s = 0.500$ และ $\mu_k = 0.300$ วัตถุเริ่มจากหยุดนิ่ง
+
+\textbf{(ก)} บล็อกเคลื่อนที่หรือไม่ เพราะอะไร \\
+\textbf{(ข)} ถ้าเคลื่อนที่ จงหาความเร่งและความเร็วหลังเคลื่อนที่ 4.00 s
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P5.6]
+บล็อกมวล $m = 4.00$ kg อยู่บนพื้นเอียงมุม $\theta = 37.0°$ มีเชือกขนานพื้นเอียง
+ดึงไว้ไม่ให้เลื่อน พื้นเอียงมี $\mu_s = 0.250$
+
+\textbf{(ก)} จงหาแรงดึงเชือกขั้นต่ำที่ยังรั้งบล็อกไว้ได้ (พิจารณาทั้งกรณีบล็อกโน้มเอียงเลื่อนลงและเลื่อนขึ้น) \\
+\textbf{(ข)} ถ้าตัดเชือก บล็อกจะเลื่อนหรือไม่
+\end{problembox}
+\scratch[8]
+
+\vspace{0.5cm}
+\begin{keybox}
+\textbf{เฉลยตัวเลข:} \\
+P5.1: (ก) $a \approx 0.566$ m/s$^2$ ที่ $71.6°$ เหนือแกน $x$ \quad (ข) $|\vec{v}| \approx 1.70$ m/s \\
+P5.2: $T_1 \approx 61.5$ N, $T_2 \approx 79.5$ N \\
+P5.3: (ก) $a \approx 2.80$ m/s$^2$ (ลงลาด) \quad (ข) $F \approx 8.80$ kN \\
+P5.4: (ก) $a = 1.96$ m/s$^2$, $T = 94.1$ N \quad (ข) $v = 3.92$ m/s, $d = 3.92$ m \\
+P5.5: (ก) เคลื่อนที่ \quad (ข) $a \approx 1.56$ m/s$^2$, $v \approx 6.24$ m/s \\
+P5.6: (ก) $T_{\min} \approx 16.8$ N (เลื่อนลง), $T_{\max} \approx 36.0$ N (เลื่อนขึ้น) \quad (ข) เลื่อนลง
+\end{keybox}
+
+\end{document}

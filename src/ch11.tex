@@ -1,0 +1,308 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs, array}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 11 — โมเมนตัมเชิงมุม}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{11.\arabic{equation}}
+\renewcommand{\thesection}{11.\arabic{section}}
+\newcommand{\ihat}{\hat{\imath}}
+\newcommand{\jhat}{\hat{\jmath}}
+\newcommand{\khat}{\hat{k}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 11}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries โมเมนตัมเชิงมุม}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Angular Momentum}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{11.1} & ผลคูณเวกเตอร์และทอร์ก \\[4pt]
+      \textbf{11.2} & โมเมนตัมเชิงมุมและกฎนิวตัน \\[4pt]
+      \textbf{11.3} & โมเมนตัมเชิงมุมของวัตถุแข็งเกร็ง \\[4pt]
+      \textbf{11.4} & การอนุรักษ์โมเมนตัมเชิงมุม \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้แนะนำ\textbf{โมเมนตัมเชิงมุม} $\vec{L}$ ซึ่งเป็นปริมาณหมุนที่สอดคล้องกับโมเมนตัมเชิงเส้น $\vec{p}$
+กฎการอนุรักษ์โมเมนตัมเชิงมุมอธิบายปรากฏการณ์หลากหลาย ตั้งแต่นักสเก็ตน้ำแข็งหมุนตัว
+ไปถึงวงโคจรของดาวเคราะห์ และเป็นรากฐานของกลศาสตร์ควอนตัม
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{ผลคูณเวกเตอร์และทอร์ก}
+
+\begin{definebox}[ผลคูณเวกเตอร์ (Cross Product)]
+\[ \vec{C} = \vec{A}\times\vec{B} \qquad |\vec{C}| = AB\sin\theta \]
+ทิศทาง: กฎมือขวา ($\vec{A}$ หมุนไปหา $\vec{B}$)
+
+ในรูปแบบ determinant:
+\[ \vec{A}\times\vec{B} = \begin{vmatrix} \ihat & \jhat & \khat \\ A_x & A_y & A_z \\ B_x & B_y & B_z \end{vmatrix} = (A_yB_z - A_zB_y)\ihat - (A_xB_z - A_zB_x)\jhat + (A_xB_y - A_yB_x)\khat \]
+$\vec{A}\times\vec{A} = 0$ \quad $\ihat\times\jhat = \khat$ \quad $\jhat\times\khat = \ihat$ \quad $\khat\times\ihat = \jhat$
+
+ทอร์กในรูปเวกเตอร์: $\vec{\tau} = \vec{r}\times\vec{F}$
+\end{definebox}
+
+\begin{examplebox}[11.1 — ผลคูณเวกเตอร์]
+จงหา $\vec{A}\times\vec{B}$ เมื่อ $\vec{A} = 2\ihat + 3\jhat$ และ $\vec{B} = \ihat - 2\jhat + \khat$
+
+\begin{solutionbox}
+\begin{align*}
+  \vec{A}\times\vec{B} &= (3\cdot1 - 0\cdot(-2))\ihat - (2\cdot1 - 0\cdot1)\jhat + (2\cdot(-2) - 3\cdot1)\khat \\
+  &= 3\ihat - 2\jhat + (-4-3)\khat = \boxed{3\ihat - 2\jhat - 7\khat}
+\end{align*}
+\end{solutionbox}
+\end{examplebox}
+
+\section{โมเมนตัมเชิงมุมและกฎนิวตัน}
+
+\begin{definebox}[โมเมนตัมเชิงมุมของอนุภาค]
+\[ \vec{L} = \vec{r}\times\vec{p} = \vec{r}\times m\vec{v} \qquad |\vec{L}| = mvr\sin\phi \]
+หน่วย: kg$\cdot$m$^2$/s
+
+กฎข้อสองในรูปโมเมนตัมเชิงมุม:
+\[ \sum\vec{\tau}_{\text{ext}} = \frac{d\vec{L}}{dt} \]
+\end{definebox}
+
+\section{โมเมนตัมเชิงมุมของวัตถุแข็งเกร็ง}
+
+\begin{definebox}[โมเมนตัมเชิงมุมของวัตถุแข็งเกร็ง]
+วัตถุแข็งเกร็งหมุนด้วย $\omega$ รอบแกนสมมาตร:
+\[ L = I\omega \]
+เปรียบเทียบ: $p = mv$ (เชิงเส้น) $\leftrightarrow$ $L = I\omega$ (เชิงมุม)
+
+กฎข้อสองสำหรับการหมุน: $\sum\tau = I\alpha = \dfrac{dL}{dt}$
+\end{definebox}
+
+\begin{examplebox}[11.2 — ล้อหมุนและทอร์ก]
+ล้อ $I = 0.500$ kg$\cdot$m$^2$ หมุนที่ $\omega_i = 10.0$ rad/s
+ออกทอร์ก $\tau = -0.800$ N$\cdot$m (ชะลอ)
+จงหาเวลาที่ล้อหยุด
+
+\begin{solutionbox}
+\[ \alpha = \frac{\tau}{I} = \frac{-0.800}{0.500} = -1.60\ \text{rad/s}^2 \]
+\[ t = \frac{\omega_f - \omega_i}{\alpha} = \frac{0 - 10.0}{-1.60} = \mathbf{6.25\ \text{s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{การอนุรักษ์โมเมนตัมเชิงมุม}
+
+\begin{definebox}[กฎการอนุรักษ์โมเมนตัมเชิงมุม]
+สำหรับระบบโดดเดี่ยว (ทอร์กภายนอกสุทธิ = 0):
+\[ \vec{L}_{\text{total}} = \text{คงตัว} \implies I_i\omega_i = I_f\omega_f \]
+เมื่อโมเมนต์ความเฉื่อยเปลี่ยน (โดยไม่มีทอร์กภายนอก) ความเร็วเชิงมุมจะเปลี่ยนตามเพื่อรักษา $L$
+\end{definebox}
+
+\begin{keybox}
+\textbf{ตัวอย่างในชีวิตจริง:}
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item นักสเก็ตน้ำแข็งหุบแขน ($I$ ลด) $\to$$\omega$ เพิ่ม
+  \item ดาวนิวตรอน (หดตัวจากดาวยักษ์) $\to$หมุนเร็วมาก
+  \item นักดำน้ำพับตัว $\to$หมุนเร็วขึ้น
+\end{itemize}
+\end{keybox}
+
+\begin{examplebox}[11.3 — นักสเก็ตน้ำแข็งหมุน]
+นักสเก็ตมวล $m = 60.0$ kg หมุนด้วย $\omega_i = 2.00$ rad/s
+ขณะกางแขน $I_i = 4.00$ kg$\cdot$m$^2$
+เมื่อหุบแขน $I_f = 1.20$ kg$\cdot$m$^2$
+จงหา $\omega_f$ และพลังงานจลน์ที่เพิ่มขึ้น
+
+\begin{solutionbox}
+อนุรักษ์โมเมนตัมเชิงมุม:
+\[ I_i\omega_i = I_f\omega_f \implies \omega_f = \frac{I_i\omega_i}{I_f} = \frac{(4.00)(2.00)}{1.20} \approx \mathbf{6.67\ \text{rad/s}} \]
+
+พลังงานเริ่ม: $K_i = \tfrac{1}{2}(4.00)(2.00)^2 = 8.00$ J
+
+พลังงานสุดท้าย: $K_f = \tfrac{1}{2}(1.20)(6.67)^2 = 26.7$ J
+
+$\Delta K = 26.7 - 8.00 = \mathbf{+18.7\ \text{J}}$ — กล้ามเนื้อดึงแขนเข้า ทำงานเพิ่มพลังงานให้ระบบ
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[11.4 — จานสองแผ่น]
+จานทรงกระบอกมวล $M_1 = 3.00$ kg, $R_1 = 0.200$ m หมุน $\omega_i = 8.00$ rad/s
+วางจานสอง $M_2 = 2.00$ kg, $R_2 = 0.150$ m หยุดนิ่งลงบนจานแรก
+(แกนร่วมกัน) จงหา $\omega_f$ หลังรวมกัน
+
+\begin{solutionbox}
+\[ I_1 = \tfrac{1}{2}M_1R_1^2 = \tfrac{1}{2}(3.00)(0.040) = 0.0600\ \text{kg}\cdot\text{m}^2 \]
+\[ I_2 = \tfrac{1}{2}M_2R_2^2 = \tfrac{1}{2}(2.00)(0.0225) = 0.0225\ \text{kg}\cdot\text{m}^2 \]
+\[ \omega_f = \frac{I_1\omega_i}{I_1 + I_2} = \frac{(0.0600)(8.00)}{0.0825} \approx \mathbf{5.82\ \text{rad/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E11.1]
+จงหา $\vec{A}\times\vec{B}$ และ $|\vec{A}\times\vec{B}|$ เมื่อ
+$\vec{A} = 3\ihat - 2\jhat + \khat$ และ $\vec{B} = \ihat + 4\jhat - 2\khat$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E11.2]
+อนุภาคมวล $m = 0.500$ kg เคลื่อนที่ที่ตำแหน่ง $\vec{r} = (3.00\ihat + 2.00\jhat)$ m
+ด้วยความเร็ว $\vec{v} = (4.00\ihat - 1.00\jhat)$ m/s
+จงหาโมเมนตัมเชิงมุมของอนุภาครอบจุดกำเนิด
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E11.3]
+วัตถุแข็งเกร็ง $I = 2.00$ kg$\cdot$m$^2$ หมุน $\omega = 5.00$ rad/s
+ได้รับทอร์ก $\tau = 3.00$ N$\cdot$m ในเวลา $\Delta t = 2.00$ s
+จงหาโมเมนตัมเชิงมุมสุดท้ายและ $\omega_f$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E11.4]
+นักดำน้ำมวล $m = 65.0$ kg กระโดดโดยพับตัว $I_{\text{พับ}} = 3.50$ kg$\cdot$m$^2$
+หมุน $\omega_i = 4.00$ rad/s ก่อนแตะน้ำเหยียดตัว $I_{\text{เหยียด}} = 12.0$ kg$\cdot$m$^2$
+จงหา $\omega_f$ ขณะแตะน้ำ
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E11.5]
+ล้อ $I = 1.50$ kg$\cdot$m$^2$ หมุน $\omega_i = 12.0$ rad/s
+มีทอร์กต้าน $\tau = -0.500$ N$\cdot$m กระทำต่อเนื่อง
+จงหาเวลาที่ล้อหยุดหมุน และมุมที่ล้อหมุนได้ทั้งหมด
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E11.6]
+ระบบมีมวลสองก้อน $m_1 = 3.00$ kg อยู่ที่ $r_1 = 0.500$ m และ
+$m_2 = 5.00$ kg อยู่ที่ $r_2 = 0.300$ m จากแกน (ระนาบ)
+หมุนด้วย $\omega = 2.00$ rad/s จงหา $L$ รวม
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P11.1]
+จงหาทอร์กที่เกิดจากแรง $\vec{F} = (2.00\ihat - 3.00\jhat + 1.00\khat)$ N
+กระทำที่ตำแหน่ง $\vec{r} = (1.00\ihat + 2.00\jhat - 1.00\khat)$ m จากจุดหมุน
+(ขนาดและทิศทางของ $\vec{\tau}$)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P11.2]
+นักฟิกเกอร์สเก็ตมวล $m = 55.0$ kg เริ่มหมุนด้วย $\omega_i = 3.00$ rad/s
+กางแขน ($I_i = 5.40$ kg$\cdot$m$^2$) แล้วหุบแขนชิดลำตัว ($I_f = 1.10$ kg$\cdot$m$^2$)
+
+\textbf{(ก)} จงหา $\omega_f$ \\
+\textbf{(ข)} คำนวณ $K_i$ และ $K_f$ พลังงานมาจากไหน
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P11.3]
+ดาวเคราะห์โคจรรอบดาวฤกษ์เป็นรูปวงรี ที่จุดใกล้สุด (perihelion)
+$r_p = 1.47\times10^{11}$ m, $v_p = 3.03\times10^4$ m/s
+จงหาความเร็วที่จุดไกลสุด (aphelion) $r_a = 1.52\times10^{11}$ m
+(ใช้การอนุรักษ์ $L = mr_pv_p = mr_av_a$)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P11.4]
+โต๊ะหมุน (lazy Susan) $I_0 = 2.00$ kg$\cdot$m$^2$ หมุน $\omega_0 = 1.50$ rad/s
+เด็กมวล $m = 25.0$ kg ยืนที่ขอบ $R = 0.800$ m กระโดดขึ้น (เพิ่มมวลบนโต๊ะ)
+จงหา $\omega$ หลังเด็กขึ้นยืน (สมมติเด็กเป็นอนุภาค)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P11.5]
+แท่งสม่ำเสมอ $M = 1.00$ kg, $L = 0.800$ m ตั้งตรงบนพื้น
+เริ่มล้มโดยปลายล่างไม่ลื่น จงหา:
+
+\textbf{(ก)} $\omega$ เมื่อแท่งอยู่ในแนวระดับ (ใช้การอนุรักษ์พลังงาน) \\
+\textbf{(ข)} $\alpha$ ที่ตำแหน่งแนวระดับ
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P11.6]
+ลูกบอลมวล $m = 0.200$ kg หมุนในวงกลมแนวระดับ $r = 0.600$ m
+ผูกเชือกผ่านรูในโต๊ะ ดึงเชือกลงให้ $r$ ลดเหลือ $0.300$ m
+
+\textbf{(ก)} จงหา $\omega_f$ จาก $\omega_i = 3.00$ rad/s (อนุรักษ์ $L$) \\
+\textbf{(ข)} งานที่กระทำในการดึงเชือก
+\end{problembox}
+\scratch[8]
+
+\vspace{0.5cm}
+\begin{keybox}
+\textbf{เฉลยตัวเลข:} \\
+P11.1: $\vec{\tau} = \ihat + 3\jhat + 7\khat$ N$\cdot$m, $|\vec{\tau}| = \sqrt{59} \approx 7.68$ N$\cdot$m \\
+P11.2: (ก) $\omega_f \approx 14.7$ rad/s \quad (ข) $K_i = 24.3$ J, $K_f \approx 119$ J; พลังงานจากกล้ามเนื้อ \\
+P11.3: $v_a = r_p v_p / r_a = (1.47\times10^{11})(3.03\times10^4)/(1.52\times10^{11}) \approx 2.93\times10^4$ m/s \\
+P11.4: $I_f = I_0 + mR^2 = 2.00 + (25.0)(0.64) = 18.0$ kg$\cdot$m$^2$; $\omega_f \approx 0.167$ rad/s \\
+P11.5: (ก) $\omega \approx 5.42$ rad/s \quad (ข) $\alpha \approx 14.7$ rad/s$^2$ \\
+P11.6: (ก) $\omega_f = 12.0$ rad/s \quad (ข) $W \approx 0.194$ J
+\end{keybox}
+
+\end{document}

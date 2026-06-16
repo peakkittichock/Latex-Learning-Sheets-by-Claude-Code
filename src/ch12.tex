@@ -1,0 +1,338 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 12 — สมดุลสถิตและความยืดหยุ่น}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{12.\arabic{equation}}
+\renewcommand{\thesection}{12.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 12}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries สมดุลสถิตและความยืดหยุ่น}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Static Equilibrium and Elasticity}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{12.1} & เงื่อนไขสมดุลของวัตถุแข็งเกร็ง \\[4pt]
+      \textbf{12.2} & จุดศูนย์ถ่วง \\[4pt]
+      \textbf{12.3} & ตัวอย่างสมดุลสถิต \\[4pt]
+      \textbf{12.4} & สมบัติความยืดหยุ่นของของแข็ง \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้ศึกษาวัตถุที่อยู่ใน\textbf{สมดุลสถิต} (static equilibrium) — ไม่เคลื่อนที่และไม่หมุน
+เงื่อนไขสมดุลต้องการแรงสุทธิและทอร์กสุทธิเป็นศูนย์
+ส่วนที่สองศึกษา\textbf{ความยืดหยุ่น} (elasticity) — การตอบสนองของของแข็งต่อแรงภายนอก
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{เงื่อนไขสมดุลของวัตถุแข็งเกร็ง}
+
+\begin{definebox}[เงื่อนไขสมดุล]
+วัตถุอยู่ในสมดุลสถิตเมื่อ:
+\begin{enumerate}[noitemsep, leftmargin=1.5em]
+  \item $\sum \vec{F} = 0$ \quad (สมดุลการเลื่อนที่)
+  \item $\sum \vec{\tau} = 0$ \quad (สมดุลการหมุน รอบจุดใดก็ได้)
+\end{enumerate}
+ทั้งสองเงื่อนไขต้องเป็นจริงพร้อมกัน
+\end{definebox}
+
+\begin{keybox}
+\textbf{การเลือกจุดหมุน:} เลือกจุดที่มีแรงมากที่สุดผ่าน เพื่อให้ทอร์กของแรงนั้น = 0 จะทำให้สมการง่ายขึ้น
+\end{keybox}
+
+\section{จุดศูนย์ถ่วง}
+
+\begin{definebox}[จุดศูนย์ถ่วง (Center of Gravity)]
+จุดที่แรงโน้มถ่วงสามารถถือว่ากระทำรวมที่จุดเดียว:
+\[ x_{cg} = \frac{\sum m_i g_i x_i}{\sum m_i g_i} \]
+เมื่อ $g$ สม่ำเสมอตลอดวัตถุ: $x_{cg} = x_{cm} = \dfrac{\sum m_i x_i}{\sum m_i}$
+
+จุดศูนย์ถ่วง = จุดศูนย์มวล เมื่อสนามโน้มถ่วงสม่ำเสมอ
+\end{definebox}
+
+\section{ตัวอย่างสมดุลสถิต}
+
+\begin{examplebox}[12.1 — คานรองรับ]
+คานสม่ำเสมอมวล $M = 100$ kg, ยาว $L = 8.00$ m
+วางบนขาตั้งสองข้าง: ข้างซ้ายที่ $x = 0$, ข้างขวาที่ $x = 5.00$ m
+วางน้ำหนัก $m = 600$ kg ที่ $x = 2.00$ m
+จงหาแรงปฏิกิริยาที่ขาตั้งแต่ละข้าง
+
+\begin{solutionbox}
+แรงที่ขาตั้งซ้าย = $R_L$, ขวา = $R_R$; น้ำหนักคาน $W = 100(9.80) = 980$ N ที่ $x = 4.00$ m;
+น้ำหนักวัตถุ $w = 600(9.80) = 5880$ N ที่ $x = 2.00$ m
+
+\textbf{สมดุลแนวดิ่ง:} $R_L + R_R = 980 + 5880 = 6860$ N
+
+\textbf{ทอร์กรอบขาซ้าย ($x = 0$):}
+\[ R_R(5.00) = 980(4.00) + 5880(2.00) \]
+\[ R_R = \frac{3920 + 11760}{5.00} = \frac{15680}{5.00} = \mathbf{3136\ \text{N}} \]
+\[ R_L = 6860 - 3136 = \mathbf{3724\ \text{N}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[12.2 — บันไดพิง]
+บันไดสม่ำเสมอมวล $m = 15.0$ kg, ยาว $L = 4.00$ m
+พิงกำแพงเรียบ (ไม่มีแรงเสียดทาน) ทำมุม $53.0°$ กับพื้น
+พื้นมีสัมประสิทธิ์แรงเสียดทานสถิต $\mu_s = 0.400$
+จงหาระยะสูงสุดที่คนมวล $M = 70.0$ kg ขึ้นได้
+
+\begin{solutionbox}
+แรงที่กำแพง $P$ (แนวนอน), แรงที่พื้น $n$ (แนวดิ่ง), แรงเสียดทาน $f$ (แนวนอน)
+
+\textbf{แนวนอน:} $f = P$
+
+\textbf{แนวดิ่ง:} $n = (m + M)g = (15.0 + 70.0)(9.80) = 833$ N
+
+\textbf{ทอร์กรอบฐานบันได:}
+\[ P \cdot L\sin 53.0° = mg\tfrac{L}{2}\cos 53.0° + Mg\cdot d\cos 53.0° \]
+เมื่อ $d$ = ระยะจากฐานตามบันได, สูงสุดเมื่อ $f = \mu_s n = 0.400(833) = 333$ N = $P$
+\[ d = \frac{PL\sin 53.0° - mg\tfrac{L}{2}\cos 53.0°}{Mg\cos 53.0°} = \frac{333(4.00)(0.799) - 147(2.00)(0.602)}{686(0.602)} \]
+\[ d = \frac{1064 - 177}{413} \approx \mathbf{2.15\ \text{m}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[12.3 — ค้ำยัน]
+คานยื่น $m = 0$ (มวลน้อยมาก) ยาว $L$ ยึดที่กำแพงด้านซ้าย
+ค้ำยันทำมุม $\theta$ กับคาน, แขวนน้ำหนัก $W$ ที่ปลาย
+จงหาแรงดึงในค้ำยันและแรงที่กำแพงกระทำต่อคาน
+
+\begin{solutionbox}
+ทอร์กรอบจุดยึด: $T\sin\theta \cdot L = W \cdot L$
+\[ T = \frac{W}{\sin\theta} \]
+
+\textbf{แนวนอน:} $R_x = T\cos\theta = \dfrac{W\cos\theta}{\sin\theta} = W\cot\theta$
+
+\textbf{แนวดิ่ง:} $R_y = W - T\sin\theta = W - W = 0$
+
+แรงที่กำแพง: $\vec{R} = W\cot\theta\,\hat{x}$ (แนวนอนชี้เข้าหากำแพง)
+\end{solutionbox}
+\end{examplebox}
+
+\section{สมบัติความยืดหยุ่นของของแข็ง}
+
+\begin{definebox}[ค่าคงที่ยังและการเสียรูป]
+\textbf{ค่าคงที่ยัง (Young's Modulus):} $Y = \dfrac{F/A}{\Delta L/L_0} = \dfrac{\text{ความเค้น}}{\text{ความเครียด}}$
+
+\textbf{ความเค้น (Stress):} $\sigma = F/A$ (Pa)
+
+\textbf{ความเครียด (Strain):} $\varepsilon = \Delta L/L_0$ (ไม่มีหน่วย)
+
+ดังนั้น: $\Delta L = \dfrac{F \cdot L_0}{A \cdot Y}$
+\end{definebox}
+
+\begin{definebox}[ค่าคงที่ความยืดหยุ่นอื่น]
+\textbf{โมดูลัสเฉือน (Shear Modulus):} $S = \dfrac{F/A}{\Delta x/h}$
+
+\textbf{โมดูลัสปริมาตร (Bulk Modulus):} $B = -\dfrac{\Delta P}{\Delta V/V}$
+
+ค่า $Y$, $S$, $B$ ขึ้นกับวัสดุ ไม่ขึ้นกับรูปร่าง
+\end{definebox}
+
+\begin{examplebox}[12.4 — เสาเหล็กรับน้ำหนัก]
+เสาเหล็กหน้าตัดกลม ยาว $L_0 = 1.00$ m, รัศมี $r = 1.00$ cm
+รับน้ำหนัก $F = 5.00 \times 10^4$ N (กดลง)
+$Y_{\text{เหล็ก}} = 2.00 \times 10^{11}$ Pa
+จงหาการยุบตัว $\Delta L$
+
+\begin{solutionbox}
+\[ A = \pi r^2 = \pi(0.0100)^2 = 3.14 \times 10^{-4}\ \text{m}^2 \]
+\[ \Delta L = \frac{FL_0}{AY} = \frac{(5.00\times10^4)(1.00)}{(3.14\times10^{-4})(2.00\times10^{11})} \]
+\[ \Delta L = \frac{5.00\times10^4}{6.28\times10^7} \approx \mathbf{7.96\times10^{-4}\ \text{m} \approx 0.796\ \text{mm}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[12.5 — แท่งเหล็กบิด]
+แท่งเหล็กสี่เหลี่ยม หน้าตัด $A = 2.00$ cm $\times$ $2.00$ cm, สูง $h = 5.00$ cm
+แรงเฉือน $F = 3.00 \times 10^5$ N กระทำที่ด้านบน
+$S_{\text{เหล็ก}} = 8.00 \times 10^{10}$ Pa
+จงหาการเคลื่อนตัวแนวขวาง $\Delta x$
+
+\begin{solutionbox}
+\[ A = (0.0200)^2 = 4.00 \times 10^{-4}\ \text{m}^2 \]
+\[ \Delta x = \frac{F \cdot h}{A \cdot S} = \frac{(3.00\times10^5)(0.0500)}{(4.00\times10^{-4})(8.00\times10^{10})} \]
+\[ \Delta x = \frac{1.50\times10^4}{3.20\times10^7} \approx \mathbf{4.69\times10^{-4}\ \text{m}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[สมดุลสถิต]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ทอร์กเป็นศูนย์รอบ\textbf{ทุกจุด} ไม่ใช่แค่จุดที่เลือก
+  \item สำหรับวัตถุสม่ำเสมอ จุดศูนย์มวลอยู่ที่กึ่งกลางทางเรขาคณิต
+  \item แรงปฏิกิริยาที่รอยต่อมีทั้งแนวดิ่งและแนวนอน ถ้าไม่ระบุว่าเรียบ
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E12.1]
+คานสม่ำเสมอ มวล $m = 40.0$ kg ยาว $L = 6.00$ m
+วางบนขาตั้งสองข้าง ข้างซ้ายที่ $x = 1.00$ m และข้างขวาที่ $x = 5.00$ m จากปลายซ้าย
+จงหาแรงปฏิกิริยาที่ขาตั้งแต่ละข้าง
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E12.2]
+บันไดสม่ำเสมอ มวล $m = 12.0$ kg ยาว $L = 5.00$ m พิงกำแพงเรียบทำมุม $60.0°$ กับพื้น
+คนมวล $M = 80.0$ kg ยืนอยู่กลางบันได
+จงหาแรงที่กำแพงและที่พื้นกระทำต่อบันได
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E12.3]
+คานยื่นออกจากกำแพง ยาว $L = 2.00$ m มวล $m = 10.0$ kg
+ค้ำยันทำมุม $30.0°$ กับคาน แขวนน้ำหนัก $W = 200$ N ที่ปลาย
+จงหาแรงดึงในค้ำยัน
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E12.4]
+ลวดทองแดง ยาว $2.00$ m พื้นที่หน้าตัด $A = 0.500\ \text{mm}^2$
+ยืดออก $1.00$ mm เมื่อดึง
+$Y_{\text{Cu}} = 1.10 \times 10^{11}$ Pa
+จงหาแรงดึง $F$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E12.5]
+ก้อนวัตถุทรงลูกบาศก์ขนาด $0.100$ m รับความดันเพิ่ม $\Delta P = 1.00 \times 10^7$ Pa จากทุกด้าน
+$B = 7.00 \times 10^{10}$ Pa
+จงหาการเปลี่ยนแปลงปริมาตร $\Delta V$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E12.6]
+วัตถุทรงสี่เหลี่ยมมวล $W = 500$ N วางบนพื้น เชือกดึงแนวนอนที่ความสูง $h = 1.20$ m จากพื้น
+ความกว้างฐาน $d = 0.800$ m
+จงหาแรงเชือกสูงสุดก่อนวัตถุเริ่มเอน
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P12.1]
+คานสม่ำเสมอมวล $M = 60.0$ kg ยาว $L = 10.0$ m
+วางบนขาตั้งสองข้าง: ซ้ายที่ $x = 0$, ขวาที่ $x = 8.00$ m
+วางน้ำหนัก $w_1 = 200$ N ที่ $x = 1.00$ m และ $w_2 = 300$ N ที่ $x = 6.00$ m
+จงหาแรงปฏิกิริยาที่ขาตั้งแต่ละข้าง
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P12.2]
+บันไดสม่ำเสมอ มวล $m = 20.0$ kg ยาว $L = 6.00$ m
+พิงกำแพงเรียบ ทำมุม $\theta = 55.0°$ กับพื้น (พื้นขรุขระ, $\mu_s = 0.500$)
+จงหาระยะสูงสุด $d$ ที่คนมวล $M = 75.0$ kg ขึ้นได้
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P12.3]
+โต๊ะมวล $m = 5.00$ kg วางของมวล $M = 15.0$ kg ที่กึ่งกลาง
+ขาโต๊ะสี่ขา วางที่มุมทั้งสี่ของพื้นสี่เหลี่ยม $a \times b$ ($a = 0.600$ m, $b = 0.800$ m)
+ขาแต่ละข้างรับน้ำหนักเท่ากัน
+จงหาแรงที่ขาแต่ละข้างรับ
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P12.4]
+เสาโลหะหน้าตัดวงกลม รัศมี $r = 2.00$ cm ยาว $L_0 = 3.00$ m
+รับแรงดึง $F = 8.00 \times 10^4$ N
+$Y = 1.80 \times 10^{11}$ Pa
+จงหา (a) ความเค้น (b) ความเครียด (c) ระยะยืด $\Delta L$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P12.5]
+กล้ามเนื้อแขน ค้ำแขนท่อนล่างไว้ที่ตำแหน่ง $d = 5.00$ cm จากข้อศอก
+แขนท่อนล่างมวล $m = 2.00$ kg (จุดศูนย์มวลที่ 16.0 cm จากข้อศอก) ยาว 35.0 cm
+ถือน้ำหนัก $W = 50.0$ N ที่ปลาย
+จงหาแรงที่กล้ามเนื้อต้องออก (แนวดิ่ง)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P12.6]
+สะพานแขวนรับน้ำหนักรถ $W = 1.50 \times 10^4$ N ที่กึ่งกลาง
+เชือกทำมุม $\phi = 25.0°$ กับแนวนอน ทั้งสองข้าง
+จงหาแรงดึงในเชือกและแรงที่หอคอยรับ (แนวดิ่ง)
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P12.1: $R_L = 329$ N, $R_R = 460$ N \\
+P12.2: $d \approx 4.89$ m \\
+P12.3: $F_{\text{ขา}} = 49.0$ N (แต่ละข้าง) \\
+P12.4: (a) $6.37 \times 10^7$ Pa \quad (b) $3.54 \times 10^{-4}$ \quad (c) $\Delta L = 1.06 \times 10^{-3}$ m \\
+P12.5: $F_m \approx 471$ N \\
+P12.6: $T \approx 1.78 \times 10^4$ N, $V_{\text{หอ}} = T\sin\phi \approx 7520$ N (ต่อข้าง)
+\end{tcolorbox}
+
+\end{document}

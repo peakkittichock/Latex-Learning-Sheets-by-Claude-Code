@@ -1,0 +1,339 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 14 — กลศาสตร์ของไหล}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{14.\arabic{equation}}
+\renewcommand{\thesection}{14.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 14}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries กลศาสตร์ของไหล}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Fluid Mechanics}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{14.1} & ความดันและความหนาแน่น \\[4pt]
+      \textbf{14.2} & ความดันในของไหลนิ่ง \\[4pt]
+      \textbf{14.3} & หลักของอาร์คิมิดีส \\[4pt]
+      \textbf{14.4} & สมการความต่อเนื่องของของไหลเคลื่อนที่ \\[4pt]
+      \textbf{14.5} & สมการแบร์นูลลี \\[4pt]
+      \textbf{14.6} & การประยุกต์สมการแบร์นูลลี \\[4pt]
+      \textbf{14.7} & ความหนืด \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้ศึกษาของไหล (ของเหลวและก๊าซ) ทั้งใน\textbf{สภาวะนิ่ง} (ของไหลสถิต)
+และ\textbf{สภาวะเคลื่อนที่} (ของไหลพลศาสตร์)
+หลักการสำคัญ ได้แก่ ความดัน หลักอาร์คิมิดีส และสมการแบร์นูลลี
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{ความดันและความหนาแน่น}
+
+\begin{definebox}[ความหนาแน่นและความดัน]
+\textbf{ความหนาแน่น:} $\rho = \dfrac{m}{V}$ \quad หน่วย: kg/m$^3$
+
+\textbf{ความดัน:} $P = \dfrac{F}{A}$ \quad หน่วย: Pa = N/m$^2$
+
+$1\ \text{atm} = 1.013 \times 10^5\ \text{Pa} = 101.3\ \text{kPa}$
+\end{definebox}
+
+\section{ความดันในของไหลนิ่ง}
+
+\begin{definebox}[ความดันตามความลึก]
+ความดันที่ความลึก $h$ ในของไหลหนาแน่น $\rho$:
+\[ P = P_0 + \rho g h \]
+$P_0$ = ความดันที่ผิว (มักเป็น $P_{atm}$)
+
+\textbf{กฎของปาสกาล:} ความดันที่ส่งในของไหลที่บรรจุอยู่ในภาชนะปิด
+จะถูกส่งไปทุกทิศทางอย่างเท่ากัน: $\dfrac{F_1}{A_1} = \dfrac{F_2}{A_2}$
+\end{definebox}
+
+\begin{examplebox}[14.1 — แรงบนก้นถัง]
+ถังบรรจุน้ำ ($\rho = 1000$ kg/m$^3$) ลึก $h = 2.00$ m
+ก้นถังมีพื้นที่ $A = 0.500$ m$^2$
+ความดันบรรยากาศ $P_0 = 1.013 \times 10^5$ Pa
+จงหาแรงทั้งหมดที่น้ำกระทำต่อก้นถัง
+
+\begin{solutionbox}
+\[ P = P_0 + \rho g h = 1.013\times10^5 + (1000)(9.80)(2.00) = 1.013\times10^5 + 1.960\times10^4 \]
+\[ P = 1.209\times10^5\ \text{Pa} \]
+\[ F = PA = (1.209\times10^5)(0.500) = \mathbf{6.05\times10^4\ \text{N}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{หลักของอาร์คิมิดีส}
+
+\begin{definebox}[แรงลอยตัว (Buoyant Force)]
+วัตถุที่จมหรือลอยในของไหลจะได้รับแรงลอยตัว:
+\[ B = \rho_{fluid} V_{disp} g \]
+$V_{disp}$ = ปริมาตรของไหลที่ถูกแทนที่
+
+\textbf{เงื่อนไขการลอย:} $B = W$ (น้ำหนักของไหลที่แทนที่ = น้ำหนักวัตถุ)
+$\Rightarrow$ $\rho_{object} V_{obj} = \rho_{fluid} V_{disp}$
+\end{definebox}
+
+\begin{examplebox}[14.2 — วัตถุจมในน้ำ]
+ก้อนอะลูมิเนียม ($\rho_{Al} = 2700$ kg/m$^3$) ปริมาตร $V = 1.00 \times 10^{-3}$ m$^3$
+จมอยู่ในน้ำ ($\rho_w = 1000$ kg/m$^3$)
+จงหา (a) แรงลอยตัว (b) น้ำหนักปรากฏ
+
+\begin{solutionbox}
+น้ำหนักจริง: $W = \rho_{Al} V g = (2700)(1.00\times10^{-3})(9.80) = 26.5$ N
+
+(a) แรงลอยตัว: $B = \rho_w V g = (1000)(1.00\times10^{-3})(9.80) = \mathbf{9.80\ \text{N}}$
+
+(b) น้ำหนักปรากฏ: $T = W - B = 26.5 - 9.80 = \mathbf{16.7\ \text{N}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{สมการความต่อเนื่องของของไหลเคลื่อนที่}
+
+\begin{definebox}[สมการความต่อเนื่อง (Equation of Continuity)]
+สำหรับของไหลอัดตัวไม่ได้ (incompressible) ไหลในท่อ:
+\[ A_1 v_1 = A_2 v_2 = \dot{V} = \text{คงตัว} \]
+$\dot{V}$ = อัตราการไหลเชิงปริมาตร (m$^3$/s)
+
+หน้าตัดแคบลง $\Rightarrow$ ความเร็วสูงขึ้น
+\end{definebox}
+
+\section{สมการแบร์นูลลี}
+
+\begin{definebox}[สมการแบร์นูลลี (Bernoulli's Equation)]
+สำหรับของไหลไม่มีความหนืด ไหลแบบ laminar:
+\[ P + \tfrac{1}{2}\rho v^2 + \rho g y = \text{คงตัว} \]
+\[ P_1 + \tfrac{1}{2}\rho v_1^2 + \rho g y_1 = P_2 + \tfrac{1}{2}\rho v_2^2 + \rho g y_2 \]
+เป็นผลลัพธ์จากการอนุรักษ์พลังงานสำหรับของไหล
+\end{definebox}
+
+\section{การประยุกต์สมการแบร์นูลลี}
+
+\begin{examplebox}[14.3 — ท่อรูปคอคอด (Venturi)]
+น้ำไหลในท่อ: ท่อใหญ่ $A_1 = 0.0400$ m$^2$ ความเร็ว $v_1 = 0.500$ m/s
+ท่อแคบลงเหลือ $A_2 = 0.0100$ m$^2$ (ความสูงเท่ากัน)
+จงหาความดันส่วนต่าง $P_1 - P_2$
+
+\begin{solutionbox}
+สมการความต่อเนื่อง: $v_2 = \dfrac{A_1}{A_2}v_1 = \dfrac{0.0400}{0.0100}(0.500) = 2.00$ m/s
+
+สมการแบร์นูลลี ($y_1 = y_2$):
+\[ P_1 - P_2 = \tfrac{1}{2}\rho(v_2^2 - v_1^2) = \tfrac{1}{2}(1000)(4.00 - 0.250) \]
+\[ P_1 - P_2 = \tfrac{1}{2}(1000)(3.75) = \mathbf{1875\ \text{Pa}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[14.4 — ความเร็วน้ำไหลออกจากถัง (Torricelli)]
+ถังน้ำเปิดด้านบน ระดับน้ำสูง $h = 1.50$ m เหนือรูรั่ว
+รัศมีรู $r = 1.00$ cm (ถังใหญ่มาก $v_{top} \approx 0$)
+จงหาความเร็วน้ำไหลออกและอัตราการไหล
+
+\begin{solutionbox}
+แบร์นูลลีที่ผิวบน ($P_{atm}$, $v \approx 0$, $y = h$) กับที่รู ($P_{atm}$, $v_{out}$, $y = 0$):
+\[ P_{atm} + \rho g h = P_{atm} + \tfrac{1}{2}\rho v_{out}^2 \]
+\[ v_{out} = \sqrt{2gh} = \sqrt{2(9.80)(1.50)} = \mathbf{5.42\ \text{m/s}} \]
+
+อัตราการไหล: $\dot{V} = \pi r^2 v = \pi(0.0100)^2(5.42) = \mathbf{1.70\times10^{-3}\ \text{m}^3/\text{s}} $
+\end{solutionbox}
+\end{examplebox}
+
+\section{ความหนืด}
+
+\begin{definebox}[ความหนืดและกฎของ Poiseuille]
+\textbf{ความหนืด} $\eta$ วัดการต้านทานการไหลของของไหล
+
+\textbf{กฎของ Poiseuille} (ท่อกลม รัศมี $R$, ยาว $L$, ความดันต่าง $\Delta P$):
+\[ \dot{V} = \frac{\pi R^4 \Delta P}{8 \eta L} \]
+อัตราการไหลเป็นสัดส่วนกับ $R^4$ (รัศมีสำคัญมาก)
+\end{definebox}
+
+\begin{examplebox}[14.5 — การไหลในหลอดเลือด]
+หลอดเลือดแดง $R = 4.00$ mm, $L = 0.200$ m
+ความหนืดเลือด $\eta = 2.00 \times 10^{-3}$ Pa$\cdot$s
+ความดันต่าง $\Delta P = 500$ Pa
+จงหาอัตราการไหลเชิงปริมาตร
+
+\begin{solutionbox}
+\[ \dot{V} = \frac{\pi R^4 \Delta P}{8\eta L} = \frac{\pi(4.00\times10^{-3})^4(500)}{8(2.00\times10^{-3})(0.200)} \]
+\[ \dot{V} = \frac{\pi(2.56\times10^{-10})(500)}{3.20\times10^{-3}} = \frac{4.02\times10^{-7}}{3.20\times10^{-3}} \approx \mathbf{1.26\times10^{-4}\ \text{m}^3/\text{s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[กลศาสตร์ของไหล]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item สมการแบร์นูลลีใช้ได้กับ\textbf{เส้นกระแส (streamline) เดียวกัน} เท่านั้น
+  \item ความดันสูงที่ความเร็วต่ำ (ไม่ใช่กลับกัน) — ความดัน$\ne$แรงดัน
+  \item แรงลอยตัวขึ้นกับ\textbf{ปริมาตร}ของของไหลที่แทนที่ ไม่ใช่มวลวัตถุ
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E14.1]
+เขื่อนกั้นน้ำสูง $H = 5.00$ m ความกว้าง $w = 20.0$ m
+น้ำ ($\rho = 1000$ kg/m$^3$) ลึก $H$ เต็ม
+จงหาแรงทั้งหมดที่น้ำกระทำต่อผนังเขื่อน
+(ใช้ความดันเฉลี่ยที่ความลึก $H/2$)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E14.2]
+ลูกสูบ A ของแม่แรงไฮดรอลิก มีพื้นที่ $A_1 = 10.0\ \text{cm}^2$
+ลูกสูบ B มีพื้นที่ $A_2 = 200\ \text{cm}^2$
+ออกแรง $F_1 = 50.0$ N ที่ลูกสูบ A
+จงหาแรงที่ลูกสูบ B สามารถยกได้
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E14.3]
+ก้อนไม้ ($\rho_{wood} = 600$ kg/m$^3$) ลอยน้ำ ($\rho_w = 1000$ kg/m$^3$)
+จงหาสัดส่วนปริมาตรที่จมอยู่ใต้น้ำ
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E14.4]
+น้ำไหลในท่อแนวนอน ท่อใหญ่เส้นผ่านศูนย์กลาง $d_1 = 8.00$ cm ความเร็ว $v_1 = 1.50$ m/s
+ท่อแคบ $d_2 = 4.00$ cm
+จงหา (a) ความเร็วในท่อแคบ (b) ความดันส่วนต่าง $P_1 - P_2$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E14.5]
+ถังน้ำ ระดับน้ำสูง $h = 3.00$ m เหนือรูที่ฐาน
+รูมีรัศมี $r = 0.500$ cm
+จงหา (a) ความเร็วน้ำ (b) อัตราการไหล
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E14.6]
+เรือมวล $m = 2.00 \times 10^4$ kg ลอยอยู่ในน้ำ ($\rho_w = 1025$ kg/m$^3$)
+จงหาปริมาตรน้ำที่เรือแทนที่
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P14.1]
+ท่อน้ำมีเส้นผ่านศูนย์กลาง $d = 3.00$ cm ความดันที่จุด A (ระดับต่ำ)
+เป็น $P_A = 2.50 \times 10^5$ Pa ความเร็ว $v_A = 0.600$ m/s
+จุด B สูงกว่า A เป็น $\Delta y = 1.50$ m เส้นผ่านศูนย์กลาง $d_B = 1.50$ cm
+จงหาความดัน $P_B$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P14.2]
+ก้อนโลหะชนิดหนึ่งชั่งในอากาศได้ $W_{air} = 200$ N
+ชั่งในน้ำ ($\rho_w = 1000$ kg/m$^3$) ได้ $W_{water} = 150$ N
+จงหาความหนาแน่นของโลหะ
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P14.3]
+ท่อ Venturi นัดน้ำ: ท่อใหญ่รัศมี $R_1 = 0.0600$ m ความดัน $P_1 = 3.00 \times 10^5$ Pa
+ท่อแคบรัศมี $R_2 = 0.0200$ m ความสูงเท่ากัน
+จงหา (a) ความเร็วในท่อแคบ (b) ความดัน $P_2$ ถ้าอัตราการไหล $\dot{V} = 0.0200$ m$^3$/s
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P14.4]
+เครื่องบินปีกมีพื้นที่รวม $A = 40.0$ m$^2$
+อากาศ ($\rho_{air} = 1.29$ kg/m$^3$) ไหลบนปีก $v_{top} = 120$ m/s
+และใต้ปีก $v_{bot} = 110$ m/s
+จงหาแรงยก (Lift)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P14.5]
+หลอดฝอยรัศมี $R = 0.500$ mm สอดลงในน้ำ
+น้ำขึ้นสูง $h = 2.94$ cm ($\rho_w = 1000$ kg/m$^3$, $g = 9.80$ m/s$^2$)
+จงหาแรงตึงผิว $T$ (N/m) โดยใช้ $h = \dfrac{2T\cos\theta}{\rho g R}$ กับ $\theta = 0$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P14.6]
+หลอดเลือดเส้นผ่านศูนย์กลาง $d = 0.600$ cm ตีบลงเหลือ $d = 0.400$ cm
+อัตราการไหลเลือด $\dot{V} = 8.00 \times 10^{-6}$ m$^3$/s
+$\rho_{blood} = 1060$ kg/m$^3$
+จงหาแรงดันลดลงตามสมการแบร์นูลลี (แนวนอน)
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P14.1: $P_B \approx 2.29 \times 10^5$ Pa \\
+P14.2: $\rho_{metal} = 4000$ kg/m$^3$ \\
+P14.3: (a) $v_2 \approx 1.77$ m/s \quad (b) $P_2 \approx 2.98 \times 10^5$ Pa \\
+P14.4: $F_{lift} \approx 9.76 \times 10^4$ N \\
+P14.5: $T \approx 0.0721$ N/m \\
+P14.6: $\Delta P \approx 1.20 \times 10^3$ Pa
+\end{tcolorbox}
+
+\end{document}

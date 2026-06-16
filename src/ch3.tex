@@ -1,0 +1,913 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+\usepackage[pages=all]{background}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 3 — เวกเตอร์}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+\definecolor{vecA}{RGB}{30, 80, 160}
+\definecolor{vecB}{RGB}{0, 130, 70}
+\definecolor{vecR}{RGB}{160, 30, 30}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt,
+  boxrule=0.4pt
+}
+
+% แบบฝึกหัดในคลาส (ไม่มีเฉลย)
+\newtcolorbox{exercisebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=sectionblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=sectionblue,
+  title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% โจทย์บ้าน (มีเฉลยตัวเลขด้านล่าง)
+\newtcolorbox{problembox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={โจทย์\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% ── Scratch space (พื้นที่ทดเลข) ─────────────────────────────────────────────
+\newcommand{\scratch}[1][6]{%
+  \vskip 5pt%
+  \foreach \i in {1,...,#1}{%
+    \vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}%
+  }%
+  \vskip 6pt%
+}
+
+% ── Line breaking ─────────────────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Equation numbering ────────────────────────────────────────────────────────
+\renewcommand{\theequation}{3.\arabic{equation}}
+
+% ── Vector commands ───────────────────────────────────────────────────────────
+\newcommand{\ihat}{\hat{\imath}}
+\newcommand{\jhat}{\hat{\jmath}}
+\newcommand{\khat}{\hat{k}}
+
+% ── TikZ styles ───────────────────────────────────────────────────────────────
+\tikzset{
+  vec/.style={->, >=Stealth, thick},
+  veca/.style={->, >=Stealth, very thick, vecA},
+  vecb/.style={->, >=Stealth, very thick, vecB},
+  vecr/.style={->, >=Stealth, very thick, vecR},
+  axis/.style={->, >=Stealth, thin, gray!70},
+  dashed line/.style={dashed, gray!60}
+}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4,
+  angle=45,
+  opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 3}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries เวกเตอร์}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Vectors}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightblue, colframe=primaryblue,
+    width=0.72\linewidth,
+    boxrule=0.7pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{3.1} & ระบบพิกัด \\[4pt]
+      \textbf{3.2} & ปริมาณเวกเตอร์และปริมาณสเกลาร์ \\[4pt]
+      \textbf{3.3} & สมบัติของเวกเตอร์ \\[4pt]
+      \textbf{3.4} & องค์ประกอบของเวกเตอร์และเวกเตอร์หน่วย \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primaryblue!10, colframe=primaryblue,
+  title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue,
+  top=6pt, bottom=6pt
+]
+ในการศึกษาฟิสิกส์ เราต้องทำงานกับปริมาณที่มีทั้ง\textbf{ขนาด}และ\textbf{ทิศทาง}
+ปริมาณเหล่านี้เรียกว่า \textbf{เวกเตอร์} (Vector) ซึ่งแตกต่างจากปริมาณ\textbf{สเกลาร์}
+ที่มีเพียงขนาดอย่างเดียว
+
+บทนี้อธิบายสมบัติทั่วไปของเวกเตอร์ รวมถึงการบวก การลบ
+และวิธีการแยกเวกเตอร์เป็นองค์ประกอบตามแกน ซึ่งเป็นเครื่องมือสำคัญที่ใช้ตลอดทั้งวิชาฟิสิกส์
+\end{tcolorbox}
+
+\vspace{0.4cm}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 3.1
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ระบบพิกัด}
+
+ในการระบุตำแหน่งของจุดบนระนาบ เราใช้ระบบพิกัดสองแบบหลัก
+
+\subsection*{พิกัดฉาก (Cartesian Coordinates)}
+
+ระบบพิกัดฉาก (หรือพิกัดคาร์ทีเซียน) ใช้แกน $x$ และแกน $y$ ที่ตั้งฉากกัน
+ตัดกัน ณ จุดกำเนิด $O$ ตำแหน่งของจุดใดๆ ระบุด้วยคู่อันดับ $(x,\,y)$
+โดย $x$ คือระยะห่างในแนวนอนและ $y$ คือระยะห่างในแนวดิ่ง
+
+\subsection*{พิกัดขั้ว (Polar Coordinates)}
+
+ระบบพิกัดขั้วระบุจุดด้วยคู่ $(r,\,\theta)$ โดย $r$ คือระยะห่างจากจุดกำเนิดถึงจุดนั้น
+และ $\theta$ คือมุมที่วัดทวนเข็มนาฬิกาจากแกน $+x$ ไปยังเส้นตรงที่ลากจากจุดกำเนิด
+ดังแสดงในรูปที่ 3.2
+
+\vspace{0.4cm}
+
+\begin{center}
+\begin{minipage}{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.0]
+    \draw[axis] (-0.3,0) -- (3.2,0) node[right, black, font=\small] {$x$};
+    \draw[axis] (0,-0.3) -- (0,2.8) node[above, black, font=\small] {$y$};
+    \filldraw[vecA] (2.6,1.6) circle (2.5pt) node[above right, font=\small] {$(x,y)$};
+    \draw[veca] (0,0) -- (2.6,1.6) node[midway, above left, font=\small] {$r$};
+    \draw[examplegold, thick] (0.55,0) arc (0:31.6:0.55)
+      node[right, pos=0.55, font=\small] {$\theta$};
+    \node[below left, font=\small] at (0,0) {$O$};
+  \end{tikzpicture}
+
+  \vspace{4pt}
+  {\small (ก) พิกัดขั้ว $(r,\,\theta)$}
+\end{minipage}
+\hspace{0.06\textwidth}
+\begin{minipage}{0.45\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=1.0]
+    \draw[axis] (-0.3,0) -- (3.2,0) node[right, black, font=\small] {$x$};
+    \draw[axis] (0,-0.3) -- (0,2.8) node[above, black, font=\small] {$y$};
+    \filldraw[vecA] (2.6,1.6) circle (2.5pt);
+    \draw[veca] (0,0) -- (2.6,1.6) node[midway, above left, font=\small] {$r$};
+    \draw[dashed line] (2.6,1.6) -- (2.6,0) node[below, font=\small, black] {$x$};
+    \draw[dashed line] (0,1.6) -- (2.6,1.6);
+    \node[left, font=\small] at (0,1.6) {$y$};
+    \draw[examplegold, thick] (0.55,0) arc (0:31.6:0.55)
+      node[right, pos=0.55, font=\small] {$\theta$};
+    \node[below left, font=\small] at (0,0) {$O$};
+  \end{tikzpicture}
+
+  \vspace{4pt}
+  {\small (ข) สามเหลี่ยมมุมฉากที่เชื่อม $(x,y)$ กับ $(r,\theta)$}
+\end{minipage}
+\end{center}
+
+\vspace{0.4cm}
+
+จากสามเหลี่ยมมุมฉากในรูป (ข) เราได้ความสัมพันธ์ระหว่างพิกัดทั้งสองระบบ:
+
+\begin{definebox}[การแปลงระหว่างพิกัดฉากและพิกัดขั้ว]
+\textbf{จากพิกัดขั้ว $(r,\theta)$ ไปเป็นพิกัดฉาก $(x,y)$:}
+\begin{align}
+  x &= r\cos\theta \label{eq:3.1} \\[2pt]
+  y &= r\sin\theta \label{eq:3.2}
+\end{align}
+
+\vspace{4pt}
+\textbf{จากพิกัดฉาก $(x,y)$ ไปเป็นพิกัดขั้ว $(r,\theta)$:}
+\begin{align}
+  \tan\theta &= \frac{y}{x} \label{eq:3.3} \\[4pt]
+  r &= \sqrt{x^2 + y^2} \label{eq:3.4}
+\end{align}
+สมการ (\ref{eq:3.4}) คือทฤษฎีบทพีทาโกรัส และสมการ (\ref{eq:3.3})--(\ref{eq:3.4})
+ใช้ได้เมื่อ $\theta$ วัดทวนเข็มนาฬิกาจากแกน $+x$
+\end{definebox}
+
+% ────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[3.1 — พิกัดขั้ว]
+พิกัดฉากของจุดในระนาบ $xy$ คือ $(x,\,y) = (-3.50,\,-2.50)$ เมตร
+จงหาพิกัดขั้วของจุดนั้น
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+  \draw[axis] (-2.3,0) -- (0.8,0) node[right, black, font=\small] {$x$};
+  \draw[axis] (0,-1.9) -- (0,0.8) node[above, black, font=\small] {$y$};
+  \filldraw[vecA] (-1.75,-1.25) circle (2.5pt)
+    node[below left, font=\small] {$(-3.50,\,-2.50)$};
+  \draw[veca] (0,0) -- (-1.75,-1.25) node[midway, above left, font=\small] {$r$};
+  \draw[examplegold, thick] (0.4,0) arc (0:-144.46:0.4);
+  \node[below right, font=\scriptsize, examplegold] at (0.25,-0.28) {$\theta$};
+  \node[below left, font=\small] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+ใช้สมการ (\ref{eq:3.4}) หาค่า $r$:
+\[
+  r = \sqrt{x^2+y^2} = \sqrt{(-3.50)^2+(-2.50)^2} = \sqrt{12.25+6.25} = \sqrt{18.5} = 4.30\ \text{m}
+\]
+ใช้สมการ (\ref{eq:3.3}) หาค่า $\theta$:
+\[
+  \tan\theta = \frac{y}{x} = \frac{-2.50}{-3.50} = 0.714
+\]
+เครื่องคิดเลขให้ $\tan^{-1}(0.714) = 35.5°$ แต่เนื่องจากจุดอยู่ในควอดแรนต์ที่ 3
+(ทั้ง $x$ และ $y$ เป็นลบ) จึงต้องเพิ่ม $180°$:
+\[
+  \boxed{\theta = 35.5° + 180° = 216°}
+\]
+ดังนั้น พิกัดขั้วของจุดนี้คือ $r = 4.30$ m, $\theta = 216°$
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 3.2
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ปริมาณเวกเตอร์และปริมาณสเกลาร์}
+
+\begin{definebox}[ปริมาณสเกลาร์ (Scalar Quantity)]
+ปริมาณที่ระบุได้ครบถ้วนด้วยตัวเลขและหน่วยเพียงอย่างเดียว \textbf{ไม่มีทิศทาง}
+
+ตัวอย่าง: อุณหภูมิ ปริมาตร มวล อัตราเร็ว เวลา
+\end{definebox}
+
+\begin{definebox}[ปริมาณเวกเตอร์ (Vector Quantity)]
+ปริมาณที่ต้องระบุทั้ง\textbf{ขนาด}และ\textbf{ทิศทาง} จึงจะครบถ้วน
+
+ตัวอย่าง: การกระจัด ความเร็ว ความเร่ง แรง สนามไฟฟ้า
+\end{definebox}
+
+\subsection*{การแทนเวกเตอร์}
+
+เราแทนเวกเตอร์ด้วย\textbf{ลูกศร} โดยความยาวของลูกศรแทนขนาด และทิศของลูกศรแทนทิศทาง
+ในหนังสือเรียนนี้ใช้สัญลักษณ์ $\vec{A}$ แทนเวกเตอร์
+และ $A = |\vec{A}|$ แทนขนาด (ซึ่งเป็นค่าบวกเสมอ)
+
+\begin{keybox}
+\textbf{การกระจัด} (Displacement) คือตัวอย่างที่ดีของเวกเตอร์ — ขนาดคือระยะทางในเส้นตรง
+ส่วนทิศทางคือทิศที่เคลื่อนที่ ไม่ขึ้นกับเส้นทางที่ใช้เดินทาง
+\end{keybox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 3.3
+% ══════════════════════════════════════════════════════════════════════════════
+\section{สมบัติของเวกเตอร์}
+
+\subsection*{ความเท่ากันของเวกเตอร์}
+
+เวกเตอร์สอง $\vec{A}$ และ $\vec{B}$ มีค่าเท่ากัน ($\vec{A} = \vec{B}$)
+ก็ต่อเมื่อมีขนาดเท่ากันและชี้ในทิศทางเดียวกัน
+เวกเตอร์ที่เท่ากันสามารถเลื่อนตำแหน่งขนานกับตัวเองได้โดยไม่เปลี่ยนค่า
+
+\subsection*{การบวกเวกเตอร์}
+
+การบวกเวกเตอร์ด้วยวิธีกราฟิกทำโดย\textbf{วิธีต่อหัวต่อท้าย} (Head-to-Tail):
+วาง $\vec{A}$ ก่อน จากนั้นวาง $\vec{B}$ โดยให้หางของ $\vec{B}$ อยู่ที่หัวของ $\vec{A}$
+เวกเตอร์ผลลัพธ์ $\vec{R} = \vec{A} + \vec{B}$ คือเวกเตอร์ที่ลากจากหางของ $\vec{A}$
+ไปยังหัวของ $\vec{B}$
+
+\vspace{0.4cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[veca] (0,0) -- (3.2,0.8) node[midway, above, font=\small] {$\vec{A}$};
+  \draw[vecb] (3.2,0.8) -- (4.5,2.5) node[midway, right, font=\small] {$\vec{B}$};
+  \draw[vecr] (0,0) -- (4.5,2.5) node[midway, below right, font=\small] {$\vec{R}=\vec{A}+\vec{B}$};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+
+การบวกเวกเตอร์มีสมบัติ\textbf{สลับที่} (Commutative) และ\textbf{จัดกลุ่ม} (Associative):
+
+\begin{definebox}[กฎการบวกเวกเตอร์]
+\textbf{กฎสลับที่:}
+\begin{equation}
+  \vec{A} + \vec{B} = \vec{B} + \vec{A}
+\end{equation}
+
+\textbf{กฎจัดกลุ่ม:}
+\begin{equation}
+  \vec{A} + (\vec{B} + \vec{C}) = (\vec{A} + \vec{B}) + \vec{C}
+\end{equation}
+\end{definebox}
+
+\subsection*{เวกเตอร์ลบ (Negative Vector)}
+
+เวกเตอร์ลบของ $\vec{A}$ คือ $-\vec{A}$ ซึ่งมีขนาดเท่ากับ $\vec{A}$
+แต่ชี้ในทิศตรงข้าม และมีสมบัติว่า $\vec{A} + (-\vec{A}) = \vec{0}$
+
+\subsection*{การลบเวกเตอร์}
+
+การลบ $\vec{B}$ จาก $\vec{A}$ ทำโดยบวก $-\vec{B}$ เข้ากับ $\vec{A}$:
+
+\begin{definebox}[การลบเวกเตอร์]
+\begin{equation}
+  \vec{A} - \vec{B} = \vec{A} + (-\vec{B})
+\end{equation}
+\end{definebox}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[veca] (0,0) -- (3.2,0.6) node[midway, below, font=\small] {$\vec{A}$};
+  \draw[vecb] (3.2,0.6) -- (1.8,2.1) node[midway, right, font=\small] {$-\vec{B}$};
+  \draw[vecr] (0,0) -- (1.8,2.1) node[midway, left, font=\small] {$\vec{A}-\vec{B}$};
+  \draw[vecb, dashed, opacity=0.4] (3.2,0.6) -- (4.6,2.1) node[midway, right, font=\scriptsize, opacity=0.6] {$\vec{B}$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{การคูณเวกเตอร์ด้วยสเกลาร์}
+
+ถ้าคูณ $\vec{A}$ ด้วยสเกลาร์บวก $m$ จะได้ $m\vec{A}$ ที่มีขนาด $mA$ และทิศเดิม
+ถ้า $m$ เป็นลบ ทิศทางจะกลับกัน เช่น $-\vec{A}$ มีขนาดเท่า $\vec{A}$ แต่ทิศตรงข้าม
+
+% ────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[3.2 — การเดินทาง]
+รถยนต์เดินทาง 20.0 km ไปทางเหนือ จากนั้นเดินทาง 35.0 km
+ในทิศ 60.0° ไปทางทิศตะวันตกจากทิศเหนือ ดังรูป
+จงหาขนาดและทิศทางของการกระจัดรวม
+
+\vspace{0.3cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+  \draw[axis] (-3.6,0) -- (0.7,0) node[right, black, font=\small] {$x$};
+  \draw[axis] (0,-0.4) -- (0,4.4) node[above, black, font=\small] {$y$ (N)};
+  \draw[veca] (0,0) -- (0,2.0)
+    node[right, font=\small] {$\vec{A}\ (20.0\text{ km})$};
+  \draw[vecb] (0,2.0) -- (-3.03,3.75)
+    node[above left, font=\small] {$\vec{B}\ (35.0\text{ km})$};
+  \draw[vecr] (0,0) -- (-3.03,3.75)
+    node[left, font=\small] {$\vec{R}$};
+  \draw[vecb, thick] (0,2.6) arc (90:150:0.6);
+  \node[above left, font=\scriptsize, vecB] at (-0.3,2.67) {$60°$};
+  \draw[vecR, thick] (0,0.9) arc (90:129:0.9);
+  \node[above left, font=\scriptsize, vecR] at (-0.25, 0.85) {$\beta$};
+  \node[below right, font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+ใช้\textbf{กฎโคไซน์}กับสามเหลี่ยมในรูป โดยมุมระหว่าง $\vec{A}$ และ $\vec{B}$ คือ
+$\theta = 180° - 60° = 120°$:
+\[
+  R = \sqrt{A^2 + B^2 - 2AB\cos\theta}
+    = \sqrt{(20.0)^2+(35.0)^2 - 2(20.0)(35.0)\cos120°}
+\]
+\[
+  = \sqrt{400+1225+700} = \sqrt{2325} \approx \boxed{48.2\ \text{km}}
+\]
+ใช้\textbf{กฎไซน์}หามุม $\beta$ (ทิศทางของ $\vec{R}$ วัดจากทิศเหนือ):
+\[
+  \frac{\sin\beta}{B} = \frac{\sin\theta}{R}
+  \implies \sin\beta = \frac{35.0}{48.2}\sin120° = 0.629
+  \implies \boxed{\beta = 38.9°}
+\]
+\textbf{การกระจัดรวม:} 48.2 km ในทิศ 38.9° ไปทางตะวันตกจากเหนือ
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 3.4
+% ══════════════════════════════════════════════════════════════════════════════
+\section{องค์ประกอบของเวกเตอร์และเวกเตอร์หน่วย}
+
+วิธีกราฟิกในหัวข้อที่แล้วมีข้อจำกัด — ความแม่นยำต่ำและยุ่งยากเมื่อบวกหลายเวกเตอร์
+วิธีที่ดีกว่าคือ\textbf{วิธีองค์ประกอบ} (Component Method)
+ซึ่งแยกแต่ละเวกเตอร์ออกเป็นองค์ประกอบตามแกน
+
+\subsection*{องค์ประกอบของเวกเตอร์}
+
+พิจารณาเวกเตอร์ $\vec{A}$ ที่ทำมุม $\theta$ กับแกน $+x$ ดังรูป
+เราแยกมันเป็นองค์ประกอบตามแกน $x$ และแกน $y$:
+
+\vspace{0.4cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \draw[axis] (-0.3,0) -- (4.0,0) node[right, black, font=\small] {$x$};
+  \draw[axis] (0,-0.3) -- (0,3.0) node[above, black, font=\small] {$y$};
+  \draw[veca] (0,0) -- (3.2,2.1) node[above right, font=\small] {$\vec{A}$};
+  \draw[vecb, ->, >=Stealth, thick] (0,0) -- (3.2,0)
+    node[below, font=\small] {$A_x = A\cos\theta$};
+  \draw[vecr, ->, >=Stealth, thick] (3.2,0) -- (3.2,2.1)
+    node[right, font=\small] {$A_y = A\sin\theta$};
+  \draw[dashed line] (0,2.1) -- (3.2,2.1);
+  \draw[dashed line] (3.2,2.1) -- (3.2,0);
+  \draw[examplegold, thick] (0.55,0) arc (0:33.2:0.55)
+    node[right, pos=0.55, font=\small] {$\theta$};
+  \node[below left, font=\small] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+
+\begin{definebox}[องค์ประกอบของเวกเตอร์ (Vector Components)]
+ถ้า $\vec{A}$ ทำมุม $\theta$ กับแกน $+x$:
+\begin{align}
+  A_x &= A\cos\theta \\
+  A_y &= A\sin\theta
+\end{align}
+และในทางกลับกัน:
+\begin{align}
+  A &= \sqrt{A_x^2 + A_y^2} \\[4pt]
+  \theta &= \tan^{-1}\!\left(\frac{A_y}{A_x}\right)
+\end{align}
+\end{definebox}
+
+\begin{pitfallbox}[มุม $\theta$ ต้องวัดจากแกน $+x$]
+สูตร $A_x = A\cos\theta$ และ $A_y = A\sin\theta$ ใช้ได้เฉพาะเมื่อ $\theta$
+วัดจากแกน $+x$ เท่านั้น ถ้าโจทย์ให้มุมจากแกนอื่น (เช่น จากแกน $y$)
+ต้องแปลงมุมให้ถูกต้องก่อนแทนค่า อย่าท่องสูตร — ให้คิดจากสามเหลี่ยมมุมฉากแทน
+\end{pitfallbox}
+
+เครื่องหมายของ $A_x$ และ $A_y$ ขึ้นอยู่กับควอดแรนต์ที่ $\vec{A}$ ชี้ไป:
+
+\vspace{0.3cm}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[axis] (-2.8,0) -- (2.8,0) node[right, black, font=\small] {$x$};
+  \draw[axis] (0,-2.2) -- (0,2.4) node[above, black, font=\small] {$y$};
+  \node[align=center, font=\small] at ( 1.6, 1.1) {$A_x > 0$\\$A_y > 0$};
+  \node[align=center, font=\small] at (-1.6, 1.1) {$A_x < 0$\\$A_y > 0$};
+  \node[align=center, font=\small] at ( 1.6,-1.1) {$A_x > 0$\\$A_y < 0$};
+  \node[align=center, font=\small] at (-1.6,-1.1) {$A_x < 0$\\$A_y < 0$};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{เวกเตอร์หน่วย (Unit Vectors)}
+
+\begin{definebox}[เวกเตอร์หน่วย]
+\textbf{เวกเตอร์หน่วย} คือเวกเตอร์ที่ไม่มีหน่วยและมีขนาดเท่ากับ 1 พอดี
+ใช้บอกทิศทางเท่านั้น
+
+สัญลักษณ์มาตรฐาน: $\ihat$, $\jhat$, $\khat$
+ชี้ในทิศ $+x$, $+y$, $+z$ ตามลำดับ โดย $|\ihat| = |\jhat| = |\khat| = 1$
+\end{definebox}
+
+ด้วยเวกเตอร์หน่วย เราเขียนเวกเตอร์ $\vec{A}$ ในระนาบ $xy$ ได้ว่า:
+
+\begin{definebox}[รูปแบบเวกเตอร์หน่วย (Unit-Vector Notation)]
+\begin{align}
+  \vec{A} &= A_x\,\ihat + A_y\,\jhat \\[4pt]
+  \vec{r}  &= x\,\ihat + y\,\jhat \quad \text{(เวกเตอร์ตำแหน่ง)}
+\end{align}
+\end{definebox}
+
+\subsection*{การบวกเวกเตอร์โดยใช้องค์ประกอบ}
+
+ถ้า $\vec{A} = A_x\,\ihat + A_y\,\jhat$ และ $\vec{B} = B_x\,\ihat + B_y\,\jhat$
+แล้วเวกเตอร์ผลลัพธ์ $\vec{R} = \vec{A} + \vec{B}$ คือ:
+
+\begin{definebox}[การบวกเวกเตอร์ด้วยองค์ประกอบ]
+\begin{align}
+  \vec{R} &= (A_x+B_x)\,\ihat + (A_y+B_y)\,\jhat \\[4pt]
+  R_x &= A_x + B_x \qquad R_y = A_y + B_y
+\end{align}
+\begin{align}
+  R &= \sqrt{R_x^2 + R_y^2} \\[4pt]
+  \theta &= \tan^{-1}\!\left(\frac{R_y}{R_x}\right)
+\end{align}
+\end{definebox}
+
+\subsection*{เวกเตอร์สามมิติ}
+
+สำหรับเวกเตอร์ในสามมิติ เพิ่มองค์ประกอบในแนวแกน $z$:
+
+\begin{definebox}[เวกเตอร์สามมิติ]
+\begin{align}
+  \vec{A} &= A_x\,\ihat + A_y\,\jhat + A_z\,\khat \\
+  \vec{B} &= B_x\,\ihat + B_y\,\jhat + B_z\,\khat
+\end{align}
+ผลบวก:
+\begin{equation}
+  \vec{R} = (A_x+B_x)\,\ihat + (A_y+B_y)\,\jhat + (A_z+B_z)\,\khat
+\end{equation}
+ขนาด: $R = \sqrt{R_x^2+R_y^2+R_z^2}$
+\end{definebox}
+
+\begin{keybox}
+\textbf{ขั้นตอนการบวกเวกเตอร์ด้วยองค์ประกอบ:}
+\begin{enumerate}[leftmargin=1.6em, itemsep=0pt]
+  \item วาดรูปและกำหนดระบบพิกัด
+  \item แยกแต่ละเวกเตอร์เป็นองค์ประกอบ $x$ และ $y$
+  \item รวมองค์ประกอบทุกเวกเตอร์ตามแกน: $R_x = \sum A_{ix}$, $R_y = \sum A_{iy}$
+  \item คำนวณขนาดและทิศทางของ $\vec{R}$ จาก $R_x$ และ $R_y$
+\end{enumerate}
+\end{keybox}
+
+% ────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[3.3 — ผลรวมสองเวกเตอร์]
+กำหนดเวกเตอร์การกระจัดสองตัว:
+$\vec{A} = (2.0\,\ihat + 2.0\,\jhat)\ \text{m}$ และ
+$\vec{B} = (2.0\,\ihat - 4.0\,\jhat)\ \text{m}$
+จงหาเวกเตอร์ผลรวม $\vec{R} = \vec{A} + \vec{B}$ พร้อมทั้งขนาดและทิศทาง
+
+\begin{solutionbox}
+รวมองค์ประกอบตามแกน:
+\[
+  \vec{R} = (2.0+2.0)\,\ihat\ \text{m} + (2.0-4.0)\,\jhat\ \text{m}
+          = (4.0\,\ihat - 2.0\,\jhat)\ \text{m}
+\]
+ดังนั้น $R_x = 4.0$ m และ $R_y = -2.0$ m
+
+ขนาด:
+\[
+  R = \sqrt{R_x^2+R_y^2} = \sqrt{(4.0)^2+(-2.0)^2} = \sqrt{20} \approx \boxed{4.5\ \text{m}}
+\]
+ทิศทาง:
+\[
+  \theta = \tan^{-1}\!\left(\frac{-2.0}{4.0}\right) = \tan^{-1}(-0.50) \approx -27°
+\]
+เนื่องจาก $R_x > 0$ และ $R_y < 0$ เวกเตอร์อยู่ในควอดแรนต์ที่ 4
+ดังนั้น $\theta = -27°$ หรือ $333°$ จากแกน $+x$
+\end{solutionbox}
+\end{examplebox}
+
+% ────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[3.4 — การกระจัดรวมสามมิติ]
+อนุภาคเคลื่อนที่สามขั้นตอนต่อเนื่อง:
+\begin{align*}
+  \Delta\vec{r}_1 &= (15\,\ihat + 30\,\jhat + 12\,\khat)\ \text{cm} \\
+  \Delta\vec{r}_2 &= (23\,\ihat - 14\,\jhat - 5.0\,\khat)\ \text{cm} \\
+  \Delta\vec{r}_3 &= (-13\,\ihat + 15\,\jhat)\ \text{cm}
+\end{align*}
+จงหาการกระจัดรวมในรูปแบบเวกเตอร์หน่วยและหาขนาด
+
+\begin{solutionbox}
+รวมองค์ประกอบทีละแกน:
+\begin{align*}
+  R_x &= 15 + 23 + (-13) = 25\ \text{cm} \\
+  R_y &= 30 + (-14) + 15 = 31\ \text{cm} \\
+  R_z &= 12 + (-5.0) + 0 = 7.0\ \text{cm}
+\end{align*}
+ดังนั้น:
+\[
+  \Delta\vec{r} = (25\,\ihat + 31\,\jhat + 7.0\,\khat)\ \text{cm}
+\]
+ขนาด:
+\[
+  R = \sqrt{(25)^2+(31)^2+(7.0)^2} = \sqrt{625+961+49} = \sqrt{1635} \approx \boxed{40\ \text{cm}}
+\]
+\end{solutionbox}
+\end{examplebox}
+
+% ────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[3.5 — นักเดินป่า]
+นักเดินป่าออกเดินทางจากรถ (จุดกำเนิด) ในวันแรกเดินทาง 25.0 km
+ไปทางทิศตะวันออกเฉียงใต้ ($45.0°$ ใต้แกน $+x$) จนถึงที่ตั้งแคมป์
+ในวันที่สองเดินทาง 40.0 km ในทิศ $60.0°$ เหนือของทิศตะวันออก
+จนพบหอสังเกตการณ์ดังรูป
+
+\vspace{0.3cm}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \draw[axis] (-0.4,0) -- (4.6,0)
+    node[right, black, font=\small] {$x$ (E)};
+  \draw[axis] (0,-2.4) -- (0,2.5)
+    node[above, black, font=\small] {$y$ (N)};
+  \draw[veca] (0,0) -- (1.77,-1.77)
+    node[below right, font=\small] {$\vec{A}$};
+  \draw[vecb] (1.77,-1.77) -- (3.77,1.69)
+    node[above right, font=\small] {$\vec{B}$};
+  \draw[vecr] (0,0) -- (3.77,1.69)
+    node[above, font=\small] {$\vec{R}$};
+  \draw[vecA, thick] (0.55,0) arc (0:-45:0.55)
+    node[right, font=\scriptsize, pos=0.55] {$45°$};
+  \draw[vecB, thick] (2.37,-1.77) arc (0:60:0.6)
+    node[right, font=\scriptsize, pos=0.6] {$60°$};
+  \node[below left, font=\scriptsize] at (0,0) {รถ};
+  \node[below right, font=\scriptsize] at (1.77,-1.77) {แคมป์};
+  \node[above right, font=\scriptsize] at (3.77,1.69) {หอสังเกต};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+\textbf{(ก) หาองค์ประกอบของ $\vec{A}$} ($A = 25.0$ km, $\theta_A = -45.0°$):
+\[
+  A_x = 25.0\cos(-45°) = 25.0(0.707) = 17.7\ \text{km}
+\]
+\[
+  A_y = 25.0\sin(-45°) = 25.0(-0.707) = -17.7\ \text{km}
+\]
+
+\textbf{หาองค์ประกอบของ $\vec{B}$} ($B = 40.0$ km, $\theta_B = 60.0°$):
+\[
+  B_x = 40.0\cos 60° = 40.0(0.500) = 20.0\ \text{km}
+\]
+\[
+  B_y = 40.0\sin 60° = 40.0(0.866) = 34.6\ \text{km}
+\]
+
+\textbf{(ข) หาการกระจัดรวม $\vec{R}$:}
+\[
+  R_x = A_x + B_x = 17.7 + 20.0 = 37.7\ \text{km}
+\]
+\[
+  R_y = A_y + B_y = -17.7 + 34.6 = 17.0\ \text{km}
+\]
+\[
+  \boxed{\vec{R} = (37.7\,\ihat + 17.0\,\jhat)\ \text{km}}
+\]
+ขนาด: $R = \sqrt{(37.7)^2+(17.0)^2} \approx 41.3$ km
+
+ทิศทาง: $\theta = \tan^{-1}(17.0/37.7) \approx 24.3°$ เหนือของทิศตะวันออก
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  ส่วนที่ 2 — แบบฝึกหัดในคลาส
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}\\[0.6em]
+  {\fontsize{18}{24}\selectfont\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\\[0.3em]
+  {\normalsize\color{gray} In-Class Exercises}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}
+\end{center}
+\vspace{0.4cm}
+
+\vspace{0.5cm}
+
+\begin{exercisebox}[E3.1 — พิกัด Cartesian และเชิงขั้ว]
+จุดสองจุดมีพิกัด Cartesian ดังนี้: จุด A ที่ $(x, y) = (4.00,\ {-3.00})$ m และจุด B ที่ $(x, y) = (-2.00,\ 5.00)$ m
+
+\textbf{(ก)} หาพิกัดเชิงขั้ว $(r, \theta)$ ของแต่ละจุด
+
+\textbf{(ข)} หาระยะทางตรงจากจุด A ถึงจุด B
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E3.2 — บวกเวกเตอร์ด้วยองค์ประกอบ]
+เวกเตอร์ $\vec{A}$ มีขนาด 6.00 m ทำมุม $30.0°$ กับแกน $+x$ และเวกเตอร์ $\vec{B}$ มีขนาด 8.00 m ทำมุม $120°$ กับแกน $+x$
+
+\textbf{(ก)} หาองค์ประกอบ $A_x,\ A_y,\ B_x,\ B_y$
+
+\textbf{(ข)} หา $\vec{R} = \vec{A} + \vec{B}$ ในรูป $R_x\ihat + R_y\jhat$
+
+\textbf{(ค)} หาขนาดและทิศทางของ $\vec{R}$
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E3.3 — บวกและลบด้วยหน่วยเวกเตอร์]
+กำหนด $\vec{A} = (4.00\ihat - 3.00\jhat)$ m และ $\vec{B} = (-2.00\ihat + 5.00\jhat)$ m
+
+\textbf{(ก)} หา $\vec{A} + \vec{B}$
+
+\textbf{(ข)} หา $\vec{A} - \vec{B}$
+
+\textbf{(ค)} หาขนาดของ $\vec{A}$ และ $\vec{A} + \vec{B}$
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E3.4 — องค์ประกอบของเวกเตอร์]
+เวกเตอร์มีขนาด 12.0 m ทำมุม $53.0°$ กับแกน $+x$
+
+\textbf{(ก)} หาองค์ประกอบ $A_x$ และ $A_y$
+
+\textbf{(ข)} เขียนในรูปหน่วยเวกเตอร์ $A_x\ihat + A_y\jhat$
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E3.5 — การกระจัดรวม]
+สุนัขวิ่ง 8.00 m ไปทางทิศเหนือ แล้ว 6.00 m ไปทางทิศตะวันออก
+
+\textbf{(ก)} หาขนาดของการกระจัดรวม
+
+\textbf{(ข)} หาทิศทางของการกระจัดรวม (มุมจากทิศเหนือไปทางตะวันออก)
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E3.6 — เวกเตอร์ 3 มิติ]
+กำหนด $\vec{A} = (2.00\ihat + 3.00\jhat - 1.00\khat)$ m และ $\vec{B} = (-1.00\ihat + 2.00\jhat + 4.00\khat)$ m
+
+\textbf{(ก)} หา $3\vec{A} - 2\vec{B}$
+
+\textbf{(ข)} หาขนาดของ $3\vec{A} - 2\vec{B}$
+\end{exercisebox}
+\scratch
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  ส่วนที่ 3 — โจทย์บ้าน
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}\\[0.6em]
+  {\fontsize{18}{24}\selectfont\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\\[0.3em]
+  {\normalsize\color{gray} Homework Problems}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}
+\end{center}
+\vspace{0.4cm}
+
+\vspace{0.5cm}
+
+\begin{problembox}[P3.1 — พิกัดเชิงขั้วสู่ Cartesian]
+จุด P มีพิกัดเชิงขั้ว $r = 5.50$ m และ $\theta = 240°$ จงหาพิกัด Cartesian $(x, y)$ ของจุดนี้
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P3.2 — บวกสามเวกเตอร์]
+เวกเตอร์สามตัวมีขนาดและทิศดังนี้: $A = 10.0$ m ที่ $0°$, $B = 8.00$ m ที่ $90°$ และ $C = 6.00$ m ที่ $210°$ จงหาเวกเตอร์ผลลัพธ์ $\vec{R} = \vec{A} + \vec{B} + \vec{C}$ (ขนาดและทิศทาง)
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P3.3 — ขนาดของเวกเตอร์]
+กำหนด $\vec{A} = (3.00\ihat + 4.00\jhat)$ m และ $\vec{B} = (5.00\ihat - 2.00\jhat)$ m จงหา
+
+\textbf{(ก)} $|\vec{A}|$\quad \textbf{(ข)} $|\vec{B}|$\quad \textbf{(ค)} $|\vec{A} + \vec{B}|$\quad \textbf{(ง)} $|\vec{A} - \vec{B}|$
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P3.4 — การกระจัดหลายช่วง]
+นักท่องเที่ยวเดิน 3.00 km ทิศเหนือ จากนั้น 4.00 km ทิศตะวันออก แล้ว 1.50 km ทิศใต้ จงหาขนาดและทิศทางของการกระจัดรวมทั้งหมด
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P3.5 — แรงเวกเตอร์ 3 มิติ]
+แรงสองแรง: $\vec{F_1} = (6.00\ihat - 3.00\jhat + 1.00\khat)$ N และ $\vec{F_2} = (-4.00\ihat + 7.00\jhat + 2.00\khat)$ N
+
+\textbf{(ก)} หาแรงรวม $\vec{F_1} + \vec{F_2}$ ในรูปหน่วยเวกเตอร์
+
+\textbf{(ข)} หาขนาดของแรงรวม
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P3.6 — เวกเตอร์หน่วย]
+กำหนด $\vec{A} = (6.00\ihat - 8.00\jhat)$ m
+
+\textbf{(ก)} หาขนาด $|\vec{A}|$
+
+\textbf{(ข)} หาเวกเตอร์หน่วย $\hat{A}$ ในทิศของ $\vec{A}$
+
+\textbf{(ค)} หาเวกเตอร์ขนาด 9.00 m ที่มีทิศเดียวกับ $\vec{A}$
+\end{problembox}
+\scratch[8]
+
+\vspace{0.7cm}
+
+\begin{center}
+  \textcolor{primaryblue}{\rule{0.5\linewidth}{0.8pt}}\\[0.4em]
+  {\small\bfseries\color{primaryblue} เฉลยตัวเลข (Numerical Answers)}\\[0.4em]
+  \textcolor{primaryblue}{\rule{0.5\linewidth}{0.8pt}}
+\end{center}
+
+\vspace{0.4cm}
+
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}p{1.3cm}p{4.5cm}p{9cm}@{}}
+  \toprule
+  \textbf{โจทย์} & \textbf{หัวข้อ} & \textbf{คำตอบ} \\
+  \midrule
+  P3.1 & พิกัด Cartesian & $x = -2.75$ m,\quad $y = -4.76$ m \\
+  P3.2 & บวกสามเวกเตอร์ & $R = 6.93$ m ที่ $46.2°$ จากแกน $+x$ \\
+  P3.3 & ขนาดเวกเตอร์ & (ก) 5.00 m;\quad (ข) 5.39 m;\quad (ค) 8.25 m;\quad (ง) 6.32 m \\
+  P3.4 & การกระจัด & $R = 4.27$ km ที่ $20.6°$ เหนือของทิศตะวันออก \\
+  P3.5 & แรง 3D & (ก) $(2.00\ihat + 4.00\jhat + 3.00\khat)$ N;\quad (ข) 5.39 N \\
+  P3.6 & เวกเตอร์หน่วย & (ก) 10.0 m;\quad (ข) $(0.600\ihat - 0.800\jhat)$;\quad (ค) $(5.40\ihat - 7.20\jhat)$ m \\
+  \bottomrule
+\end{tabular}
+
+\end{document}

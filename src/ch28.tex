@@ -1,0 +1,366 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 28 — วงจรกระแสตรง}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{28.\arabic{equation}}
+\renewcommand{\thesection}{28.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 28}\\[0.5em]
+  {\fontsize{16}{22}\selectfont\bfseries วงจรกระแสตรง}\\[0.3em]
+  {\fontsize{12}{17}\selectfont\color{gray} Direct Current Circuits}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{28.1} & แรงเคลื่อนไฟฟ้าและความต้านทานภายใน \\[4pt]
+      \textbf{28.2} & การต่อตัวต้านทานอนุกรมและขนาน \\[4pt]
+      \textbf{28.3} & กฎของเคอร์ชอฟฟ์ \\[4pt]
+      \textbf{28.4} & วงจร RC \\[4pt]
+      \textbf{28.5} & เครื่องมือวัดในวงจร \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+วงจรกระแสตรง (DC circuit) เป็นพื้นฐานของอุปกรณ์ไฟฟ้าทุกชนิด
+กฎของเคอร์ชอฟฟ์เป็นเครื่องมือวิเคราะห์วงจรซับซ้อน และวงจร RC อธิบายการชาร์จ/คายประจุตัวเก็บประจุ
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{แรงเคลื่อนไฟฟ้าและความต้านทานภายใน}
+
+\begin{definebox}[แรงเคลื่อนไฟฟ้า (EMF) และความต้านทานภายใน]
+\textbf{แรงเคลื่อนไฟฟ้า} $\varepsilon$ (EMF): แรงดันที่แหล่งจ่ายสร้างได้เมื่อไม่มีกระแส (วงจรเปิด)
+
+แบตเตอรี่จริงมีความต้านทานภายใน $r$:
+\[ \Delta V_{terminal} = \varepsilon - Ir \quad \text{(ขณะจ่ายกระแส)} \]
+\[ \Delta V_{terminal} = \varepsilon + Ir \quad \text{(ขณะรับการชาร์จ)} \]
+
+กระแสในวงจรปิด (ตัวต้านทานภายนอก $R$):
+\[ I = \frac{\varepsilon}{R + r} \]
+
+กำลังทั้งหมด: $P_{total} = \varepsilon I = I^2(R+r)$; กำลังที่ $R$: $P_R = I^2 R$
+\end{definebox}
+
+\begin{examplebox}[28.1 — วงจรแบตเตอรี่กับโหลด]
+แบตเตอรี่ $\varepsilon = 12.0$ V, $r = 0.500\ \Omega$ ต่อกับ $R = 5.50\ \Omega$
+จงหา (a) $I$ (b) $\Delta V_{terminal}$ (c) กำลังที่ $R$ และที่ $r$
+
+\begin{solutionbox}
+(a) $I = \varepsilon/(R+r) = 12.0/(5.50+0.500) = \mathbf{2.00\ \text{A}}$
+
+(b) $\Delta V_{terminal} = \varepsilon - Ir = 12.0 - (2.00)(0.500) = \mathbf{11.0\ \text{V}}$
+
+(c) $P_R = I^2 R = (2.00)^2(5.50) = \mathbf{22.0\ \text{W}}$
+
+$P_r = I^2 r = (2.00)^2(0.500) = \mathbf{2.00\ \text{W}}$ (สูญเสียในแบตเตอรี่)
+\end{solutionbox}
+\end{examplebox}
+
+\section{การต่อตัวต้านทานอนุกรมและขนาน}
+
+\begin{definebox}[การต่อตัวต้านทาน]
+\textbf{อนุกรม} (series): $I$ เท่ากัน
+\[ R_{eq} = R_1 + R_2 + \cdots + R_n \]
+
+\textbf{ขนาน} (parallel): $\Delta V$ เท่ากัน
+\[ \frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots + \frac{1}{R_n} \]
+
+สองตัวขนาน: $R_{eq} = \dfrac{R_1 R_2}{R_1 + R_2}$
+
+\textbf{ตัวแบ่งแรงดัน} (voltage divider) อนุกรม:
+$\Delta V_1 = \varepsilon\,\dfrac{R_1}{R_1+R_2}$
+\end{definebox}
+
+\begin{examplebox}[28.2 — วงจรตัวต้านทานผสม]
+$R_1 = 4.00\ \Omega$ อนุกรมกับ ($R_2 = 6.00\ \Omega$ ขนานกับ $R_3 = 12.0\ \Omega$)
+ต่อกับแบตเตอรี่ $\varepsilon = 18.0$ V (ไม่มีความต้านทานภายใน)
+จงหา $R_{eq}$, $I$ รวม, และ $I$ ผ่าน $R_2$, $R_3$
+
+\begin{solutionbox}
+$R_{23} = R_2 R_3/(R_2+R_3) = (6.00)(12.0)/(6.00+12.0) = 4.00\ \Omega$
+
+$R_{eq} = R_1 + R_{23} = 4.00 + 4.00 = \mathbf{8.00\ \Omega}$
+
+$I_{total} = \varepsilon/R_{eq} = 18.0/8.00 = \mathbf{2.25\ \text{A}}$
+
+$\Delta V_{23} = I_{total}\cdot R_{23} = 2.25\times4.00 = 9.00$ V
+
+$I_2 = \Delta V_{23}/R_2 = 9.00/6.00 = \mathbf{1.50\ \text{A}}$; $I_3 = 9.00/12.0 = \mathbf{0.750\ \text{A}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{กฎของเคอร์ชอฟฟ์}
+
+\begin{definebox}[กฎของเคอร์ชอฟฟ์ (Kirchhoff's Rules)]
+\textbf{กฎจุดต่อ (KCL — Junction Rule):}
+$\sum I_{in} = \sum I_{out}$ (ประจุอนุรักษ์)
+
+\textbf{กฎวง (KVL — Loop Rule):}
+$\sum \Delta V = 0$ รอบวงปิดใด ๆ (พลังงานอนุรักษ์)
+
+\textbf{แบบแผนเครื่องหมาย:}
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ผ่านตัวต้านทานตามทิศกระแสสมมติ: $-IR$
+  \item ผ่าน EMF จาก $-$ ไป $+$: $+\varepsilon$; จาก $+$ ไป $-$: $-\varepsilon$
+\end{itemize}
+\end{definebox}
+
+\begin{examplebox}[28.3 — วงจรสองลูปสองแบตเตอรี่]
+วงจรมีแบตเตอรี่ $\varepsilon_1 = 12.0$ V ($r_1 = 0$), $\varepsilon_2 = 6.00$ V ($r_2 = 0$)
+และตัวต้านทาน $R_1 = 4.00\ \Omega$, $R_2 = 6.00\ \Omega$, $R_3 = 2.00\ \Omega$
+วง 1: $\varepsilon_1 - \varepsilon_2 - R_1 I_1 - R_3 I_3 = 0$
+วง 2: $\varepsilon_2 - R_2 I_2 + R_3 I_3 = 0$; จุดต่อ: $I_1 = I_2 + I_3$
+
+\begin{solutionbox}
+แทนจุดต่อ $I_3 = I_1 - I_2$ ลงในสมการวง:
+
+วง 1: $12.0 - 6.00 - 4I_1 - 2(I_1 - I_2) = 0 \Rightarrow 6I_1 - 2I_2 = 6.00$ \quad (i)
+
+วง 2: $6.00 - 6I_2 + 2(I_1 - I_2) = 0 \Rightarrow -2I_1 + 8I_2 = 6.00$ \quad (ii)
+
+จาก (i): $I_1 = (6+2I_2)/6$; แทนใน (ii): $-2(6+2I_2)/6 + 8I_2 = 6$
+
+$-2 - 2I_2/3 + 8I_2 = 6 \Rightarrow (22/3)I_2 = 8 \Rightarrow I_2 = \mathbf{1.09\ \text{A}}$
+
+$I_1 = \mathbf{1.36\ \text{A}}$; $I_3 = I_1 - I_2 = \mathbf{0.273\ \text{A}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{วงจร RC}
+
+\begin{definebox}[การชาร์จและคายประจุตัวเก็บประจุ]
+\textbf{การชาร์จ} (ผ่าน $R$, เริ่มจาก $Q = 0$):
+\[ q(t) = C\varepsilon\left(1 - e^{-t/RC}\right) \]
+\[ I(t) = \frac{\varepsilon}{R}e^{-t/RC} \]
+
+\textbf{การคายประจุ} (เริ่มจาก $Q_0 = C\varepsilon$):
+\[ q(t) = Q_0\,e^{-t/RC} \]
+\[ I(t) = \frac{Q_0}{RC}e^{-t/RC} \]
+
+\textbf{ค่าคงที่เวลา} (time constant): $\tau = RC$
+
+ที่ $t = \tau$: $q = 0.632\,C\varepsilon$ (ชาร์จ) หรือ $q = 0.368\,Q_0$ (คาย)
+\end{definebox}
+
+\begin{examplebox}[28.4 — วงจร RC: การชาร์จ]
+วงจร RC: $R = 10.0\ \text{k}\Omega$, $C = 100\ \mu$F, $\varepsilon = 20.0$ V
+จงหา (a) $\tau$ (b) $q$ และ $I$ ที่ $t = \tau$ (c) $q$ และ $I$ ที่ $t = 3\tau$
+
+\begin{solutionbox}
+(a) $\tau = RC = (10.0\times10^3)(100\times10^{-6}) = \mathbf{1.00\ \text{s}}$
+
+ประจุสูงสุด: $Q_{max} = C\varepsilon = (100\times10^{-6})(20.0) = 2.00\times10^{-3}$ C = 2.00 mC
+
+(b) ที่ $t = \tau$:
+
+$q = Q_{max}(1-e^{-1}) = 2.00\times10^{-3}(0.632) = \mathbf{1.26\ \text{mC}}$
+
+$I = (\varepsilon/R)e^{-1} = (20.0/10^4)(0.368) = \mathbf{7.36\times10^{-4}\ \text{A} = 0.736\ \text{mA}}$
+
+(c) ที่ $t = 3\tau$:
+
+$q = Q_{max}(1-e^{-3}) = 2.00\times10^{-3}(0.950) = \mathbf{1.90\ \text{mC}}$
+
+$I = (\varepsilon/R)e^{-3} = 2.00\times10^{-3}(0.0498) = \mathbf{9.95\times10^{-5}\ \text{A}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{เครื่องมือวัดในวงจร}
+
+\begin{definebox}[แอมมิเตอร์ โวลต์มิเตอร์ และสะพานวีตสโตน]
+\textbf{แอมมิเตอร์} (ammeter): วัดกระแส, ต่ออนุกรม, ต้องมี $R_{int}$ น้อยที่สุด
+
+\textbf{โวลต์มิเตอร์} (voltmeter): วัดแรงดัน, ต่อขนาน, ต้องมี $R_{int}$ มากที่สุด
+
+\textbf{สะพานวีตสโตน} (Wheatstone bridge): หา $R_x$ ที่ไม่ทราบค่า
+
+เงื่อนไขสมดุล (กระแสผ่านกัลวาโนมิเตอร์ = 0):
+\[ \frac{R_1}{R_2} = \frac{R_3}{R_x} \quad \Rightarrow \quad R_x = \frac{R_3 R_2}{R_1} \]
+\end{definebox}
+
+\begin{examplebox}[28.5 — สะพานวีตสโตน]
+สะพานวีตสโตน: $R_1 = 100\ \Omega$, $R_2 = 200\ \Omega$, $R_3 = 150\ \Omega$
+กัลวาโนมิเตอร์ไม่มีกระแสเมื่อปรับ $R_3 = 150\ \Omega$
+จงหา $R_x$
+
+\begin{solutionbox}
+เงื่อนไขสมดุล:
+
+$R_x = R_3\cdot\dfrac{R_2}{R_1} = 150\cdot\dfrac{200}{100} = \mathbf{300\ \Omega}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[วงจร DC]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item กฎ KVL: กำหนดทิศกระแสก่อน — ถ้าคำตอบลบแสดงว่าทิศจริงตรงข้าม
+  \item วงจร RC: ที่ $t \to \infty$ ตัวเก็บประจุประพฤติเหมือนวงจรเปิด ($I = 0$); ที่ $t = 0$ เหมือนลวดสั้น
+  \item ความต้านทานภายในทำให้ $\Delta V_{terminal} < \varepsilon$ เสมอ (ขณะจ่ายไฟ)
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E28.1]
+แบตเตอรี่ $\varepsilon = 9.00$ V, $r = 0.800\ \Omega$ ต่อกับ $R = 8.20\ \Omega$
+จงหา (a) $I$ (b) $\Delta V_{terminal}$ (c) $P$ ที่ $R$ และที่ $r$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E28.2]
+$R_1 = 2.00\ \Omega$, $R_2 = 4.00\ \Omega$, $R_3 = 6.00\ \Omega$ ต่อขนานกันทั้งสาม
+ต่อกับ $\varepsilon = 12.0$ V
+จงหา $R_{eq}$, $I_{total}$ และ $I$ ผ่านแต่ละตัว
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E28.3]
+วงจรมีแบตเตอรี่ $\varepsilon_1 = 6.00$ V และ $\varepsilon_2 = 10.0$ V (หันขั้วเดียวกัน)
+ต่ออนุกรมกับ $R_1 = 2.00\ \Omega$, $R_2 = 3.00\ \Omega$
+ใช้กฎ KVL หากระแสในวงจร
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E28.4]
+วงจร RC: $R = 2.00\ \text{M}\Omega$, $C = 5.00\ \mu$F
+จงหา (a) $\tau$ (b) ถ้าชาร์จจาก $\varepsilon = 10.0$ V หา $q$ ที่ $t = 10.0$ s
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E28.5]
+ตัวเก็บประจุ $C = 200\ \mu$F ชาร์จจนเต็มที่ $\Delta V = 50.0$ V แล้วต่อกับ $R = 500\ \Omega$
+จงหา (a) $\tau$ (b) $q$ ที่ $t = 0.100$ s (c) $I$ เริ่มต้น
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E28.6]
+สะพานวีตสโตน: $R_1 = 500\ \Omega$, $R_2 = 1000\ \Omega$, $R_x$ ไม่ทราบค่า
+เมื่อสมดุล $R_3 = 750\ \Omega$ จงหา $R_x$
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P28.1]
+แบตเตอรี่สองก้อนต่อขนาน: ก้อนที่ 1 $\varepsilon_1 = 12.0$ V, $r_1 = 1.00\ \Omega$;
+ก้อนที่ 2 $\varepsilon_2 = 12.0$ V, $r_2 = 2.00\ \Omega$; โหลด $R = 10.0\ \Omega$
+(a) ใช้กฎ KCL/KVL หากระแสจากแต่ละแบตเตอรี่และกระแสผ่านโหลด
+(b) กำลังที่ $R$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P28.2]
+วงจร: $\varepsilon = 15.0$ V, $r = 0$; $R_1 = 3.00\ \Omega$ อนุกรมกับ ($R_2 = 6.00\ \Omega$
+ขนานกับ [$R_3 = 4.00\ \Omega$ อนุกรมกับ $R_4 = 8.00\ \Omega$])
+จงหา (a) $R_{eq}$ (b) $I$ รวม (c) $\Delta V$ ตกคร่อม $R_1$ และ $R_{234}$ (d) $I$ ผ่าน $R_3$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P28.3]
+วงจรสองลูป: ลูป 1 มี $\varepsilon_1 = 10.0$ V, $R_1 = 5.00\ \Omega$;
+ลูป 2 มี $\varepsilon_2 = 4.00$ V, $R_2 = 3.00\ \Omega$; $R_3 = 4.00\ \Omega$ ร่วมกัน
+สร้างสมการ KVL/KCL และแก้หา $I_1$, $I_2$, $I_3$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P28.4]
+วงจร RC: $C = 50.0\ \mu$F, $R = 40.0\ \text{k}\Omega$, $\varepsilon = 100$ V
+เริ่มต้น $q(0) = 0$
+(a) หา $\tau$, $Q_{max}$, $I(0)$
+(b) หาเวลาที่ $q = 0.900\,Q_{max}$
+(c) หาพลังงานที่ $C$ สะสมได้สูงสุดและพลังงานที่ $R$ สูญเสียรวม
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P28.5]
+แบตเตอรี่ถูกชาร์จโดยใช้แรงดัน $\varepsilon_{charger} = 14.0$ V ต่อแบตเตอรี่ $\varepsilon_{bat} = 12.0$ V, $r = 0.200\ \Omega$
+ต่ออนุกรมกับ $R_{ext} = 1.80\ \Omega$
+(a) หากระแสชาร์จ (b) $\Delta V_{terminal}$ ของแบตเตอรี่ (c) กำลังป้อนสู่แบตเตอรี่และสูญเสียใน $r$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P28.6]
+วงจร RC คายประจุ: $C = 100\ \mu$F, $R = 1000\ \Omega$, $Q_0 = 5.00\times10^{-3}$ C
+(a) หา $\tau$ (b) เวลาที่พลังงานในตัวเก็บประจุเหลือครึ่งหนึ่ง
+(c) กำลังที่ $R$ ณ เวลา $t = \tau$ (d) ตรวจสอบว่าพลังงานทั้งหมดที่ $R$ สูญเสียเท่ากับ $Q_0^2/(2C)$
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P28.1: KVL ลูป 1: $\varepsilon_1 - I_1 r_1 - (I_1+I_2)R = 0$; ลูป 2: $\varepsilon_2 - I_2 r_2 - (I_1+I_2)R = 0$; $I_1 = 1.09$ A; $I_2 = 0.909$ A; $I_R = 2.00$ A; $P_R = 40.0$ W \\
+P28.2: $R_{34} = 12.0\ \Omega$; $R_{234} = 6\times12/(6+12) = 4.00\ \Omega$; $R_{eq} = 7.00\ \Omega$; $I = 2.14$ A; $\Delta V_1 = 6.43$ V; $\Delta V_{234} = 8.57$ V; $I_3 = 8.57/12 = 0.714$ A \\
+P28.3: $I_3 = I_1 - I_2$; วง 1: $10 - 5I_1 - 4I_3 = 0$; วง 2: $-4 - 3I_2 + 4I_3 = 0$; แก้ได้ $I_1 = 1.07$ A; $I_2 = -0.121$ A; $I_3 = 1.19$ A \\
+P28.4: (a) $\tau = 2.00$ s; $Q_{max} = 5.00\times10^{-3}$ C; $I_0 = 2.50\times10^{-3}$ A (b) $t = -\tau\ln(0.100) = 4.61$ s (c) $U_C = 0.250$ J; $U_R = 0.250$ J (รวมกันเท่ากับ $\frac{1}{2}C\varepsilon^2 = 0.250$ J) \\
+P28.5: (a) $I = (\varepsilon_{charger}-\varepsilon_{bat})/(r+R_{ext}) = 2.00/2.00 = 1.00$ A (b) $\Delta V_{bat} = \varepsilon_{bat}+Ir = 12.2$ V (c) $P_{bat} = \varepsilon_{bat}I = 12.0$ W; $P_r = I^2 r = 0.200$ W \\
+P28.6: (a) $\tau = RC = 0.100$ s (b) $U = q^2/(2C) = Q_0^2 e^{-2t}/(2C)$; ครึ่งหนึ่งเมื่อ $e^{-2t} = 0.5$; $t = \tau\ln 2/2 = 0.0347$ s (c) $P = I^2R = (Q_0/RC)^2 e^{-2}R = 0.677$ W (d) $\int_0^\infty P\,dt = Q_0^2/(2C) = 0.125$ J ✓
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,694 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[pages=all]{background}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multicol}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 1 — ฟิสิกส์และการวัด}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt,
+  boxrule=0.4pt
+}
+
+% ── Line breaking flexibility ────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Equation numbering ───────────────────────────────────────────────────────
+\renewcommand{\theequation}{1.\arabic{equation}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4,
+  angle=45,
+  opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 1}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries ฟิสิกส์และการวัด}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Physics and Measurement}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightblue, colframe=primaryblue,
+    width=0.72\linewidth,
+    boxrule=0.7pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{1.1} & มาตรฐานหน่วยความยาว มวล และเวลา \\[4pt]
+      \textbf{1.2} & สสารและการสร้างแบบจำลอง \\[4pt]
+      \textbf{1.3} & การวิเคราะห์มิติ \\[4pt]
+      \textbf{1.4} & การแปลงหน่วย \\[4pt]
+      \textbf{1.5} & การประมาณค่าและอันดับขนาด \\[4pt]
+      \textbf{1.6} & เลขนัยสำคัญ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primaryblue!10, colframe=primaryblue,
+  title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue,
+  top=6pt, bottom=6pt
+]
+ฟิสิกส์เป็นวิทยาศาสตร์ที่ตั้งอยู่บนการสังเกตเชิงทดลองและการวัดเชิงปริมาณ
+เป้าหมายหลักคือค้นหากฎพื้นฐานที่อธิบายปรากฏการณ์ธรรมชาติ แล้วนำมาสร้างทฤษฎีทำนายผลการทดลองในอนาคต
+
+ก่อนจะเรียนฟิสิกส์เนื้อหา เราต้องมีเครื่องมือพื้นฐานก่อน ได้แก่ \textbf{หน่วยวัด}, \textbf{มิติ}, และ \textbf{ความแม่นยำ}
+ซึ่งเป็นเนื้อหาของบทนี้
+\end{tcolorbox}
+
+\vspace{0.4cm}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 1.1
+% ══════════════════════════════════════════════════════════════════════════════
+\section{มาตรฐานหน่วยความยาว มวล และเวลา}
+
+ในการวัดปริมาณทางฟิสิกส์ ต้องมี\textbf{มาตรฐาน} (Standard) สำหรับแต่ละปริมาณ
+มาตรฐานที่ดีต้องเข้าถึงได้ง่าย ผลการวัดสม่ำเสมอ และไม่เปลี่ยนแปลงตามเวลา
+
+ในปี ค.ศ. 1960 คณะกรรมการนานาชาติกำหนดระบบหน่วยที่เรียกว่า
+\textbf{SI} (Système International) โดยมีสามหน่วยพื้นฐานสำหรับกลศาสตร์:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+  \toprule
+  \textbf{ปริมาณพื้นฐาน} & \textbf{หน่วย SI} & \textbf{สัญลักษณ์} \\
+  \midrule
+  ความยาว (Length)  & เมตร (metre)     & m  \\
+  มวล (Mass)        & กิโลกรัม (kilogram) & kg \\
+  เวลา (Time)       & วินาที (second)  & s  \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{ความยาว (Length)}
+
+\begin{definebox}[นิยามเมตร (SI)]
+1 เมตร คือระยะทางที่แสงเดินทางในสุญญากาศในเวลา $\dfrac{1}{299\,792\,458}$ วินาที
+
+ดังนั้นความเร็วแสงในสุญญากาศมีค่าที่กำหนดไว้แน่นอน:
+\[
+  c = 299\,792\,458\ \text{m/s}
+\]
+\end{definebox}
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{มวล (Mass)}
+
+\begin{definebox}[นิยามกิโลกรัม (SI)]
+1 กิโลกรัม คือมวลของก้อนโลหะผสมแพลทินัม–อิริเดียม
+ที่เก็บรักษาไว้ที่สำนักงานชั่งตวงวัดระหว่างประเทศ (BIPM) ณ เมืองแซฟวร์ ประเทศฝรั่งเศส
+\end{definebox}
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{เวลา (Time)}
+
+\begin{definebox}[นิยามวินาที (SI)]
+1 วินาที คือ $9\,192\,631\,770$ เท่าของคาบการสั่นของรังสีจากอะตอมซีเซียม-133
+\end{definebox}
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{ตารางปริมาณสำคัญในธรรมชาติ}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lc}
+  \toprule
+  \textbf{ระยะทาง} & \textbf{ค่าประมาณ (m)} \\
+  \midrule
+  รัศมีโปรตอน              & $\sim 10^{-15}$ \\
+  เส้นผ่านศูนย์กลางอะตอมไฮโดรเจน & $\sim 10^{-10}$ \\
+  ความสูงของคนทั่วไป       & $\sim 2$        \\
+  รัศมีโลก                 & $6.37 \times 10^{6}$ \\
+  ระยะโลก–ดวงจันทร์        & $3.84 \times 10^{8}$ \\
+  ระยะโลก–ดวงอาทิตย์       & $1.50 \times 10^{11}$ \\
+  ระยะถึงดาวฤกษ์ใกล้สุด   & $4 \times 10^{16}$ \\
+  รัศมีกาแล็กซีทางช้างเผือก & $\sim 10^{21}$ \\
+  \bottomrule
+\end{tabular}
+\quad
+\begin{tabular}{lc}
+  \toprule
+  \textbf{มวล} & \textbf{ค่าประมาณ (kg)} \\
+  \midrule
+  อิเล็กตรอน        & $9.11 \times 10^{-31}$ \\
+  โปรตอน            & $1.67 \times 10^{-27}$ \\
+  ยุง               & $\sim 10^{-5}$  \\
+  คนทั่วไป          & $\sim 70$       \\
+  โลก               & $5.98 \times 10^{24}$ \\
+  ดวงอาทิตย์        & $1.99 \times 10^{30}$ \\
+  กาแล็กซีทางช้างเผือก & $\sim 10^{42}$ \\
+  จักรวาลที่มองเห็น & $\sim 10^{52}$  \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lc}
+  \toprule
+  \textbf{ช่วงเวลา} & \textbf{ค่าประมาณ (s)} \\
+  \midrule
+  แสงข้ามโปรตอน          & $\sim 10^{-24}$ \\
+  การชนของนิวเคลียส       & $\sim 10^{-22}$ \\
+  คาบของแสงที่มองเห็น     & $\sim 10^{-15}$ \\
+  คาบของคลื่นวิทยุ        & $\sim 10^{-6}$ \\
+  การเต้นของหัวใจ 1 ครั้ง  & $\sim 0.8$ \\
+  หนึ่งวัน                & $8.64 \times 10^{4}$ \\
+  หนึ่งปี                 & $3.16 \times 10^{7}$ \\
+  อายุโลก                 & $1.3 \times 10^{17}$ \\
+  อายุจักรวาล             & $4 \times 10^{17}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{prefix ของ SI}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{clc@{\hspace{2cm}}clc}
+  \toprule
+  \textbf{กำลัง} & \textbf{Prefix} & \textbf{สัญลักษณ์} &
+  \textbf{กำลัง} & \textbf{Prefix} & \textbf{สัญลักษณ์} \\
+  \midrule
+  $10^{-15}$ & femto & f  &  $10^{3}$  & kilo  & k \\
+  $10^{-12}$ & pico  & p  &  $10^{6}$  & mega  & M \\
+  $10^{-9}$  & nano  & n  &  $10^{9}$  & giga  & G \\
+  $10^{-6}$  & micro & $\mu$ & $10^{12}$ & tera & T \\
+  $10^{-3}$  & milli & m  &  $10^{15}$ & peta  & P \\
+  $10^{-2}$  & centi & c  &  $10^{18}$ & exa   & E \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{ตัวอย่างการใช้ prefix:}
+$1\ \text{nm} = 10^{-9}\ \text{m}$ (นาโนเมตร),\quad
+$1\ \text{km} = 10^{3}\ \text{m}$ (กิโลเมตร),\quad
+$1\ \text{MHz} = 10^{6}\ \text{Hz}$ (เมกะเฮิรตซ์)
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{ความหนาแน่น (Density)}
+
+\begin{definebox}[ความหนาแน่น (Density)]
+\textbf{ความหนาแน่น} $\rho$ ของสารคือมวลต่อหน่วยปริมาตร:
+\begin{equation}
+  \rho \equiv \frac{m}{V}
+  \label{eq:density}
+\end{equation}
+มีหน่วย SI คือ \textbf{kg/m$^3$}
+\end{definebox}
+
+\textbf{ตัวอย่าง:}
+ความหนาแน่นของน้ำ $= 1.00 \times 10^3\ \text{kg/m}^3$,\quad
+อะลูมิเนียม $= 2.70 \times 10^3\ \text{kg/m}^3$,\quad
+เหล็ก $= 7.86 \times 10^3\ \text{kg/m}^3$
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 1.2
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{สสารและการสร้างแบบจำลอง}
+
+ในฟิสิกส์ เราสร้าง\textbf{แบบจำลอง} (Model) เพื่ออธิบายระบบที่ซับซ้อนหรือเข้าถึงได้ยาก
+เช่น เราไม่สามารถมองเห็นอะตอมได้โดยตรง จึงสร้างแบบจำลองจากการทดลองทางอ้อม
+
+\subsection*{โครงสร้างของสสาร}
+
+สสารทั่วไปประกอบด้วยอะตอม แต่ละอะตอมมีนิวเคลียสอยู่ตรงกลาง
+ล้อมรอบด้วยอิเล็กตรอน นิวเคลียสประกอบด้วยโปรตอนและนิวตรอน
+และโปรตอน/นิวตรอนประกอบขึ้นจาก\textbf{ควาร์ก} (Quarks) อีกทีหนึ่ง
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ll}
+  \toprule
+  \textbf{อนุภาค} & \textbf{องค์ประกอบ} \\
+  \midrule
+  อะตอม     & นิวเคลียส + อิเล็กตรอน \\
+  นิวเคลียส & โปรตอน + นิวตรอน \\
+  โปรตอน    & ควาร์ก 2 ตัว up + 1 ตัว down \\
+  นิวตรอน   & ควาร์ก 1 ตัว up + 2 ตัว down \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}
+\textbf{แนวคิดสำคัญ:}
+เมื่อแก้โจทย์ฟิสิกส์ ให้ถามตัวเองว่า ``สถานการณ์นี้สร้างแบบจำลองแบบใดได้บ้าง?''
+แบบจำลองที่ถูกต้องนำไปสู่สมการที่ถูกต้อง
+\end{keybox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 1.3
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การวิเคราะห์มิติ (Dimensional Analysis)}
+
+\textbf{มิติ} (Dimension) คือลักษณะทางกายภาพของปริมาณ เช่น ระยะทางมีมิติ\textbf{ความยาว}
+ไม่ว่าจะวัดเป็นเมตร ฟุต หรือหน่วยอื่น มิติยังคงเป็นความยาวเหมือนเดิม
+
+\begin{definebox}[สัญลักษณ์มิติ]
+\begin{tabular}{@{}lll}
+  ความยาว (Length) & $\rightarrow$ & $\mathsf{L}$ \\[4pt]
+  มวล (Mass)       & $\rightarrow$ & $\mathsf{M}$ \\[4pt]
+  เวลา (Time)      & $\rightarrow$ & $\mathsf{T}$ \\
+\end{tabular}
+
+\medskip
+ปริมาณที่อนุมานได้มีมิติเป็นผลคูณ/หารของสามมิติข้างต้น เช่น:
+\[
+  [v] = \frac{\mathsf{L}}{\mathsf{T}}, \qquad
+  [a] = \frac{\mathsf{L}}{\mathsf{T}^2}, \qquad
+  [A] = \mathsf{L}^2, \qquad
+  [\rho] = \frac{\mathsf{M}}{\mathsf{L}^3}
+\]
+\end{definebox}
+
+\subsection*{กฎการวิเคราะห์มิติ}
+
+\begin{keybox}
+\textbf{กฎสำคัญ:} สมการที่ถูกต้องต้องมีมิติทั้งสองข้างเท่ากัน
+
+ถ้ามิติสองข้างไม่เท่ากัน → สมการนั้น\textbf{ผิดแน่นอน}
+
+ถ้ามิติสองข้างเท่ากัน → สมการ\textbf{อาจ}ถูก (ต้องตรวจสอบด้วยวิธีอื่นอีก)
+\end{keybox}
+
+\begin{pitfallbox}[มิติเท่ากัน $\neq$ สมการถูกเสมอไป]
+สมการ $x = 2at^2$ มีมิติถูกต้อง (ทั้งสองข้างเป็น $\mathsf{L}$) แต่ค่าตัวเลขผิด
+(ที่ถูกคือ $x = \frac{1}{2}at^2$) การวิเคราะห์มิติไม่สามารถหาค่าคงที่ได้
+\end{pitfallbox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[1.1 \ \ ตรวจสอบสมการ $v = at$]
+แสดงว่าสมการ $v = at$ มีมิติถูกต้อง
+
+\begin{solutionbox}
+หามิติของแต่ละข้าง:
+\[
+  [v] = \frac{\mathsf{L}}{\mathsf{T}}
+\]
+\[
+  [at] = \frac{\mathsf{L}}{\mathsf{T}^2} \cdot \mathsf{T} = \frac{\mathsf{L}}{\mathsf{T}}
+\]
+มิติทั้งสองข้างเท่ากัน ($\mathsf{L/T}$) ดังนั้นสมการมีมิติถูกต้อง $\checkmark$
+
+\medskip
+\textbf{เปรียบเทียบ:} ถ้าสมการเป็น $v = at^2$ จะได้ $[at^2] = \mathsf{L/T}$ ซึ่งไม่เท่ากับ $[v] = \mathsf{L/T}$ → ผิด
+\end{solutionbox}
+\end{examplebox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[1.2 \ \ หาเลขชี้กำลังจากมิติ]
+ความเร่งในการเคลื่อนที่แบบวงกลมด้วยความเร็วคงตัว $v$ รัศมี $r$
+สัดส่วนกับ $r^n v^m$ หาค่า $n$ และ $m$
+
+\begin{solutionbox}
+เขียนสมการในรูปสัดส่วน: $a = k\, r^n v^m$ โดย $k$ คือค่าคงตัวไม่มีมิติ
+
+แทนมิติ:
+\[
+  [a] = \frac{\mathsf{L}}{\mathsf{T}^2}
+  \qquad
+  [r^n v^m] = \mathsf{L}^n \left(\frac{\mathsf{L}}{\mathsf{T}}\right)^m
+             = \mathsf{L}^{n+m}\, \mathsf{T}^{-m}
+\]
+
+เปรียบเทียบเลขชี้กำลังของ $\mathsf{L}$ และ $\mathsf{T}$:
+\[
+  n + m = 1 \qquad \text{และ} \qquad -m = -2 \implies m = 2
+\]
+\[
+  \therefore\quad n = 1 - m = -1
+\]
+
+\textbf{สรุป:} $a \propto r^{-1} v^2 = \dfrac{v^2}{r}$
+
+(ซึ่งตรงกับสูตรความเร่งสู่ศูนย์กลาง $a_c = v^2/r$ ที่จะเรียนในบทที่ 4)
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 1.4
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{การแปลงหน่วย (Conversion of Units)}
+
+บ่อยครั้งต้องแปลงหน่วยจากระบบหนึ่งไปอีกระบบหนึ่ง
+วิธีที่ถูกต้องคือใช้\textbf{ตัวประกอบการแปลง}
+คูณกับค่าที่ต้องการ เพื่อให้หน่วยที่ไม่ต้องการหักล้างออกไป
+
+\begin{definebox}[วิธีแปลงหน่วย]
+\[
+  \text{ค่าที่ต้องการ} = \text{ค่าเดิม} \times \frac{\text{หน่วยใหม่}}{\text{หน่วยเดิม}}
+\]
+
+เลือกตัวประกอบการแปลงให้\textbf{หน่วยเดิมยกเลิก} และเหลือแต่หน่วยที่ต้องการ
+\end{definebox}
+
+\subsection*{ตัวประกอบการแปลงที่ใช้บ่อย}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ll@{\hspace{1.5cm}}ll}
+  \toprule
+  \multicolumn{2}{c}{\textbf{ความยาว}} &
+  \multicolumn{2}{c}{\textbf{ความเร็ว}} \\
+  \midrule
+  $1\ \text{mile}$  & $= 1\,609\ \text{m} = 1.609\ \text{km}$ &
+  $1\ \text{m/s}$   & $= 3.6\ \text{km/h}$ \\
+  $1\ \text{ft}$    & $= 0.3048\ \text{m}$ &
+  $1\ \text{mi/h}$  & $= 0.4470\ \text{m/s}$ \\
+  $1\ \text{in.}$   & $= 2.54\ \text{cm}$ & & \\
+  $1\ \text{m}$     & $= 39.37\ \text{in.} = 3.281\ \text{ft}$ & & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[1.3 \ \ รถวิ่งเกินความเร็วกำหนดหรือไม่?]
+บนทางหลวงในสหรัฐฯ รถวิ่งด้วยความเร็ว 38.0 m/s
+ความเร็วที่กฎหมายกำหนดคือ 75.0 mi/h
+รถคันนี้วิ่งเกินกำหนดหรือไม่?
+
+\begin{solutionbox}
+แปลง m/s → mi/h โดยใช้ตัวประกอบการแปลงสองขั้น:
+
+\textbf{ขั้นที่ 1:} m → mi
+\[
+  38.0\ \frac{\text{m}}{\text{s}} \times \frac{1\ \text{mi}}{1\,609\ \text{m}}
+  = 2.362 \times 10^{-2}\ \frac{\text{mi}}{\text{s}}
+\]
+
+\textbf{ขั้นที่ 2:} s → h
+\[
+  2.362 \times 10^{-2}\ \frac{\text{mi}}{\text{s}}
+  \times \frac{60\ \text{s}}{1\ \text{min}}
+  \times \frac{60\ \text{min}}{1\ \text{h}}
+  = \boxed{85.0\ \text{mi/h}}
+\]
+
+$85.0\ \text{mi/h} > 75.0\ \text{mi/h}$ → รถวิ่ง\textbf{เกินความเร็วที่กำหนด}
+
+\medskip
+\textbf{What if?} ถ้าต้องการในหน่วย km/h:
+\[
+  85.0\ \text{mi/h} \times \frac{1.609\ \text{km}}{1\ \text{mi}} = \boxed{137\ \text{km/h}}
+\]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 1.5
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การประมาณค่าและอันดับขนาด}
+
+ในหลายสถานการณ์ เราไม่ต้องการคำตอบที่แม่นยำสูง
+แต่ต้องการทราบ\textbf{อันดับขนาด} (Order of Magnitude)
+เพื่อตรวจสอบว่าคำตอบสมเหตุสมผลหรือไม่
+
+\begin{definebox}[อันดับขนาด (Order of Magnitude)]
+อันดับขนาดคือ\textbf{กำลังของสิบ} ($10^n$) ที่ใกล้เคียงกับปริมาณนั้นมากที่สุด
+
+\textbf{วิธีหา:}
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item เขียนตัวเลขในรูป $a \times 10^n$ โดย $1 \leq a < 10$
+  \item ถ้า $a < \sqrt{10} \approx 3.16$ → อันดับขนาดคือ $10^n$
+  \item ถ้า $a \geq \sqrt{10} \approx 3.16$ → อันดับขนาดคือ $10^{n+1}$
+\end{enumerate}
+
+ใช้สัญลักษณ์ $\sim$ แทน ``มีอันดับขนาดประมาณ''
+\end{definebox}
+
+\textbf{ตัวอย่าง:}
+$0.0086\ \text{m} = 8.6 \times 10^{-3}\ \text{m} \sim 10^{-2}\ \text{m}$ (เพราะ $8.6 > 3.16$)
+
+$0.0021\ \text{m} = 2.1 \times 10^{-3}\ \text{m} \sim 10^{-3}\ \text{m}$ (เพราะ $2.1 < 3.16$)
+
+\begin{keybox}
+\textbf{เทคนิคการประมาณ (Back-of-the-envelope):}
+
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item ปัดตัวเลขให้เป็นกำลังของสิบหรือตัวเลขกลมๆ
+  \item ข้อผิดพลาดที่ประมาณสูงเกินและต่ำเกินมักหักล้างกัน
+  \item คำตอบที่ได้ควรแม่นยำในระดับ ``ไม่เกินผิดสิบเท่า''
+\end{itemize}
+\end{keybox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[1.4 \ \ จำนวนการหายใจตลอดชีวิต]
+ประมาณจำนวนครั้งที่คนหนึ่งคนหายใจตลอดชีวิต
+
+\begin{solutionbox}
+\textbf{ข้อมูลที่ประมาณ:}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+  \item อายุขัย $\approx 70$ ปี
+  \item อัตราการหายใจ $\approx 10$ ครั้ง/นาที (ประมาณอันดับขนาด)
+\end{itemize}
+
+\textbf{หาจำนวนนาทีใน 1 ปี} (ใช้ตัวเลขกลมๆ):
+\[
+  1\ \text{ปี} \approx 400\ \text{วัน} \times 25\ \frac{\text{ชม.}}{\text{วัน}}
+  \times 60\ \frac{\text{นาที}}{\text{ชม.}}
+  = 6 \times 10^5\ \text{นาที/ปี}
+\]
+
+\textbf{หาจำนวนนาทีใน 70 ปี:}
+\[
+  70\ \text{ปี} \times 6 \times 10^5\ \frac{\text{นาที}}{\text{ปี}}
+  = 4 \times 10^7\ \text{นาที}
+\]
+
+\textbf{หาจำนวนครั้งที่หายใจ:}
+\[
+  10\ \frac{\text{ครั้ง}}{\text{นาที}} \times 4 \times 10^7\ \text{นาที}
+  = \boxed{4 \times 10^8\ \text{ครั้ง}}
+\]
+
+\textbf{ข้อสังเกต:} การใช้ $400 \times 25$ แทน $365 \times 24$
+ง่ายกว่ามากและยังคงได้อันดับขนาดที่ถูกต้อง
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SECTION 1.6
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\section{เลขนัยสำคัญ (Significant Figures)}
+
+ในการวัดจริง ผลที่ได้มีความไม่แน่นอนเสมอ
+\textbf{เลขนัยสำคัญ} (Significant Figures) คือจำนวนหลักที่มีความหมายในผลการวัด
+รวมถึงหลักสุดท้ายที่มีความไม่แน่นอน
+
+\textbf{ตัวอย่าง:} ถ้าวัดรัศมีของแผ่นซีดีได้ $6.0\ \text{cm}$ (ความไม่แน่นอน $\pm 0.1\ \text{cm}$)
+ตัวเลขนี้มี\textbf{2 เลขนัยสำคัญ}
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{กฎการนับเลขนัยสำคัญ}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+  \toprule
+  \textbf{กรณี} & \textbf{กฎ} & \textbf{ตัวอย่าง} \\
+  \midrule
+  เลขศูนย์นำหน้า    & ไม่นับ    & $0.0075$ → 2 ตัว \\
+  เลขศูนย์ตามหลัง (หลังจุดทศนิยม) & นับ & $6.0$ → 2 ตัว \\
+  เลขศูนย์ตามหลัง (ก่อนจุดทศนิยม) & ไม่ชัดเจน & $1500$ → 2 หรือ 4 ตัว? \\
+  ใช้ scientific notation & ชัดเจน & $1.5 \times 10^3$ → 2 ตัว \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{กฎในการคำนวณ}
+
+\begin{definebox}[กฎเลขนัยสำคัญ]
+\textbf{การคูณและหาร:}
+จำนวนเลขนัยสำคัญในคำตอบ = จำนวนเลขนัยสำคัญ\textbf{น้อยที่สุด}ของตัวที่นำมาคำนวณ
+
+\medskip
+\textbf{การบวกและลบ:}
+จำนวนตำแหน่งทศนิยมในคำตอบ = จำนวนตำแหน่งทศนิยม\textbf{น้อยที่สุด}ของตัวที่นำมาบวก/ลบ
+\end{definebox}
+
+\textbf{ตัวอย่างการบวก:}
+\[
+  23.2\ \text{s} + 5.174\ \text{s} = 28.4\ \text{s}
+\]
+(ตำแหน่งทศนิยมน้อยที่สุดคือ 1 ตำแหน่ง จาก $23.2$)
+
+\textbf{ตัวอย่างการคูณ:}
+\[
+  A = \pi r^2 = \pi (6.0\ \text{cm})^2 = 1.1 \times 10^2\ \text{cm}^2
+\]
+(เลขนัยสำคัญน้อยที่สุดคือ 2 ตัว จาก $6.0$)
+
+% ────────────────────────────────────────────────────────────────────────────
+\subsection*{กฎการปัดเศษ}
+
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item ถ้าหลักที่จะตัดทิ้ง $> 5$ → หลักก่อนหน้าเพิ่มขึ้น 1
+  \item ถ้าหลักที่จะตัดทิ้ง $< 5$ → หลักก่อนหน้าคงเดิม
+  \item ถ้าหลักที่จะตัดทิ้ง $= 5$ → ปัดให้หลักก่อนหน้าเป็นเลขคู่
+\end{itemize}
+
+\begin{keybox}
+\textbf{เทคนิค:} ในการคำนวณหลายขั้น ให้เก็บตัวเลขทุกหลักไว้จนกว่าจะถึงคำตอบสุดท้าย
+แล้วค่อยปัดเศษครั้งเดียว เพื่อหลีกเลี่ยงความผิดพลาดสะสม
+\end{keybox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{examplebox}[1.5 \ \ พื้นที่ห้อง]
+ห้องสี่เหลี่ยมมีความยาว $12.71\ \text{m}$ และความกว้าง $3.46\ \text{m}$
+จงหาพื้นที่ห้อง
+
+\begin{solutionbox}
+\[
+  A = 12.71\ \text{m} \times 3.46\ \text{m} = 43.976\,6\ \text{m}^2
+\]
+
+ตรวจสอบเลขนัยสำคัญ: $12.71$ มี 4 ตัว, $3.46$ มี \textbf{3 ตัว} (น้อยกว่า)
+
+ดังนั้นคำตอบต้องมี 3 เลขนัยสำคัญ:
+\[
+  A = \boxed{44.0\ \text{m}^2}
+\]
+
+\textbf{ข้อสังเกต:} $43.976\,6$ ปัดเป็น $44.0$ ไม่ใช่ $44$ เพราะ $44.0$ แสดงชัดว่ามี 3 เลขนัยสำคัญ
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  END
+% ══════════════════════════════════════════════════════════════════════════════
+
+\end{document}

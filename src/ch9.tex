@@ -1,0 +1,717 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta, calc}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 9 — โมเมนตัมเชิงเส้นและการชน}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt,
+  boxrule=0.4pt
+}
+
+\newtcolorbox{exercisebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=sectionblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=sectionblue,
+  title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{problembox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={โจทย์\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% ── Scratch space ─────────────────────────────────────────────────────────────
+\newcommand{\scratch}[1][6]{%
+  \vskip 5pt%
+  \foreach \i in {1,...,#1}{%
+    \vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}%
+  }%
+  \vskip 6pt%
+}
+
+% ── Line breaking ─────────────────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Numbering ────────────────────────────────────────────────────────────────
+\renewcommand{\theequation}{9.\arabic{equation}}
+\renewcommand{\thesection}{9.\arabic{section}}
+
+% ── Vector commands ───────────────────────────────────────────────────────────
+\newcommand{\ihat}{\hat{\imath}}
+\newcommand{\jhat}{\hat{\jmath}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4, angle=45, opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 9}\\[0.5em]
+  {\fontsize{18}{26}\selectfont\bfseries โมเมนตัมเชิงเส้นและการชน}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Linear Momentum and Collisions}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightblue, colframe=primaryblue,
+    width=0.76\linewidth,
+    boxrule=0.7pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{9.1} & โมเมนตัมเชิงเส้นและกฎข้อสองของนิวตัน \\[4pt]
+      \textbf{9.2} & โมเดลระบบโดดเดี่ยว: การอนุรักษ์โมเมนตัม \\[4pt]
+      \textbf{9.3} & โมเดลระบบไม่โดดเดี่ยว: แรงกระตุ้น \\[4pt]
+      \textbf{9.4} & การชนในหนึ่งมิติ \\[4pt]
+      \textbf{9.5} & การชนในสองมิติ \\[4pt]
+      \textbf{9.6} & จุดศูนย์กลางมวล \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primaryblue!10, colframe=primaryblue,
+  title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue,
+  top=6pt, bottom=6pt
+]
+บทนี้แนะนำ\textbf{โมเมนตัมเชิงเส้น} $\vec{p} = m\vec{v}$ และ\textbf{กฎการอนุรักษ์โมเมนตัม}
+ซึ่งใช้ได้กับระบบโดดเดี่ยวโดยไม่ต้องรู้รายละเอียดของแรงภายใน
+เป็นเครื่องมือสำคัญในการวิเคราะห์\textbf{การชน} ทั้งแบบยืดหยุ่นและไม่ยืดหยุ่น
+\end{tcolorbox}
+
+\vspace{0.4cm}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{0}
+\section{โมเมนตัมเชิงเส้นและกฎข้อสองของนิวตัน}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[โมเมนตัมเชิงเส้น (Linear Momentum) — Eq. 9.1]
+โมเมนตัมของอนุภาคมวล $m$ ที่เคลื่อนด้วยความเร็ว $\vec{v}$:
+\[ \vec{p} = m\vec{v} \qquad |\vec{p}| = mv \]
+หน่วย: kg$\cdot$m/s \quad (เวกเตอร์ — มีทิศทางเดียวกับ $\vec{v}$)
+\end{definebox}
+
+\textbf{กฎข้อสองของนิวตันในรูปโมเมนตัม:}
+เริ่มจาก $\sum\vec{F} = m\vec{a} = m\dfrac{d\vec{v}}{dt}$
+เมื่อมวล $m$ คงตัว:
+\[
+  \sum\vec{F} = m\frac{d\vec{v}}{dt} = \frac{d(m\vec{v})}{dt} = \frac{d\vec{p}}{dt}
+\]
+รูปนี้สำคัญกว่า $\vec{F} = m\vec{a}$ เพราะใช้ได้แม้มวลเปลี่ยนตามเวลา (เช่น จรวด)
+
+\begin{examplebox}[9.1 — นักธนูยิงธนูบนน้ำแข็ง]
+นักธนูมวล $M = 60.0$ kg ยืนบนน้ำแข็งลื่น ยิงธนูมวล $m = 0.030$ kg
+ด้วยความเร็ว $v_{\text{arrow}} = 85.0$ m/s ในแนวระดับ
+จงหาความเร็วของนักธนูหลังยิง
+
+\begin{solutionbox}
+ระบบ (นักธนู + ธนู) หยุดนิ่งในตอนเริ่ม: $\vec{p}_i = 0$
+
+ไม่มีแรงภายนอกในแนวระดับ (น้ำแข็งลื่น) จึงอนุรักษ์โมเมนตัม:
+\[ 0 = Mv_{\text{archer}} + mv_{\text{arrow}} \]
+\[ v_{\text{archer}} = -\frac{mv_{\text{arrow}}}{M}
+   = -\frac{(0.030)(85.0)}{60.0} = \mathbf{-0.0425\ \text{m/s}} \]
+
+เครื่องหมายลบ: นักธนูเคลื่อนถอยหลัง (ทิศตรงข้ามธนู)
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{โมเดลระบบโดดเดี่ยว: การอนุรักษ์โมเมนตัม}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{การพิสูจน์จากกฎข้อสามของนิวตัน:}
+พิจารณาสองอนุภาคที่กระทำแรงต่อกัน $\vec{F}_{12}$ และ $\vec{F}_{21}$
+โดยกฎข้อสาม: $\vec{F}_{12} = -\vec{F}_{21}$
+
+\[
+  \frac{d\vec{p}_1}{dt} = \vec{F}_{21}
+  \qquad
+  \frac{d\vec{p}_2}{dt} = \vec{F}_{12} = -\vec{F}_{21}
+\]
+
+รวมกัน:
+\[
+  \frac{d\vec{p}_1}{dt} + \frac{d\vec{p}_2}{dt}
+  = \frac{d(\vec{p}_1 + \vec{p}_2)}{dt} = 0
+  \implies \vec{p}_1 + \vec{p}_2 = \text{คงตัว}
+\]
+
+\begin{definebox}[กฎการอนุรักษ์โมเมนตัม — Eq. 9.5]
+สำหรับ\textbf{ระบบโดดเดี่ยว} (แรงสุทธิจากภายนอก = 0):
+\[ \vec{p}_{\text{total}} = \sum m_i\vec{v}_i = \text{คงตัว} \]
+สำหรับระบบสองอนุภาค:
+\[ m_1\vec{v}_{1i} + m_2\vec{v}_{2i} = m_1\vec{v}_{1f} + m_2\vec{v}_{2f} \]
+ใช้ได้ทุกทิศทาง — แยก $x$ และ $y$ ทีละแกน
+\end{definebox}
+
+% Before/after collision diagram
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Before
+  \node[font=\small\bfseries, primaryblue] at (1.5, 1.8) {ก่อนชน};
+  \fill[primaryblue!60] (0,0.8) circle (12pt);
+  \node[font=\small, white] at (0,0.8) {$m_1$};
+  \draw[->, thick, primaryblue] (0.35,0.8) -- (1.4,0.8)
+    node[above, font=\small] {$v_{1i}$};
+  \fill[gray!50] (3.0,0.8) circle (10pt);
+  \node[font=\small] at (3.0,0.8) {$m_2$};
+  \node[font=\small, gray] at (3.0,0.2) {หยุดนิ่ง};
+  % Arrow between
+  \draw[->, thick, gray!60] (4.2,0.8) -- (5.0,0.8);
+  % After
+  \node[font=\small\bfseries, primaryblue] at (7.0, 1.8) {หลังชน};
+  \fill[primaryblue!60] (5.8,0.8) circle (12pt);
+  \node[font=\small, white] at (5.8,0.8) {$m_1$};
+  \draw[->, thick, primaryblue] (6.15,0.8) -- (7.0,0.8)
+    node[above, font=\small] {$v_{1f}$};
+  \fill[gray!50] (7.8,0.8) circle (10pt);
+  \node[font=\small] at (7.8,0.8) {$m_2$};
+  \draw[->, thick, gray] (8.15,0.8) -- (9.0,0.8)
+    node[above, font=\small] {$v_{2f}$};
+\end{tikzpicture}
+\end{center}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{โมเดลระบบไม่โดดเดี่ยว: แรงกระตุ้น}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[แรงกระตุ้น (Impulse) — Eq. 9.9 และ 9.11]
+แรงกระตุ้นที่แรง $\vec{F}$ กระทำในช่วงเวลา $\Delta t$:
+\[ \vec{J} = \int_{t_i}^{t_f} \vec{F}\,dt \]
+สำหรับแรงเฉลี่ย: $\vec{J} = \vec{F}_{\text{avg}}\,\Delta t$
+
+\textbf{ทฤษฎีบทแรงกระตุ้น-โมเมนตัม (Impulse-Momentum Theorem):}
+\[ \vec{J} = \Delta\vec{p} = m\vec{v}_f - m\vec{v}_i \]
+แรงกระตุ้น = การเปลี่ยนโมเมนตัม ใช้ได้แม้แรงไม่คงตัว
+\end{definebox}
+
+% Impulse F-t graph — Fig 9.9
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{axis}[
+  width=8.5cm, height=5.0cm,
+  xmin=0, xmax=5,
+  ymin=0, ymax=14,
+  xlabel={เวลา $t$ (ms)},
+  ylabel={แรง $F$ (N)},
+  xlabel style={font=\small},
+  ylabel style={font=\small},
+  tick label style={font=\small},
+  axis lines=left,
+  xtick={1.0, 4.0},
+  xticklabels={$t_i$, $t_f$},
+  ytick={0},
+  title={\small พื้นที่ใต้กราฟ $F$-$t$ = แรงกระตุ้น $J$},
+  clip=false,
+]
+  % shaded impulse area
+  \addplot[fill=lightblue, opacity=0.7, draw=none]
+    coordinates {(1,0)(1,5)(1.5,10)(2,12)(2.5,11)(3,8)(3.5,5)(4,2)(4,0)};
+  % force curve
+  \addplot[thick, primaryblue, smooth]
+    coordinates {(1,0)(1.5,10)(2,12)(2.5,11)(3,8)(3.5,5)(4,2)(4.2,0)};
+  % Favg line
+  \addplot[thick, pitfallred, dashed, domain=1:4] {6.5};
+  \node[pitfallred, font=\small] at (axis cs:2.5,7.3) {$F_{\text{avg}}$};
+  \node[primaryblue, font=\small] at (axis cs:2.5,3.5) {$J = $ พื้นที่};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[9.2 — ไม้ตีลูกเบสบอล]
+ลูกเบสบอลมวล $m = 0.144$ kg บินเข้าด้วยความเร็ว $v_i = -40.0$ m/s
+หลังตีออกไปด้วย $v_f = +45.0$ m/s เวลาสัมผัส $\Delta t = 1.50 \times 10^{-3}$ s
+
+\textbf{(ก)} จงหาแรงกระตุ้น \quad \textbf{(ข)} จงหาแรงเฉลี่ยของแบตต่อลูก
+
+\begin{solutionbox}
+\textbf{(ก)} $J = \Delta p = m(v_f - v_i) = (0.144)(45.0 - (-40.0))
+     = (0.144)(85.0) = \mathbf{12.2\ \text{N{\cdot}s}}$
+
+\textbf{(ข)} $F_{\text{avg}} = \dfrac{J}{\Delta t}
+     = \dfrac{12.2}{1.50\times 10^{-3}} \approx \mathbf{8140\ \text{N}}$
+
+แรงขนาดนี้ประมาณ 57 เท่าของน้ำหนักลูกบอล
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การชนในหนึ่งมิติ}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{ประเภทของการชน:}
+
+\begin{definebox}[การชนแบบไม่ยืดหยุ่นสมบูรณ์ (Perfectly Inelastic)]
+วัตถุทั้งสองเกาะกันหลังชน ($v_{1f} = v_{2f} = v_f$):
+\[ m_1 v_{1i} + m_2 v_{2i} = (m_1 + m_2)v_f \]
+พลังงานจลน์ลดลงมากที่สุดในบรรดาการชนทุกชนิด
+\end{definebox}
+
+\begin{definebox}[การชนแบบยืดหยุ่น (Elastic Collision) — Eq. 9.21 และ 9.22]
+อนุรักษ์ทั้งโมเมนตัมและพลังงานจลน์:
+\[
+  m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f} \tag{โมเมนตัม}
+\]
+\[
+  \tfrac{1}{2}m_1 v_{1i}^2 + \tfrac{1}{2}m_2 v_{2i}^2
+  = \tfrac{1}{2}m_1 v_{1f}^2 + \tfrac{1}{2}m_2 v_{2f}^2 \tag{พลังงาน}
+\]
+
+\textbf{การพิสูจน์สูตรสำเร็จ} (กรณี $v_{2i} = 0$):
+
+จากสมการโมเมนตัม: $m_1(v_{1i} - v_{1f}) = m_2 v_{2f}$ \hfill ...(1)
+
+จากสมการพลังงาน จัดรูป: $m_1(v_{1i}^2 - v_{1f}^2) = m_2 v_{2f}^2$
+\[ m_1(v_{1i}-v_{1f})(v_{1i}+v_{1f}) = m_2 v_{2f}^2 \hfill \text{...(2)} \]
+
+หาร (2) ด้วย (1): $v_{1i} + v_{1f} = v_{2f}$ \hfill ...(*)
+
+(*) คือ "\textbf{ความเร็วสัมพัทธ์กลับทิศ}": $v_{1i} - v_{2i} = -(v_{1f} - v_{2f})$
+
+แทน (*) กลับใน (1) แก้ระบบได้:
+\[ \boxed{v_{1f} = \frac{m_1 - m_2}{m_1 + m_2}v_{1i}} \qquad
+   \boxed{v_{2f} = \frac{2m_1}{m_1 + m_2}v_{1i}} \]
+\end{definebox}
+
+\begin{keybox}
+\textbf{กรณีพิเศษของการชนยืดหยุ่น ($v_{2i} = 0$):}
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $m_1 = m_2$: $v_{1f} = 0$, $v_{2f} = v_{1i}$ — สลับความเร็วกัน
+  \item $m_1 \gg m_2$: $v_{1f} \approx v_{1i}$, $v_{2f} \approx 2v_{1i}$
+  \item $m_1 \ll m_2$: $v_{1f} \approx -v_{1i}$ (เด้งกลับ), $v_{2f} \approx 0$
+\end{itemize}
+\end{keybox}
+
+\begin{examplebox}[9.3 — รถชนเกาะกัน (Perfectly Inelastic)]
+รถมวล $m_1 = 900$ kg วิ่ง $v_{1i} = 20.0$ m/s ชนรถหยุดนิ่ง $m_2 = 1800$ kg
+รถทั้งสองเกาะกันหลังชน จงหาความเร็วหลังชนและพลังงานที่สูญเสีย
+
+\begin{solutionbox}
+ความเร็วหลังชน:
+\[ v_f = \frac{m_1 v_{1i}}{m_1 + m_2}
+       = \frac{(900)(20.0)}{2700} \approx \mathbf{6.67\ \text{m/s}} \]
+
+พลังงานที่สูญเสีย:
+\[ K_i = \tfrac{1}{2}(900)(20.0)^2 = 180\,000\ \text{J} \]
+\[ K_f = \tfrac{1}{2}(2700)(6.67)^2 \approx 60\,000\ \text{J} \]
+\[ \Delta K = K_i - K_f = \mathbf{120\,000\ \text{J}} \quad (67\%\ \text{สูญเสียไป)} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[9.4 — การชนแบบยืดหยุ่น]
+บล็อก $m_1 = 4.00$ kg เคลื่อนด้วย $v_{1i} = 4.00$ m/s
+ชนบล็อก $m_2 = 2.00$ kg หยุดนิ่ง บนพื้นลื่น
+จงหาความเร็วหลังชนและยืนยันพลังงาน
+
+\begin{solutionbox}
+ใช้สูตรสำเร็จ ($v_{2i} = 0$):
+\begin{align*}
+  v_{1f} &= \frac{m_1 - m_2}{m_1 + m_2}v_{1i}
+           = \frac{4.00 - 2.00}{6.00}(4.00) \approx \mathbf{1.33\ \text{m/s}} \\
+  v_{2f} &= \frac{2m_1}{m_1 + m_2}v_{1i}
+           = \frac{8.00}{6.00}(4.00) \approx \mathbf{5.33\ \text{m/s}}
+\end{align*}
+ตรวจสอบโมเมนตัม: $(4.00)(4.00) = (4.00)(1.33)+(2.00)(5.33) = 5.33+10.67 = 16.0$ ✓
+
+ตรวจสอบพลังงาน: $K_i = \frac{1}{2}(4.00)(16.0) = 32.0$ J
+\quad $K_f = \frac{1}{2}(4.00)(1.77) + \frac{1}{2}(2.00)(28.4) = 3.54+28.4 \approx 32.0$ J ✓
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การชนในสองมิติ}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[การอนุรักษ์โมเมนตัมในสองมิติ]
+อนุรักษ์โมเมนตัมแยกทีละแกน:
+\begin{align*}
+  x{:}\quad m_1 v_{1ix} + m_2 v_{2ix} &= m_1 v_{1fx} + m_2 v_{2fx} \\
+  y{:}\quad m_1 v_{1iy} + m_2 v_{2iy} &= m_1 v_{1fy} + m_2 v_{2fy}
+\end{align*}
+\end{definebox}
+
+\begin{examplebox}[9.5 — รถสองคันชนเฉียง]
+รถ A มวล $m_A = 1500$ kg วิ่ง $v_A = 25.0$ m/s ทิศ $+x$
+รถ B มวล $m_B = 2000$ kg วิ่ง $v_B = 20.0$ m/s ทิศ $+y$
+รถทั้งสองชนเกาะกัน จงหาความเร็วหลังชน
+
+% 2D collision diagram
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.85]
+  % axes
+  \draw[->, gray] (-0.5,0) -- (4.5,0) node[right, font=\small] {$x$};
+  \draw[->, gray] (0,-0.5) -- (0,3.5) node[above, font=\small] {$y$};
+  % Car A (before)
+  \fill[primaryblue!60] (0.5,0) circle (10pt);
+  \draw[->, thick, primaryblue] (0.7,0.0) -- (1.8,0.0)
+    node[above, font=\small] {$v_A$};
+  \node[font=\tiny, primaryblue] at (0.5,-0.35) {A};
+  % Car B (before)
+  \fill[examplegold!80] (0,0.7) circle (10pt);
+  \draw[->, thick, examplegold!80!black] (0.0,0.9) -- (0.0,2.0)
+    node[right, font=\small] {$v_B$};
+  \node[font=\tiny, examplegold!80!black] at (-0.35,0.7) {B};
+  % after: resultant
+  \draw[->, very thick, red] (0,0) -- (2.5,2.7)
+    node[right, font=\small] {$\vec{v}_f$};
+  \draw (0.6,0) arc[start angle=0, end angle=47, radius=0.6]
+    node[midway, right, font=\small] {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+แกน $x$ (แรง B ไม่มีองค์ประกอบในแกน $x$ ก่อนชน):
+\[ v_{fx} = \frac{m_A v_A}{m_A + m_B}
+           = \frac{(1500)(25.0)}{3500} = 10.71\ \text{m/s} \]
+
+แกน $y$ (แรง A ไม่มีองค์ประกอบในแกน $y$ ก่อนชน):
+\[ v_{fy} = \frac{m_B v_B}{m_A + m_B}
+           = \frac{(2000)(20.0)}{3500} = 11.43\ \text{m/s} \]
+
+\[ v_f = \sqrt{v_{fx}^2 + v_{fy}^2} = \sqrt{10.71^2 + 11.43^2} \approx \mathbf{15.6\ \text{m/s}} \]
+\[ \theta = \tan^{-1}\!\left(\frac{11.43}{10.71}\right) \approx \mathbf{46.8°\ \text{เหนือแกน }x} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{จุดศูนย์กลางมวล}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{definebox}[จุดศูนย์กลางมวล (Center of Mass) — Eq. 9.28 และ 9.33]
+สำหรับระบบอนุภาคมวลรวม $M = \sum m_i$:
+\[ x_{\text{CM}} = \frac{\sum m_i x_i}{M}
+   \qquad y_{\text{CM}} = \frac{\sum m_i y_i}{M} \]
+รูปเวกเตอร์: $\vec{r}_{\text{CM}} = \dfrac{\sum m_i \vec{r}_i}{M}$
+
+\textbf{ความเร็วและโมเมนตัมของ CM:}
+\[ \vec{v}_{\text{CM}} = \frac{d\vec{r}_{\text{CM}}}{dt}
+                       = \frac{\sum m_i \vec{v}_i}{M} \]
+\[ \vec{p}_{\text{total}} = M\vec{v}_{\text{CM}} \]
+
+\textbf{กฎข้อสองสำหรับ CM:}
+\[ \sum\vec{F}_{\text{ext}} = M\vec{a}_{\text{CM}} \]
+แรงภายนอกสุทธิกำหนดการเคลื่อนที่ของ CM —
+แรงภายในไม่ส่งผลต่อ CM เลย
+\end{definebox}
+
+\begin{examplebox}[9.6 — ลูกตุ้มกระสุน (Ballistic Pendulum)]
+บล็อกมวล $M = 2.50$ kg แขวนด้วยเชือก กระสุนมวล $m = 0.0100$ kg
+พุ่งเข้าฝังในบล็อก บล็อก+กระสุนแกว่งขึ้นสูง $h = 0.150$ m
+จงหาความเร็วของกระสุนก่อนชน $v_0$
+
+% Ballistic pendulum diagram
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % ceiling
+  \fill[gray!30] (1.3,3.3) rectangle (2.7,3.5);
+  \draw[thick] (1.3,3.3) -- (2.7,3.3);
+  % string
+  \draw[thick] (2.0,3.3) -- (2.0,1.8);
+  % block (before)
+  \fill[gray!40, draw=gray, thick] (1.6,1.2) rectangle (2.4,1.8);
+  \node[font=\small] at (2.0,1.5) {$M$};
+  % bullet
+  \fill[pitfallred!80] (0.3,1.48) circle (4pt);
+  \draw[->, thick, pitfallred] (0.5,1.5) -- (1.4,1.5)
+    node[above, font=\small] {$v_0$};
+  % after: swung up
+  \draw[thick, dashed] (2.0,3.3) -- (3.2,1.8);
+  \fill[gray!40, draw=gray, thick] (2.9,1.2) rectangle (3.7,1.8)
+    node[midway, font=\small] {$M{+}m$};
+  % height h
+  \draw[<->, thick, gray] (4.0,1.2) -- (4.0,1.8)
+    node[midway, right, font=\small] {$h$};
+  \draw[dashed, gray] (2.0,1.2) -- (4.2,1.2);
+  \draw[dashed, gray] (3.3,1.8) -- (4.2,1.8);
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+\textbf{ขั้นที่ 1 — การชน} (โมเมนตัมอนุรักษ์ ไม่ยืดหยุ่น):
+\[ mv_0 = (m + M)v_1 \implies v_1 = \frac{mv_0}{m+M} \]
+
+\textbf{ขั้นที่ 2 — การแกว่ง} (พลังงานกลอนุรักษ์):
+\[ \tfrac{1}{2}(m+M)v_1^2 = (m+M)gh \implies v_1 = \sqrt{2gh} \]
+\[ v_1 = \sqrt{2(9.80)(0.150)} = 1.715\ \text{m/s} \]
+
+\textbf{ขั้นที่ 3 — หา $v_0$:}
+\[ v_0 = \frac{(m+M)v_1}{m}
+       = \frac{(0.0100 + 2.50)(1.715)}{0.0100}
+       \approx \mathbf{430\ \text{m/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[โมเมนตัมกับพลังงานจลน์ในการชน]
+ในการชนทุกประเภท \textbf{โมเมนตัมอนุรักษ์เสมอ} (ถ้าแรงภายนอกสุทธิ = 0)
+แต่\textbf{พลังงานจลน์อนุรักษ์เฉพาะการชนยืดหยุ่น}
+อย่าใช้ $K_i = K_f$ กับการชนไม่ยืดหยุ่น
+\end{pitfallbox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 2 — EXERCISES
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}
+\end{center}
+
+\begin{exercisebox}[E9.1]
+ลูกบอลมวล $m = 0.500$ kg เคลื่อนที่ $v = 3.00$ m/s ในทิศ $+x$
+และอนุภาคมวล $M = 1.50$ kg เคลื่อนที่ $V = -1.00$ m/s ในทิศ $-x$
+
+\textbf{(ก)} จงหาโมเมนตัมของแต่ละอนุภาค \\
+\textbf{(ข)} จงหาโมเมนตัมรวมของระบบ
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E9.2]
+ปืนใหญ่มวล $M = 3000$ kg ยิงกระสุนมวล $m = 5.00$ kg
+ด้วยความเร็ว $v = 600$ m/s จากหยุดนิ่ง
+จงหาความเร็วถอยหลังของปืนใหญ่
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E9.3]
+แรง $F = 200$ N กระทำต่อวัตถุมวล $2.00$ kg เป็นเวลา $\Delta t = 0.500$ s
+วัตถุเริ่มจาก $v_i = 3.00$ m/s จงหา:
+
+\textbf{(ก)} แรงกระตุ้น \quad \textbf{(ข)} ความเร็วสุดท้าย
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E9.4]
+บล็อก $m_1 = 3.00$ kg วิ่ง $v_{1i} = 6.00$ m/s ชนบล็อก $m_2 = 3.00$ kg หยุดนิ่ง
+บนพื้นลื่น การชนแบบยืดหยุ่น จงหาความเร็วหลังชน
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E9.5]
+รถ A มวล $1200$ kg วิ่ง $v_A = 30.0$ m/s ชนรถ B มวล $900$ kg หยุดนิ่ง
+รถทั้งสองเกาะกัน (perfectly inelastic) จงหา:
+
+\textbf{(ก)} ความเร็วหลังชน \quad \textbf{(ข)} เปอร์เซ็นต์พลังงานที่สูญเสีย
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E9.6]
+มวล $m_1 = 2.00$ kg ที่ตำแหน่ง $x_1 = 1.00$ m
+และมวล $m_2 = 5.00$ kg ที่ตำแหน่ง $x_2 = 4.00$ m
+
+จงหาตำแหน่ง $x_{\text{CM}}$ ของจุดศูนย์กลางมวล
+\end{exercisebox}
+\scratch
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 3 — HOMEWORK PROBLEMS
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}
+\end{center}
+
+\begin{problembox}[P9.1]
+ดาวเทียมมวล $m = 500$ kg โคจรด้วยความเร็ว $v = 7500$ m/s
+จรวดยิงชิ้นส่วน $m_1 = 100$ kg ออกด้านหน้า ($+x$) ด้วยความเร็ว $v_1 = 9000$ m/s
+จงหาความเร็วของดาวเทียมส่วนที่เหลือ
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P9.2]
+ลูกกระสุนมวล $m = 0.010$ kg พุ่งด้วย $v = 500$ m/s
+ฝังในบล็อกไม้มวล $M = 4.99$ kg บนพื้นลื่น
+จงหา:
+
+\textbf{(ก)} ความเร็วของบล็อก+กระสุนหลังชน \\
+\textbf{(ข)} พลังงานจลน์ที่สูญเสีย \\
+\textbf{(ค)} ระยะที่บล็อกเลื่อนถ้ามีแรงเสียดทาน $\mu_k = 0.300$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P9.3]
+วัตถุ $m_1 = 6.00$ kg วิ่ง $v_{1i} = 10.0$ m/s ชนวัตถุ $m_2 = 4.00$ kg หยุดนิ่ง
+การชนแบบยืดหยุ่น จงหา:
+
+\textbf{(ก)} ความเร็วของวัตถุทั้งสองหลังชน \\
+\textbf{(ข)} ยืนยันว่าพลังงานจลน์อนุรักษ์
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P9.4]
+ลูกบอล $m_1 = 0.300$ kg วิ่ง $v_{1i} = 5.00$ m/s ในทิศ $+x$
+ชนลูกบอล $m_2 = 0.200$ kg หยุดนิ่ง หลังชน $m_1$ เคลื่อนมุม $\theta_1 = 35.0°$
+เหนือแกน $x$ ด้วยความเร็ว $v_{1f} = 4.00$ m/s
+
+\textbf{(ก)} จงหาความเร็ว (ขนาดและทิศทาง) ของ $m_2$ หลังชน \\
+\textbf{(ข)} ตรวจสอบว่าการชนยืดหยุ่นหรือไม่
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P9.5]
+มวลสามก้อน: $m_1 = 1.00$ kg ที่ $(1.00,\ 2.00)$ m,
+$m_2 = 2.00$ kg ที่ $(-1.00,\ 0)$ m,
+$m_3 = 3.00$ kg ที่ $(0,\ -1.00)$ m
+
+จงหาพิกัดจุดศูนย์กลางมวล $(x_{\text{CM}},\ y_{\text{CM}})$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P9.6]
+ลูกตุ้มกระสุน: บล็อกมวล $M = 2.50$ kg แขวนด้วยเชือก
+กระสุนมวล $m = 0.0100$ kg พุ่งเข้าฝังในบล็อก
+บล็อก+กระสุนแกว่งขึ้นสูง $h = 0.150$ m
+
+\textbf{(ก)} จงหาความเร็วทันทีหลังชน \\
+\textbf{(ข)} จงหาความเร็วกระสุนก่อนชน \\
+\textbf{(ค)} จงหาพลังงานจลน์ที่สูญเสียในการชน
+\end{problembox}
+\scratch[8]
+
+\vspace{0.5cm}
+\begin{keybox}
+\textbf{เฉลยตัวเลข:} \\
+P9.1: $v_{\text{remaining}} \approx 7125$ m/s \\
+P9.2: (ก) $v_f \approx 1.00$ m/s \quad (ข) $\Delta K \approx 1247$ J \quad (ค) $d \approx 0.170$ m \\
+P9.3: (ก) $v_{1f} = 2.00$ m/s, $v_{2f} = 12.0$ m/s \quad (ข) $K_i = K_f = 300$ J \\
+P9.4: (ก) $v_{2f} \approx 4.44$ m/s, $\theta_2 \approx 45.8°$ ใต้แกน $x$
+      \quad (ข) ไม่ยืดหยุ่น ($K_f < K_i$) \\
+P9.5: $x_{\text{CM}} \approx -0.167$ m,\quad $y_{\text{CM}} \approx -0.167$ m \\
+P9.6: (ก) $v_1 \approx 1.71$ m/s \quad (ข) $v_0 \approx 430$ m/s \quad (ค) $\Delta K \approx 921$ J
+\end{keybox}
+
+\end{document}

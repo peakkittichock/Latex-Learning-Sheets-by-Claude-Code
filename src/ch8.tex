@@ -1,0 +1,618 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta, calc}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 8 — การอนุรักษ์พลังงาน}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt,
+  boxrule=0.4pt
+}
+
+\newtcolorbox{exercisebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=sectionblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=sectionblue,
+  title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{problembox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={โจทย์\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% ── Scratch space ─────────────────────────────────────────────────────────────
+\newcommand{\scratch}[1][6]{%
+  \vskip 5pt%
+  \foreach \i in {1,...,#1}{%
+    \vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}%
+  }%
+  \vskip 6pt%
+}
+
+% ── Line breaking ─────────────────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Numbering ────────────────────────────────────────────────────────────────
+\renewcommand{\theequation}{8.\arabic{equation}}
+\renewcommand{\thesection}{8.\arabic{section}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4, angle=45, opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 8}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries การอนุรักษ์พลังงาน}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Conservation of Energy}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightblue, colframe=primaryblue,
+    width=0.76\linewidth,
+    boxrule=0.7pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{8.1} & โมเดลระบบไม่โดดเดี่ยว (พลังงาน) \\[4pt]
+      \textbf{8.2} & โมเดลระบบโดดเดี่ยว: การอนุรักษ์พลังงานกล \\[4pt]
+      \textbf{8.3} & สถานการณ์ที่มีแรงเสียดทาน \\[4pt]
+      \textbf{8.4} & การเปลี่ยนพลังงานกลในแรงไม่อนุรักษ์ \\[4pt]
+      \textbf{8.5} & กำลัง \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primaryblue!10, colframe=primaryblue,
+  title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue,
+  top=6pt, bottom=6pt
+]
+บทนี้ขยายแนวคิดจากบทที่ 7 สู่\textbf{กฎการอนุรักษ์พลังงาน}
+ซึ่งเป็นหนึ่งในกฎธรรมชาติที่ลึกที่สุด — พลังงานไม่ถูกสร้างหรือทำลาย
+แต่เปลี่ยนรูปและถ่ายโอนระหว่างระบบกับสิ่งแวดล้อม
+สำหรับ\textbf{ระบบโดดเดี่ยว}ที่มีแต่แรงอนุรักษ์
+พลังงานกล $E_{\text{mech}} = K + U$ คงตัวเสมอ
+\end{tcolorbox}
+
+\vspace{0.4cm}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{0}
+\section{โมเดลระบบไม่โดดเดี่ยว (พลังงาน)}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{ระบบโดดเดี่ยว} ไม่มีพลังงานเข้า-ออกทางขอบเขต
+ส่วน\textbf{ระบบไม่โดดเดี่ยว}รับส่งพลังงานได้ผ่าน:
+\begin{itemize}[noitemsep, leftmargin=1.5em]
+  \item \textbf{งาน (work)} $W$ — แรงภายนอกกระทำตามกระจัด
+  \item \textbf{ความร้อน (heat)} $Q$ — พลังงานเคลื่อนย้ายเนื่องจากผลต่างอุณหภูมิ
+  \item การแผ่รังสี คลื่นกล การถ่ายโอนมวล ฯลฯ
+\end{itemize}
+
+\begin{definebox}[สมการการอนุรักษ์พลังงาน (ทั่วไป) — Eq. 8.1]
+สำหรับระบบใดๆ พลังงานรวมในระบบเปลี่ยนเท่ากับพลังงานที่ถ่ายโอนเข้า-ออก:
+\[ \Delta E_{\text{system}} = \sum T \]
+โดย $\sum T$ คือผลรวมของกลไกการถ่ายโอนทั้งหมด (งาน ความร้อน ฯลฯ)
+
+รูปแบบที่ใช้บ่อยในกลศาสตร์:
+\[ \Delta K + \Delta U + \Delta E_{\text{int}} = W_{\text{ext}} \]
+\end{definebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{โมเดลระบบโดดเดี่ยว: การอนุรักษ์พลังงานกล}
+% ══════════════════════════════════════════════════════════════════════════════
+
+เมื่อระบบ\textbf{โดดเดี่ยว} ($W_{\text{ext}} = 0$) และมี\textbf{เฉพาะแรงอนุรักษ์}
+($\Delta E_{\text{int}} = 0$) สมการพลังงานลดเหลือ:
+
+\begin{definebox}[การอนุรักษ์พลังงานกล — Eq. 8.2]
+\[ \Delta E_{\text{mech}} = \Delta K + \Delta U = 0 \]
+\[ \boxed{K_i + U_i = K_f + U_f} \]
+\[ \tfrac{1}{2}mv_i^2 + U_i = \tfrac{1}{2}mv_f^2 + U_f \]
+พลังงานกลรวม $E_{\text{mech}} = K + U$ คงที่ตลอดการเคลื่อนที่
+\end{definebox}
+
+\begin{keybox}
+\textbf{วิธีใช้:} ตั้งตำแหน่งอ้างอิง $U = 0$ ที่สะดวก เขียน $K_i + U_i = K_f + U_f$
+แล้วแก้หาปริมาณที่ต้องการ — ไม่ต้องรู้เส้นทาง รู้แค่จุดเริ่มและจุดปลาย
+\end{keybox}
+
+\begin{examplebox}[8.1 — ลูกบอลตกอิสระ (Energy Method)]
+ลูกบอลมวล $m$ ถูกปล่อยจากความสูง $h$ เหนือพื้น
+จงหาความเร็วก่อนกระทบพื้นโดยใช้การอนุรักษ์พลังงาน
+
+% Simple diagram for falling ball
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % ground
+  \draw[thick] (-1,0) -- (3,0);
+  \fill[gray!20] (-1,-0.15) rectangle (3,0);
+  % ball at top
+  \fill[primaryblue] (1,2.5) circle (5pt);
+  \node[right, font=\small] at (1.15,2.5) {$v_i = 0$, $U_i = mgh$};
+  % ball at bottom
+  \fill[primaryblue!50] (1,0.15) circle (5pt);
+  \node[right, font=\small] at (1.15,0.15) {$v_f = ?$, $U_f = 0$};
+  % height
+  \draw[<->, thick, gray] (0.2,0) -- (0.2,2.5) node[midway, left, font=\small] {$h$};
+  % arrow showing motion
+  \draw[->, dashed, gray] (1,2.2) -- (1,0.4);
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+ตั้ง $U = 0$ ที่พื้น: \\
+จุดเริ่ม: $K_i = 0$,\quad $U_i = mgh$ \\
+จุดปลาย: $K_f = \tfrac{1}{2}mv_f^2$,\quad $U_f = 0$
+
+\[ K_i + U_i = K_f + U_f \implies 0 + mgh = \tfrac{1}{2}mv_f^2 + 0 \]
+\[ \boxed{v_f = \sqrt{2gh}} \]
+ผลลัพธ์เดียวกับที่ได้จากสมการจลนศาสตร์ แต่ไม่ต้องใช้ $a$ หรือ $t$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[8.2 — ลูกตุ้มแกว่ง]
+ลูกตุ้มมวล $m = 0.500$ kg เชือกยาว $L = 1.50$ m
+ดึงไปด้านข้างทำมุม $\theta = 40.0°$ กับแนวดิ่งแล้วปล่อย
+จงหาความเร็วที่จุดต่ำสุด
+
+% Pendulum FBD
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % pivot
+  \fill[gray!40] (-0.2,3.0) rectangle (0.2,3.2);
+  \draw[thick] (-0.2,3.0) -- (0.2,3.0);
+  % angled position
+  \draw[thick] (0,3.0) -- (1.3,1.6);
+  \fill[primaryblue] (1.3,1.6) circle (5pt);
+  \node[right, font=\small] at (1.4,1.6) {เริ่มต้น ($v=0$)};
+  % vertical reference
+  \draw[dashed, gray] (0,3.0) -- (0,1.0);
+  % arc
+  \draw[dashed, gray] (0,3.0) -- (0,1.5);
+  \fill[primaryblue!40] (0,1.5) circle (5pt);
+  \node[right, font=\small] at (0.1,1.5) {จุดต่ำสุด ($v_f$)};
+  % angle theta
+  \draw (0,2.4) arc[start angle=270, end angle=230, radius=0.6]
+    node[midway, left, font=\small] {$\theta$};
+  % height h
+  \draw[<->, thick, gray] (-0.5,1.5) -- (-0.5,1.6)
+    node[midway, left, font=\tiny] {};
+  \draw[<->, thick, gray] (-0.8,1.5) -- (-0.8,1.6);
+  % h label
+  \draw[<->, thick, gray] (-0.6,1.5) -- (-0.6,1.7)
+    node[midway, left, font=\small] {$h$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+ตั้ง $U = 0$ ที่จุดต่ำสุด
+
+ความสูง $h$ จากจุดต่ำสุดถึงตำแหน่งเริ่มต้น:
+\[ h = L - L\cos\theta = L(1 - \cos\theta) = 1.50(1 - \cos 40.0°) \]
+\[ h = 1.50(1 - 0.766) = 1.50 \times 0.234 = 0.351\ \text{m} \]
+
+การอนุรักษ์พลังงานกล ($K_i = 0$, $U_f = 0$):
+\[ mgh = \tfrac{1}{2}mv_f^2 \implies v_f = \sqrt{2gh}
+       = \sqrt{2(9.80)(0.351)} \approx \mathbf{2.62\ \text{m/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[8.3 — บล็อกและสปริงบนพื้นลื่น]
+บล็อกมวล $m = 0.500$ kg กดสปริง ($k = 800$ N/m)
+ระยะ $x_{\max} = 0.100$ m บนพื้นลื่น
+จงหาอัตราเร็วที่ตำแหน่ง $x = 0.050$ m ระหว่างคืนตัว
+
+\begin{solutionbox}
+ระบบโดดเดี่ยว แรงสปริงเป็นแรงอนุรักษ์:
+\[ K_i + U_{s,i} = K_f + U_{s,f} \]
+\[ 0 + \tfrac{1}{2}kx_{\max}^2 = \tfrac{1}{2}mv^2 + \tfrac{1}{2}kx^2 \]
+\[ v = \sqrt{\frac{k(x_{\max}^2 - x^2)}{m}}
+     = \sqrt{\frac{800(0.0100 - 0.0025)}{0.500}}
+     = \sqrt{\frac{6.00}{0.500}} = \mathbf{3.46\ \text{m/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{สถานการณ์ที่มีแรงเสียดทาน}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{ที่มาของ $\Delta E_{\text{int}} = f_k\,d$:}
+แรงเสียดทานจลน์ $f_k$ กระทำตลอดระยะเลื่อน $d$ ในทิศตรงข้ามการเคลื่อนที่
+งานที่แรงเสียดทานทำต่อวัตถุ = $-f_k d$ (งานลบ — ดูดพลังงาน)
+พลังงานนี้ไม่หายไป แต่เปลี่ยนเป็นความร้อน/เสียงในผิวสัมผัส:
+\[ \Delta E_{\text{int}} = f_k\,d \geq 0 \]
+
+\begin{definebox}[ระบบโดดเดี่ยว + แรงเสียดทาน — Eq. 8.14 และ 8.16]
+\[ \Delta K + \Delta U + \Delta E_{\text{int}} = 0 \]
+\[ \Delta E_{\text{int}} = f_k\,d \]
+รูปแบบใช้งาน (ตั้ง $U = 0$ ที่จุดสิ้นสุด):
+\[ \boxed{K_i + U_i = K_f + U_f + f_k d} \]
+\end{definebox}
+
+\begin{examplebox}[8.4 — กล่องไหลลงทางลาด (มีแรงเสียดทาน)]
+กล่องมวล $m = 3.00$ kg ไถลจากความสูง $h = 0.500$ m
+บนทางลาดยาว $L = 1.00$ m มุม $30.0°$
+มีแรงเสียดทานจลน์ $f_k = 5.00$ N จงหาความเร็วที่ปลายทางลาด
+
+% FBD incline with friction — Fig 8.7
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % incline
+  \fill[gray!20] (0,0) -- (3.5,0) -- (3.5,2.0) -- cycle;
+  \draw[thick] (0,0) -- (3.5,2.0);
+  \draw[thick] (0,0) -- (3.5,0);
+  % angle
+  \draw (0.8,0) arc[start angle=0, end angle=30, radius=0.8]
+    node[midway, right, font=\small] {$30°$};
+  % block
+  \fill[primaryblue!30, draw=primaryblue, thick] (1.6,0.95) rectangle (2.4,1.55);
+  \node[font=\small] at (2.0,1.25) {$m$};
+  % forces
+  \draw[->, thick, red] (2.0,1.25) -- (2.0,-0.1)
+    node[below, font=\small] {$mg$};
+  \draw[->, thick, green!60!black] (2.0,1.25) -- (2.55,2.0)
+    node[right, font=\small] {$n$};
+  \draw[->, thick, orange] (2.0,1.25) -- (1.2,0.8)
+    node[below, font=\small] {$f_k$};
+  % height h
+  \draw[<->, thick, gray] (3.7,0) -- (3.7,2.0)
+    node[midway, right, font=\small] {$h$};
+\end{tikzpicture}
+\end{center}
+
+\begin{solutionbox}
+ตั้ง $U = 0$ ที่ปลายทางลาด ($K_i = 0$, $U_f = 0$):
+\[ K_i + U_i = K_f + U_f + f_k L \]
+\[ 0 + mgh = \tfrac{1}{2}mv_f^2 + 0 + f_k L \]
+\begin{align*}
+  \tfrac{1}{2}mv_f^2 &= mgh - f_k L \\
+                     &= (3.00)(9.80)(0.500) - (5.00)(1.00) \\
+                     &= 14.7 - 5.00 = 9.70\ \text{J}
+\end{align*}
+\[ v_f = \sqrt{\frac{2 \times 9.70}{3.00}} = \sqrt{6.47} \approx \mathbf{2.54\ \text{m/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การเปลี่ยนพลังงานกลในแรงไม่อนุรักษ์}
+% ══════════════════════════════════════════════════════════════════════════════
+
+เมื่อระบบ\textbf{ไม่โดดเดี่ยว} (มีแรงภายนอก $W_{\text{other}}$ กระทำ)
+และ\textbf{มีแรงเสียดทาน} ด้วย สมการพลังงานครบถ้วน:
+
+\begin{definebox}[สมการพลังงานทั่วไปพร้อมแรงเสียดทาน — Eq. 8.17]
+\[ W_{\text{other}} = \Delta K + \Delta U + \Delta E_{\text{int}} \]
+\[ W_{\text{other}} = (K_f - K_i) + (U_f - U_i) + f_k d \]
+ใช้เมื่อมีแรงภายนอกที่ไม่อนุรักษ์ (นอกเหนือจากแรงเสียดทาน)
+เช่น แรงยก แรงเครื่องยนต์ แรงกล้ามเนื้อ
+\end{definebox}
+
+\begin{pitfallbox}[เลือกสมการให้ถูกต้อง]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ระบบโดดเดี่ยว + ไม่มีเสียดทาน: $K_i + U_i = K_f + U_f$
+  \item ระบบโดดเดี่ยว + มีเสียดทาน: $K_i + U_i = K_f + U_f + f_k d$
+  \item ระบบไม่โดดเดี่ยว: $W_{\text{other}} = \Delta K + \Delta U + f_k d$
+\end{itemize}
+\end{pitfallbox}
+
+\begin{examplebox}[8.5 — บล็อกถูกผลักขึ้นลาด (มีแรงภายนอก + เสียดทาน)]
+บล็อกมวล $m = 2.00$ kg อยู่ที่พื้น ($y = 0$)
+ถูกผลักด้วยแรง $F = 30.0$ N ขนานลาด ขึ้นทางลาดมุม $\theta = 30.0°$
+ระยะ $d = 3.00$ m มีแรงเสียดทาน $f_k = 6.00$ N
+เริ่มจากหยุดนิ่ง จงหาความเร็วปลาย
+
+\begin{solutionbox}
+ความสูงที่เพิ่มขึ้น: $h = d\sin 30° = 3.00 \times 0.500 = 1.50$ m
+
+แรงภายนอก: $W_F = Fd = (30.0)(3.00) = 90.0\ \text{J}$
+
+ใช้ $W_{\text{other}} = \Delta K + \Delta U + f_k d$:
+\begin{align*}
+  90.0 &= \tfrac{1}{2}mv_f^2 - 0 + mgh + f_k d \\
+  90.0 &= \tfrac{1}{2}(2.00)v_f^2 + (2.00)(9.80)(1.50) + (6.00)(3.00) \\
+  90.0 &= v_f^2 + 29.4 + 18.0 = v_f^2 + 47.4
+\end{align*}
+\[ v_f^2 = 90.0 - 47.4 = 42.6 \implies v_f = \sqrt{42.6} \approx \mathbf{6.53\ \text{m/s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{กำลัง}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{กำลัง (power)} วัดว่าพลังงานถูกถ่ายโอนเร็วแค่ไหน
+เครื่องยนต์สองเครื่องที่ทำงาน $W$ เท่ากันแต่เวลาต่างกัน
+มีกำลังต่างกัน
+
+\begin{definebox}[กำลัง — Eq. 8.21 และ 8.22]
+\textbf{กำลังเฉลี่ย:}
+\[ \bar{P} = \frac{W}{\Delta t} \]
+\textbf{กำลังขณะหนึ่ง (Instantaneous Power):}
+\[ P = \frac{dW}{dt} = \vec{F}\cdot\vec{v} = Fv\cos\theta \]
+หน่วย: $1\ \text{วัตต์ (W)} = 1\ \text{J/s}$
+
+หน่วยอื่น: $1\ \text{hp} = 746\ \text{W}$ \quad
+$1\ \text{kWh} = 3.60 \times 10^6\ \text{J}$
+\end{definebox}
+
+\begin{examplebox}[8.6 — กำลังของรถยนต์บนทางราบ]
+รถยนต์มวล $1000$ kg วิ่งด้วยความเร็วคงตัว $v = 30.0$ m/s
+แรงต้านรวม $F_R = 800$ N จงหากำลังของเครื่องยนต์
+
+\begin{solutionbox}
+ความเร็วคงตัว $\Rightarrow \sum F = 0$: แรงขับ $F = F_R = 800$ N
+
+กำลังขณะหนึ่ง ($\theta = 0°$ ระหว่างแรงกับความเร็ว):
+\[ P = Fv = (800)(30.0) = \mathbf{24\,000\ \text{W}} = 24.0\ \text{kW} \approx 32.2\ \text{hp} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 2 — EXERCISES
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}
+\end{center}
+
+\begin{exercisebox}[E8.1]
+ลูกบอลมวล $m = 0.300$ kg ตกจากหน้าผาสูง $h = 30.0$ m
+ละเลยแรงต้านอากาศ จงหา:
+
+\textbf{(ก)} พลังงานจลน์ขณะกระทบพื้น \\
+\textbf{(ข)} ความเร็วขณะกระทบพื้น \\
+\textbf{(ค)} ความเร็วที่ความสูง $15.0$ m
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E8.2]
+ลูกตุ้มมวล $m = 0.200$ kg เชือกยาว $L = 2.00$ m แกว่งจากมุม $\theta_0 = 30.0°$
+จากแนวดิ่ง จงหาอัตราเร็วที่จุดต่ำสุด และแรงดึงเชือก ณ จุดนั้น
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E8.3]
+นักสกีมวล $m = 60.0$ kg ไถลจากยอดเขาสูง $h = 50.0$ m
+มีแรงเสียดทานทำให้สูญเสียพลังงาน $8000$ J ระหว่างทาง
+จงหาความเร็วที่ปลายทางลาด (ระดับพื้น)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E8.4]
+บล็อกมวล $m = 2.00$ kg กดสปริง ($k = 1000$ N/m) ระยะ $x = 0.200$ m
+บนพื้นลื่น แล้วปล่อย จงหา:
+
+\textbf{(ก)} อัตราเร็วที่ตำแหน่งสมดุล \\
+\textbf{(ข)} อัตราเร็วที่ $x = 0.100$ m
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E8.5]
+เครื่องยนต์ทำงาน $W = 150$ kJ ในเวลา $t = 10.0$ s
+จงหากำลังเฉลี่ย (ในวัตต์และแรงม้า)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E8.6]
+วัตถุมวล $m = 5.00$ kg ถูกลากบนพื้น ($\mu_k = 0.250$) ด้วยแรง $F = 30.0$ N
+แนวระดับ ระยะ $d = 8.00$ m
+
+\textbf{(ก)} งานสุทธิ \\
+\textbf{(ข)} พลังงานความร้อนที่เกิดจากแรงเสียดทาน \\
+\textbf{(ค)} ความเร็วปลาย (เริ่มจากหยุดนิ่ง)
+\end{exercisebox}
+\scratch
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PART 3 — HOMEWORK PROBLEMS
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  {\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}
+\end{center}
+
+\begin{problembox}[P8.1]
+ลูกตุ้มมวล $m = 0.400$ kg เชือกยาว $L = 1.20$ m
+แกว่งจาก $\theta_0 = 50.0°$ ไม่มีแรงเสียดทาน
+
+\textbf{(ก)} จงหาความเร็วที่จุดต่ำสุด \\
+\textbf{(ข)} จงหาความสูงสูงสุดที่ลูกตุ้มจะขึ้นถึงอีกด้านหนึ่ง \\
+\textbf{(ค)} จงหาแรงดึงเชือกที่จุดต่ำสุด
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P8.2]
+นักสกีมวล $m = 80.0$ kg เริ่มจากหยุดนิ่งบนยอดเขาสูง $H = 100$ m
+ไถลลงทางลาดยาว $L = 400$ m มีแรงเสียดทาน ($\mu_k = 0.100$)
+จงหาความเร็วที่ปลายทางลาด (หามุมทางลาดก่อน)
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P8.3]
+บล็อกมวล $m = 1.50$ kg ไถลลงลาดมุม $\theta = 35.0°$
+ยาว $d = 2.00$ m มีแรงเสียดทาน $\mu_k = 0.200$
+จากนั้นเคลื่อนต่อบนพื้นราบแล้วชนสปริง ($k = 500$ N/m)
+จงหาระยะที่สปริงถูกกดมากที่สุด
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P8.4]
+ลิฟต์มวล $m_L = 1200$ kg ต่อด้วยสายเคเบิลผ่านรอกกับน้ำหนักถ่วง
+$m_c = 950$ kg เครื่องยนต์ดึงลิฟต์ขึ้น $h = 10.0$ m
+ในเวลา $t = 15.0$ s ด้วยความเร็วคงตัว มีแรงเสียดทาน $F_f = 100$ N
+
+\textbf{(ก)} จงหากำลังของเครื่องยนต์ \\
+\textbf{(ข)} จงหางานทั้งหมดที่เครื่องยนต์ทำ
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P8.5]
+หินมวล $m = 2.00$ kg ถูกยิงแนวดิ่งขึ้นด้วยความเร็ว $v_i = 20.0$ m/s
+จากความสูง $h_0 = 5.00$ m เหนือพื้น มีแรงต้านอากาศ $F_{\text{air}} = 3.00$ N (คงตัว)
+
+\textbf{(ก)} จงหาความสูงสูงสุดที่หินขึ้นถึง \\
+\textbf{(ข)} จงหาความเร็วขณะกระทบพื้น
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P8.6]
+รถจักรยานยนต์มวลรวม $m = 200$ kg วิ่งขึ้นทางลาดมุม $\theta = 10.0°$
+ด้วยความเร็วคงตัว $v = 15.0$ m/s แรงต้านทานรวม $F_R = 150$ N
+
+\textbf{(ก)} จงหากำลังของเครื่องยนต์ (ในหน่วย kW และ hp) \\
+\textbf{(ข)} ถ้าเครื่องยนต์ใช้กำลังเพิ่มเป็น 2 เท่า และแรงต้านคงเดิม
+จงหาความเร่งของรถที่ความเร็ว $15.0$ m/s
+\end{problembox}
+\scratch[8]
+
+\vspace{0.5cm}
+\begin{keybox}
+\textbf{เฉลยตัวเลข:} \\
+P8.1: (ก) $v \approx 3.06$ m/s \quad
+      (ข) $h_{\max} = L(1-\cos 50°) \approx 0.449$ m \quad
+      (ค) $T \approx 5.70$ N \\
+P8.2: $\theta = \sin^{-1}(100/400) = 14.5°$;\quad $v_f \approx 37.3$ m/s \\
+P8.3: $x_{\max} \approx 0.277$ m \\
+P8.4: (ก) $P \approx 18.0$ kW \quad (ข) $W \approx 270$ kJ \\
+P8.5: (ก) $h_{\max} \approx 22.8$ m เหนือพื้น \quad (ข) $v_f \approx 18.7$ m/s \\
+P8.6: (ก) $P \approx 6.60$ kW $\approx 8.85$ hp \quad (ข) $a \approx 3.00$ m/s$^2$
+\end{keybox}
+
+\end{document}

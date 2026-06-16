@@ -1,0 +1,1036 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 4 — การเคลื่อนที่ใน 2 มิติ}
+\fancyfoot[C]{\small\thepage}
+
+% ── Section format ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}
+  [\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{sectionblue}}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+\newtcolorbox{definebox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{pitfallbox}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=pitfallred,
+  title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{examplebox}[1][]{
+  enhanced, breakable,
+  colback=lightgold!60, colframe=examplegold,
+  fonttitle=\bfseries\color{examplegold},
+  attach boxed title to top left={yshift=-2mm, xshift=6mm},
+  boxed title style={colback=white, colframe=examplegold, boxrule=0.5pt},
+  title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},
+  top=8pt, bottom=5pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{solutionbox}{
+  enhanced, breakable,
+  colback=white, colframe=examplegold!40,
+  title={\bfseries\color{examplegold} วิธีทำ},
+  top=5pt, bottom=5pt, left=8pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{keybox}{
+  enhanced,
+  colback=primaryblue!8, colframe=primaryblue!30,
+  top=4pt, bottom=4pt, left=8pt, right=8pt,
+  boxrule=0.4pt
+}
+
+\newtcolorbox{exercisebox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=sectionblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=sectionblue,
+  title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+\newtcolorbox{problembox}[1][]{
+  enhanced, breakable,
+  colback=white, colframe=primaryblue,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={โจทย์\ifx\relax#1\relax\else\ #1\fi},
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  boxrule=0.6pt
+}
+
+% ── Scratch space ─────────────────────────────────────────────────────────────
+\newcommand{\scratch}[1][6]{%
+  \vskip 5pt%
+  \foreach \i in {1,...,#1}{%
+    \vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}%
+  }%
+  \vskip 6pt%
+}
+
+% ── Line breaking ─────────────────────────────────────────────────────────────
+\emergencystretch=2em
+
+% ── Numbering ────────────────────────────────────────────────────────────────
+\renewcommand{\theequation}{4.\arabic{equation}}
+\renewcommand{\thesection}{4.\arabic{section}}
+
+% ── Vector commands ───────────────────────────────────────────────────────────
+\newcommand{\ihat}{\hat{\imath}}
+\newcommand{\jhat}{\hat{\jmath}}
+\newcommand{\khat}{\hat{k}}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4, angle=45, opacity=0.12,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 4}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries การเคลื่อนที่ใน 2 มิติ}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Motion in Two Dimensions}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+
+  \vspace{2cm}
+
+  \begin{tcolorbox}[
+    enhanced,
+    colback=lightblue, colframe=primaryblue,
+    width=0.72\linewidth,
+    boxrule=0.7pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+  ]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{4.1} & เวกเตอร์ตำแหน่ง ความเร็ว และความเร่ง \\[4pt]
+      \textbf{4.2} & การเคลื่อนที่ 2 มิติ ความเร่งคงตัว \\[4pt]
+      \textbf{4.3} & การเคลื่อนที่แบบโปรเจกไทล์ \\[4pt]
+      \textbf{4.4} & การเคลื่อนที่แบบวงกลมสม่ำเสมอ \\[4pt]
+      \textbf{4.5} & ความเร่งในแนวสัมผัสและรัศมี \\[4pt]
+      \textbf{4.6} & ความเร็วสัมพัทธ์ \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  INTRODUCTION
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primaryblue!10, colframe=primaryblue,
+  title={\bfseries\color{white} บทนำ},
+  colbacktitle=primaryblue,
+  top=6pt, bottom=6pt
+]
+บทนี้ขยายจากการเคลื่อนที่แนวตรง (บทที่ 2) มาสู่การเคลื่อนที่ใน\textbf{ระนาบสองมิติ}
+กุญแจสำคัญคือ \textbf{แกน $x$ และแกน $y$ แยกจากกัน} — ใช้สมการจลนศาสตร์แยกทีละแกน
+แล้วรวมผลลัพธ์กลับเป็นเวกเตอร์ด้วยทฤษฎีบทพีทาโกรัส
+
+หัวข้อสำคัญ: \textbf{โปรเจกไทล์} (ประยุกต์ใช้ตกอิสระในแนว $y$ + ความเร็วคงตัวในแนว $x$)
+และ\textbf{วงกลมสม่ำเสมอ} (ความเร็วคงที่ แต่ทิศทางเปลี่ยน จึงมีความเร่งอยู่เสมอ)
+\end{tcolorbox}
+
+\vspace{0.3cm}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{0}
+\section{เวกเตอร์ตำแหน่ง ความเร็ว และความเร่ง}
+% ══════════════════════════════════════════════════════════════════════════════
+
+ในบทที่ 2 เราบอกตำแหน่งของอนุภาคด้วยตัวเลขเพียงตัวเดียวบนแกน $x$
+ในบทนี้เราขยายมาสู่\textbf{ระนาบ $xy$} ซึ่งต้องใช้ \textbf{เวกเตอร์ตำแหน่ง} $\vec{r}$
+ลากจากจุดกำเนิดไปยังอนุภาค:
+\[ \vec{r} = x\ihat + y\jhat \]
+
+เมื่ออนุภาคเคลื่อนจากจุด $A$ ถึง $B$ ตามเส้นทางโค้ง (รูป~4.1)
+\textbf{การกระจัด} $\Delta\vec{r}$ คือความต่างของเวกเตอร์ตำแหน่ง:
+
+\begin{definebox}[การกระจัดและความเร็วเฉลี่ย]
+\[ \Delta\vec{r} \equiv \vec{r}_f - \vec{r}_i \qquad (4.1) \]
+\textbf{ความเร็วเฉลี่ย}ในช่วงเวลา $\Delta t$:
+\[ \vec{v}_{avg} \equiv \frac{\Delta\vec{r}}{\Delta t} \qquad (4.2) \]
+ทิศของ $\vec{v}_{avg}$ ขนานกับ $\Delta\vec{r}$ และขนาดของ $\Delta\vec{r}$ \textbf{น้อยกว่า}ระยะทางตามเส้นทาง
+\end{definebox}
+
+% --- Fig 4.1: particle path with position vectors ---
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+  \draw[->, thick] (-0.2,0) -- (5.8,0) node[right, font=\small] {$x$};
+  \draw[->, thick] (0,-0.2) -- (0,3.8) node[above, font=\small] {$y$};
+  \draw[thick, gray!55, dashed]
+    plot[smooth, tension=0.65]
+    coordinates {(0.9,0.5) (1.7,1.6) (3.0,2.6) (4.8,2.1)};
+  \node[font=\small, gray] at (2.5,3.1) {เส้นทาง};
+  \draw[->, very thick, color=primaryblue]
+    (0,0) -- (0.9,0.5) node[midway, below left, font=\small] {$\vec{r}_i$};
+  \draw[->, very thick, color=examplegold]
+    (0,0) -- (4.8,2.1) node[midway, above left, font=\small] {$\vec{r}_f$};
+  \draw[->, very thick, color=pitfallred]
+    (0.9,0.5) -- (4.8,2.1) node[midway, above, font=\small, color=pitfallred] {$\Delta\vec{r}$};
+  \fill[primaryblue] (0.9,0.5) circle (3pt);
+  \node[below left, font=\small] at (0.9,0.5) {$A\ (t_i)$};
+  \fill[examplegold] (4.8,2.1) circle (3pt);
+  \node[above right, font=\small] at (4.8,2.1) {$B\ (t_f)$};
+  \fill[black] (0,0) circle (2pt) node[below left, font=\small] {$O$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{ความเร็วขณะหนึ่ง:} เมื่อ $\Delta t \to 0$ จุด $B$ เข้าใกล้จุด $A$ ทิศของ $\Delta\vec{r}$ เข้าสู่\textbf{แนวสัมผัส}ของเส้นทาง ณ จุด $A$ ดังนั้น:
+
+\begin{definebox}[ความเร็วขณะหนึ่ง]
+\[ \vec{v} \equiv \lim_{\Delta t \to 0} \frac{\Delta\vec{r}}{\Delta t} = \frac{d\vec{r}}{dt} = v_x\ihat + v_y\jhat \qquad (4.3) \]
+ทิศของ $\vec{v}$ \textbf{สัมผัสเส้นทางเสมอ} \quad ขนาด: $v = |\vec{v}| = \sqrt{v_x^2 + v_y^2}$, \quad มุม: $\theta = \tan^{-1}(v_y/v_x)$
+\end{definebox}
+
+\textbf{ความเร่ง:} เมื่ออนุภาคเคลื่อนจาก $A$ ถึง $B$ ความเร็วเปลี่ยนจาก $\vec{v}_i$ เป็น $\vec{v}_f$
+การเปลี่ยนแปลงนี้คือ $\Delta\vec{v} = \vec{v}_f - \vec{v}_i$ ซึ่งสร้างได้ด้วยการวางหางเวกเตอร์ทั้งสองที่จุดเดียวกัน:
+
+% --- Δv vector triangle ---
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Panel 1: vi at A and vf at B (shown at their separate origins)
+  \node[font=\small, gray, above] at (0.9,1.75) {ณ จุด $A$};
+  \fill[black] (0.9,0) circle (2pt);
+  \draw[->, very thick, primaryblue] (0.9,0) -- (1.65,1.65)
+    node[left, font=\small] {$\vec{v}_i$};
+
+  \node[font=\small, gray, above] at (4.1,1.3) {ณ จุด $B$};
+  \fill[black] (4.1,0) circle (2pt);
+  \draw[->, very thick, examplegold] (4.1,0) -- (5.35,0.85)
+    node[right, font=\small] {$\vec{v}_f$};
+
+  % arrow + label separating panels
+  \node[font=\normalsize, gray] at (6.6,0.8) {$\Rightarrow$};
+
+  % Panel 2: tail-to-tail showing Δv
+  \node[font=\small, gray, above] at (8.6,1.75) {สร้าง $\Delta\vec{v}$};
+  \fill[black] (7.8,0) circle (2pt);
+  \draw[->, very thick, primaryblue] (7.8,0) -- (8.55,1.65)
+    node[left, font=\small] {$\vec{v}_i$};
+  \draw[->, very thick, examplegold] (7.8,0) -- (9.05,0.85)
+    node[right, font=\small] {$\vec{v}_f$};
+  \draw[->, very thick, pitfallred] (8.55,1.65) -- (9.05,0.85)
+    node[midway, right, font=\small, color=pitfallred, xshift=2pt] {$\Delta\vec{v}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definebox}[ความเร่งขณะหนึ่ง]
+\textbf{ความเร่งเฉลี่ย:} $\displaystyle\vec{a}_{avg} = \frac{\Delta\vec{v}}{\Delta t} = \frac{\vec{v}_f - \vec{v}_i}{t_f - t_i} \qquad (4.4)$
+
+\textbf{ความเร่งขณะหนึ่ง:}
+\[ \vec{a} \equiv \lim_{\Delta t \to 0} \frac{\Delta\vec{v}}{\Delta t} = \frac{d\vec{v}}{dt} = a_x\ihat + a_y\jhat \qquad (4.5) \]
+ความเร่งสามารถเปลี่ยน\textbf{ขนาด}, \textbf{ทิศทาง} หรือ\textbf{ทั้งสอง}ของความเร็ว ในการเคลื่อนที่เป็นเส้นโค้ง $\vec{a}$ ไม่จำเป็นต้องขนานกับ $\vec{v}$
+\end{definebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การเคลื่อนที่ 2 มิติ ความเร่งคงตัว}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{หลักการสำคัญ:} การเคลื่อนที่ 2 มิติที่มีความเร่งคงตัวสามารถมองเป็น
+\textbf{การเคลื่อนที่สองแบบอิสระต่อกัน} — แกน $x$ และแกน $y$ ไม่มีผลต่อกัน
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % top row (ก): y = 3.5 — constant vx only
+  \node[font=\small\bfseries, color=primaryblue, left] at (-0.3,3.5) {(ก)};
+  \foreach \xi in {0,1.3,2.6,3.9,5.2} {
+    \fill[gray!45] (\xi,3.5) circle (7pt);
+    \draw[->, thick, pitfallred] (\xi,3.5) -- (\xi+0.85,3.5);
+  }
+  \node[right, font=\small, color=pitfallred] at (6.1,3.5) {$v_x$ คงตัว};
+  % bottom row (ข): y = 0 — both vx and growing vy (max 2.0, clears top row by 1.5)
+  \node[font=\small\bfseries, color=primaryblue, left] at (-0.3,0) {(ข)};
+  \foreach \xi in {0,1.3,2.6,3.9,5.2} {
+    \fill[gray!45] (\xi,0) circle (7pt);
+    \draw[->, thick, pitfallred] (\xi,0) -- (\xi+0.85,0);
+  }
+  \draw[->, thick, primaryblue] (1.3,0) -- (1.3,0.5);
+  \draw[->, thick, primaryblue] (2.6,0) -- (2.6,1.0);
+  \draw[->, thick, primaryblue] (3.9,0) -- (3.9,1.5);
+  \draw[->, thick, primaryblue] (5.2,0) -- (5.2,2.0);
+  \node[right, font=\small, color=primaryblue] at (6.1,0.2) {$v_y$ เพิ่มขึ้น};
+  \node[right, font=\small, color=pitfallred] at (6.1,-0.35) {$v_x$ ยังคงเดิม};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}
+ภาพ (ก): ลูกฮอกกี้เคลื่อนที่ด้วย $v_x$ คงตัว \quad
+ภาพ (ข): หลังเป่าลมในแนว $y$ — $v_x$ \textbf{ไม่เปลี่ยน} เพราะแรงในแนว $y$ ไม่มีผลต่อแนว $x$
+\end{keybox}
+
+\textbf{การหาสมการเวกเตอร์:} เริ่มจากสมการจลนศาสตร์แยกทีละแกน แล้วรวมเป็นรูปเวกเตอร์
+
+\noindent\textbf{ความเร็ว} — จากแกน $x$: $v_{xf} = v_{xi} + a_x t$ และแกน $y$: $v_{yf} = v_{yi} + a_y t$ รวมกัน:
+\begin{align*}
+  \vec{v}_f &= (v_{xi} + a_x t)\ihat + (v_{yi} + a_y t)\jhat \\
+            &= (v_{xi}\ihat + v_{yi}\jhat) + (a_x\ihat + a_y\jhat)\,t
+\end{align*}
+
+\begin{definebox}[สมการเวกเตอร์ ความเร่งคงตัว 2 มิติ]
+\[ \vec{v}_f = \vec{v}_i + \vec{a}\,t \qquad (4.8) \]
+
+\noindent\textbf{ตำแหน่ง} — จากแกน $x$: $x_f = x_i + v_{xi}t + \tfrac{1}{2}a_x t^2$ และแกน $y$: $y_f = y_i + v_{yi}t + \tfrac{1}{2}a_y t^2$ รวมกัน:
+\[ \vec{r}_f = (x_i\ihat + y_i\jhat) + (v_{xi}\ihat + v_{yi}\jhat)\,t + \tfrac{1}{2}(a_x\ihat + a_y\jhat)\,t^2 \]
+\[ \boxed{\vec{r}_f = \vec{r}_i + \vec{v}_i\,t + \tfrac{1}{2}\vec{a}\,t^2} \qquad (4.9) \]
+
+สมการทั้งสองเป็นรูปเวกเตอร์ของสมการบทที่ 2 (Eq.~2.13 และ 2.16)
+\end{definebox}
+
+\begin{examplebox}[4.1 — การเคลื่อนที่ในระนาบ $xy$]
+อนุภาคเริ่มที่จุดกำเนิด ($t=0$) ด้วย $v_{xi} = 20.0$ m/s, $v_{yi} = -15.0$ m/s
+ความเร่งคงตัว $a_x = 4.00$ m/s$^2$, $a_y = 0$
+
+\textbf{(ก)} หาเวกเตอร์ความเร็วที่ $t = 5.00$ s (ขนาดและทิศทาง)
+
+\textbf{(ข)} หาเวกเตอร์ตำแหน่งที่ $t = 5.00$ s
+
+\begin{solutionbox}
+\textbf{(ก)} ใช้ Eq.~4.8:
+\begin{align*}
+  v_{xf} &= 20.0 + (4.00)(5.00) = 40.0\ \text{m/s}\\
+  v_{yf} &= -15.0 + 0 = -15.0\ \text{m/s}
+\end{align*}
+\[ \vec{v}_f = (40.0\ihat - 15.0\jhat)\ \text{m/s} \]
+\[ |\vec{v}_f| = \sqrt{40.0^2+15.0^2} \approx 42.7\ \text{m/s} \qquad
+   \theta = \tan^{-1}\!\left(\frac{15.0}{40.0}\right) = 20.6°\ \text{ใต้แนวระดับ} \]
+
+\textbf{(ข)} ใช้ Eq.~4.9:
+\begin{align*}
+  x_f &= 0 + (20.0)(5.00) + \tfrac{1}{2}(4.00)(5.00)^2 = 100 + 50.0 = 150\ \text{m}\\
+  y_f &= 0 + (-15.0)(5.00) + 0 = -75.0\ \text{m}
+\end{align*}
+\[ \vec{r}_f = (150\ihat - 75.0\jhat)\ \text{m} \qquad
+   |\vec{r}_f| = \sqrt{150^2+75.0^2} = 75\sqrt{5} \approx 168\ \text{m} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การเคลื่อนที่แบบโปรเจกไทล์}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\textbf{โปรเจกไทล์} = วัตถุที่เคลื่อนที่ในอากาศโดยมีแรงโน้มถ่วงเพียงอย่างเดียว (ละเลยแรงต้านอากาศ)
+เส้นทางของโปรเจกไทล์เป็น\textbf{พาราโบลา} เสมอ เพราะ:
+\begin{itemize}[noitemsep, leftmargin=1.5em]
+  \item แกน $x$: ใช้โมเดล\textit{อนุภาคความเร็วคงตัว} — $a_x = 0$, ดังนั้น $v_x = v_i\cos\theta_i$ คงตัวตลอด
+  \item แกน $y$: ใช้โมเดล\textit{อนุภาคความเร่งคงตัว} — $a_y = -g$, ตกอิสระในแนวดิ่ง
+\end{itemize}
+
+% --- Fig 4.7: parabolic trajectory with velocity component vectors at 5 points ---
+\begin{center}
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+\begin{axis}[
+  width=12cm, height=6.5cm,
+  xmin=-1, xmax=13, ymin=-1, ymax=5,
+  xtick=\empty, ytick=\empty,
+  axis lines=left, clip=false,
+  axis line style={->, thick},
+  xlabel={$x$}, ylabel={$y$},
+  every axis x label/.style={at={(axis description cs:1.02,0)}, anchor=west},
+  every axis y label/.style={at={(axis description cs:0,1.02)}, anchor=south},
+]
+  % parabola: y = 1.6x/3 - (1.6/30)x^2, peak at x=6, y=1.6*2 = 3.2
+  \addplot[thick, color=primaryblue, domain=0:12, samples=150] {1.067*x - 0.0889*x^2};
+
+  % velocity vectors at 5 points: A(0,0), B(2,1.71), C(6,3.2), D(9,2.4), E(12,0)
+  % vx = const (length 1.0), vy changes
+  % A: vx=1, vy=1.6 (ratio matches slope at x=0: dy/dx=1.067)
+  \draw[->, thick, pitfallred]
+    (axis cs:0,0) -- (axis cs:1.0,0) node[below, font=\scriptsize, color=pitfallred] {$v_x$};
+  \draw[->, thick, primaryblue]
+    (axis cs:0,0) -- (axis cs:0,1.6) node[left, font=\scriptsize, color=primaryblue] {$v_y$};
+  \draw[->, very thick, examplegold]
+    (axis cs:0,0) -- (axis cs:1.0,1.6) node[left, font=\scriptsize, color=examplegold] {$\vec{v}_i$};
+  \node[font=\scriptsize, below left] at (axis cs:0.15,0.2) {$\theta_i$};
+
+  % B: x=3, y= 1.067*3-0.0889*9 = 3.2-0.8 = 2.4
+  \draw[->, thick, pitfallred]
+    (axis cs:3,2.4) -- (axis cs:4.0,2.4);
+  \draw[->, thick, primaryblue]
+    (axis cs:3,2.4) -- (axis cs:3,3.5) node[left, font=\scriptsize, color=primaryblue] {$v_y$};
+  \draw[->, very thick, examplegold]
+    (axis cs:3,2.4) -- (axis cs:4.0,3.5);
+
+  % C: peak x=6, y=3.2, vy=0
+  \fill[pitfallred] (axis cs:6,3.2) circle (3pt);
+  \draw[->, thick, pitfallred]
+    (axis cs:6,3.2) -- (axis cs:7.0,3.2) node[above, font=\scriptsize, color=pitfallred] {$\vec{v}$};
+  \node[font=\scriptsize, color=pitfallred, above] at (axis cs:5.5,3.4) {$v_y{=}0$};
+
+  % D: x=9, y=1.067*9-0.0889*81 = 9.6-7.2 = 2.4 (symmetric to B)
+  \draw[->, thick, pitfallred]
+    (axis cs:9,2.4) -- (axis cs:10.0,2.4);
+  \draw[->, thick, primaryblue]
+    (axis cs:9,2.4) -- (axis cs:9,1.3);
+  \draw[->, very thick, examplegold]
+    (axis cs:9,2.4) -- (axis cs:10.0,1.3);
+
+  % E: x=12, y=0 (symmetric to A)
+  \draw[->, thick, pitfallred]
+    (axis cs:12,0) -- (axis cs:13,0);
+  \draw[->, thick, primaryblue]
+    (axis cs:12,0) -- (axis cs:12,-1.6) node[right, font=\scriptsize, color=primaryblue] {$v_y$};
+  \draw[->, very thick, examplegold]
+    (axis cs:12,0) -- (axis cs:13,-1.6) node[right, font=\scriptsize, color=examplegold] {$\vec{v}_f$};
+
+  % labels
+  \node[font=\scriptsize, color=gray] at (axis cs:0.3,-0.5) {$A$};
+  \node[font=\scriptsize, color=gray] at (axis cs:3.3,2.0) {$B$};
+  \node[font=\scriptsize, color=gray] at (axis cs:6.3,2.8) {$C$};
+  \node[font=\scriptsize, color=gray] at (axis cs:9.3,2.0) {$D$};
+  \node[font=\scriptsize, color=gray] at (axis cs:12.3,-0.5) {$E$};
+
+  % note: vx constant
+  \node[font=\scriptsize, color=pitfallred, align=center] at (axis cs:6,-0.7)
+    {$v_x$ คงตัวตลอด (ลูกศรแนวนอนยาวเท่ากัน)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{definebox}[สมการโปรเจกไทล์ (ตั้งจุดกำเนิดที่จุดยิง)]
+\begin{align*}
+  v_{xi} &= v_i\cos\theta_i \qquad & v_{yi} &= v_i\sin\theta_i \\
+  v_x &= v_i\cos\theta_i \quad \text{(คงตัวตลอด)} & v_y &= v_i\sin\theta_i - g\,t \\
+  x &= v_i\cos\theta_i \cdot t & y &= v_i\sin\theta_i \cdot t - \tfrac{1}{2}g\,t^2
+\end{align*}
+\end{definebox}
+
+\subsection*{การหาความสูงสูงสุด $h$ และพิสัย $R$}
+
+พิจารณากรณีพิเศษ: ยิงจากพื้นและตกที่ระดับเดิม ($y_i = y_f = 0$)
+
+\textbf{หา $h$:} ที่จุดสูงสุด $v_y = 0$ แทนเข้าในสมการความเร็วแนว $y$:
+\[ v_y = v_i\sin\theta_i - g\,t_A = 0 \quad\Rightarrow\quad t_A = \frac{v_i\sin\theta_i}{g} \]
+แทน $t_A$ เข้าในสมการตำแหน่งแนว $y$ ($y_A = h$):
+\begin{align*}
+  h &= v_i\sin\theta_i \cdot \frac{v_i\sin\theta_i}{g} - \frac{1}{2}g\left(\frac{v_i\sin\theta_i}{g}\right)^2
+     = \frac{v_i^2\sin^2\theta_i}{g} - \frac{v_i^2\sin^2\theta_i}{2g}
+\end{align*}
+
+\textbf{หา $R$:} จุดตก $B$ อยู่ที่เวลา $t_B = 2t_A$ (สมมาตร) และ $x_B = R$:
+\begin{align*}
+  R &= v_i\cos\theta_i \cdot 2t_A = v_i\cos\theta_i \cdot \frac{2v_i\sin\theta_i}{g}
+     = \frac{2v_i^2\sin\theta_i\cos\theta_i}{g}
+\end{align*}
+ใช้เอกลักษณ์ $\sin 2\theta = 2\sin\theta\cos\theta$:
+
+\begin{definebox}[ความสูงสูงสุด $h$ และพิสัย $R$ (ยิงและตกที่ระดับเดียวกัน)]
+\[ h = \frac{v_i^2\sin^2\theta_i}{2g} \qquad (4.12) \qquad R = \frac{v_i^2\sin 2\theta_i}{g} \qquad (4.13) \]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $R$ สูงสุดเมื่อ $\theta_i = 45°$ (เพราะ $\sin 90° = 1$ มีค่าสูงสุด)
+  \item มุม $\theta$ และ $(90°-\theta)$ ให้ $R$ เท่ากัน เช่น $30°$ และ $60°$
+  \item \textbf{ใช้ได้เฉพาะ}เมื่อจุดยิงและจุดตกอยู่\textbf{ระดับเดียวกัน}
+\end{itemize}
+\end{definebox}
+
+% --- Fig 4.10: multiple launch angles ---
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11cm, height=6cm,
+  xmin=0, xmax=100, ymin=0, ymax=50,
+  xlabel={$x$ (m)}, ylabel={$y$ (m)},
+  axis lines=left, clip=true,
+  grid=both, grid style={line width=0.2pt, draw=gray!12},
+  tick label style={font=\small},
+  xlabel style={font=\small},
+  ylabel style={font=\small},
+]
+  % vi = 30 m/s, g = 9.8 m/s^2
+  % theta=15: y = 0.2679x - 0.005836x^2, R=45.9
+  \addplot[thick, color=gray!70, domain=0:45.9, samples=100] {0.2679*x - 0.005836*x^2};
+  \node[font=\scriptsize, color=gray] at (axis cs:23,7) {$15°$};
+  % theta=30: y = 0.5774x - 0.007259x^2, R=79.5
+  \addplot[thick, color=sectionblue, domain=0:79.5, samples=100] {0.5774*x - 0.007259*x^2};
+  \node[font=\scriptsize, color=sectionblue] at (axis cs:42,22) {$30°$};
+  % theta=45: y = x - 0.01089x^2, R=91.8
+  \addplot[very thick, color=primaryblue, domain=0:91.8, samples=100] {x - 0.01089*x^2};
+  \node[font=\scriptsize, color=primaryblue] at (axis cs:50,27) {$45°$};
+  % theta=60: y = 1.7321x - 0.02178x^2, R=79.5
+  \addplot[thick, color=sectionblue, dashed, domain=0:79.5, samples=100] {1.7321*x - 0.02178*x^2};
+  \node[font=\scriptsize, color=sectionblue] at (axis cs:30,40) {$60°$};
+  % theta=75: y = 3.732x - 0.08127x^2, R=45.9
+  \addplot[thick, color=gray!70, dashed, domain=0:45.9, samples=100] {3.732*x - 0.08127*x^2};
+  \node[font=\scriptsize, color=gray] at (axis cs:15,44) {$75°$};
+  % Note
+  \node[font=\scriptsize, align=center, color=gray] at (axis cs:70,42)
+    {$v_i = 30$ m/s\\$30°$ กับ $60°$ ให้ $R$ เท่ากัน};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{pitfallbox}[โปรเจกไทล์]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $v_x = v_i\cos\theta_i$ \textbf{คงตัวตลอด} — แรงโน้มถ่วงกระทำในแนว $y$ เท่านั้น
+  \item ที่จุดสูงสุด: $v_y = 0$ แต่ $v_x \neq 0$ และ $a_y = -g$ ยังคงอยู่ — วัตถุยังมีความเร่ง
+  \item สูตร $h$ และ $R$ ใช้ได้เฉพาะเมื่อ\textbf{จุดยิงและจุดตกอยู่ระดับเดียวกัน}
+  \item กรณีทั่วไป: หา $t$ จาก $y_f = \ldots$ ก่อน แล้วหา $x_f$ และ $\vec{v}_f$ ทีหลัง
+\end{itemize}
+\end{pitfallbox}
+
+\begin{examplebox}[4.2 — ยิงแนวระดับจากหน้าผา]
+ปล่อยหินออกในแนวระดับจากยอดหน้าผาสูง $H = 45.0$ m ด้วยความเร็ว $v_{xi} = 20.0$ m/s ($v_{yi} = 0$)
+
+\textbf{(ก)} ใช้เวลาเท่าใดถึงพื้น? \quad
+\textbf{(ข)} ตกห่างจากฐานหน้าผาเท่าใด? \quad
+\textbf{(ค)} ความเร็วก่อนกระทบพื้น?
+
+\begin{solutionbox}
+ตั้งจุดกำเนิดที่จุดปล่อย แกน $y$ ชี้ขึ้น ดังนั้น $y_f = -45.0$ m
+
+\textbf{(ก)} $y_f = -\tfrac{1}{2}gt^2$:
+\[ -45.0 = -\tfrac{1}{2}(9.80)t^2 \quad\Rightarrow\quad t = \sqrt{\frac{2(45.0)}{9.80}} \approx 3.03\ \text{s} \]
+
+\textbf{(ข)} $x_f = v_{xi}\,t = (20.0)(3.03) \approx 60.6\ \text{m}$
+
+\textbf{(ค)} $v_x = 20.0$ m/s (คงตัว), \quad $v_y = -(9.80)(3.03) = -29.7$ m/s
+\[ |\vec{v}_f| = \sqrt{20.0^2 + 29.7^2} \approx 35.8\ \text{m/s} \qquad
+   \theta = \tan^{-1}\!\left(\frac{29.7}{20.0}\right) \approx 56.0°\ \text{ใต้แนวระดับ} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[4.3 — ยิงเฉียงจากยอดตึก]
+ขว้างก้อนหินขึ้นในมุม $\theta_i = 30.0°$ เหนือแนวระดับ ด้วย $v_i = 20.0$ m/s
+จากยอดตึกสูง $45.0$ m เหนือพื้น
+
+\textbf{(ก)} หาเวลาที่หินถึงพื้น \qquad \textbf{(ข)} หาความเร็วก่อนกระทบพื้น
+
+\begin{solutionbox}
+ตั้งจุดกำเนิดที่จุดยิง แกน $y$ ชี้ขึ้น:
+\[ v_{xi} = 20.0\cos30.0° = 17.3\ \text{m/s} \qquad v_{yi} = 20.0\sin30.0° = 10.0\ \text{m/s} \]
+พื้นอยู่ที่ $y_f = -45.0$ m
+
+\textbf{(ก)} $y_f = v_{yi}t - \tfrac{1}{2}gt^2$:
+\[ -45.0 = 10.0\,t - 4.90\,t^2 \quad\Rightarrow\quad 4.90t^2 - 10.0t - 45.0 = 0 \]
+\[ t = \frac{10.0 + \sqrt{10.0^2 + 4(4.90)(45.0)}}{2(4.90)} = \frac{10.0 + \sqrt{982}}{9.80} \approx \frac{41.3}{9.80} \approx 4.22\ \text{s} \]
+
+\textbf{(ข)} $v_{xf} = 17.3$ m/s, \quad $v_{yf} = 10.0 - (9.80)(4.22) = -31.4$ m/s
+\[ |\vec{v}_f| = \sqrt{17.3^2 + 31.4^2} \approx 35.8\ \text{m/s} \qquad
+   \theta = \tan^{-1}\!\left(\frac{31.4}{17.3}\right) \approx 61.1°\ \text{ใต้แนวระดับ} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{การเคลื่อนที่แบบวงกลมสม่ำเสมอ}
+% ══════════════════════════════════════════════════════════════════════════════
+
+วัตถุเคลื่อนที่เป็นวงกลมด้วย\textbf{อัตราเร็วคงตัว} $v$ แต่\textbf{ทิศทางของ $\vec{v}$ เปลี่ยนตลอดเวลา}
+ดังนั้นจึงมีความเร่งอยู่เสมอ เราเรียกว่า \textbf{ความเร่งสู่ศูนย์กลาง} (centripetal acceleration)
+
+\textbf{การพิสูจน์ $a_c = v^2/r$ ด้วยสามเหลี่ยมคล้าย:}
+
+% --- 3-panel Fig 4.15 equivalent ---
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Panel (a): circle with car
+  \draw[thick, primaryblue] (0,0) circle (1.5);
+  \fill[black] (0,0) circle (2pt) node[below, font=\scriptsize] {$O$};
+  \coordinate (A) at (40:1.5);
+  \coordinate (B) at (90:1.5);
+  \fill[examplegold] (A) circle (3pt) node[right, font=\scriptsize] {$A$};
+  \fill[examplegold] (B) circle (3pt) node[above right, font=\scriptsize] {$B$};
+  \draw[->, very thick, pitfallred] (A) -- ++(130:1.1) node[left, font=\scriptsize] {$\vec{v}_i$};
+  \draw[->, very thick, pitfallred] (B) -- ++(180:1.1) node[left, font=\scriptsize] {$\vec{v}_f$};
+  \draw[thin, dashed, gray] (0,0) -- (A);
+  \draw[thin, dashed, gray] (0,0) -- (B);
+  \node[font=\scriptsize, gray] at (0.55, 1.1) {$\Delta\theta$};
+  \node[font=\scriptsize] at (0,-2.0) {(ก) อนุภาคบนวงกลม};
+
+  % Panel (b): position triangle
+  \begin{scope}[xshift=4.2cm]
+    \fill[black] (0,0) circle (2pt) node[below, font=\scriptsize] {$O$};
+    \draw[->, very thick, primaryblue] (0,0) -- (1.2,-0.5) node[below, font=\scriptsize] {$\vec{r}_i$};
+    \draw[->, very thick, examplegold] (0,0) -- (0.5,1.3) node[left, font=\scriptsize] {$\vec{r}_f$};
+    \draw[->, very thick, gray] (1.2,-0.5) -- (0.5,1.3) node[midway, right, font=\scriptsize] {$|\Delta\vec{r}|$};
+    \node[font=\scriptsize, gray] at (0.35,-0.05) {$\Delta\theta$};
+    \node[font=\scriptsize] at (0.85,-1.1) {(ข) สามเหลี่ยม $\vec{r}$};
+    \node[font=\scriptsize, primaryblue] at (-0.3,0.7) {$r$};
+    \node[font=\scriptsize, examplegold] at (1.0,0.5) {$r$};
+  \end{scope}
+
+  % Panel (c): velocity triangle
+  \begin{scope}[xshift=7.5cm]
+    \fill[black] (0,0) circle (2pt);
+    \draw[->, very thick, primaryblue] (0,0) -- (1.2,-0.5) node[below, font=\scriptsize] {$\vec{v}_i$};
+    \draw[->, very thick, examplegold] (0,0) -- (0.5,1.3) node[left, font=\scriptsize] {$\vec{v}_f$};
+    \draw[->, very thick, pitfallred] (1.2,-0.5) -- (0.5,1.3)
+      node[midway, right, font=\scriptsize, color=pitfallred] {$|\Delta\vec{v}|$};
+    \node[font=\scriptsize, gray] at (0.35,-0.05) {$\Delta\theta$};
+    \node[font=\scriptsize] at (0.85,-1.1) {(ค) สามเหลี่ยม $\vec{v}$};
+    \node[font=\scriptsize, primaryblue] at (-0.3,0.7) {$v$};
+    \node[font=\scriptsize, examplegold] at (1.0,0.5) {$v$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+สังเกตว่าสามเหลี่ยม (ข) และ (ค) เป็น\textbf{สามเหลี่ยมคล้ายกัน} (isosceles, มุมที่จุดยอดเท่ากัน $\Delta\theta$) ดังนั้น:
+\[
+  \frac{|\Delta\vec{v}|}{v} = \frac{|\Delta\vec{r}|}{r}
+  \quad\Rightarrow\quad
+  |\Delta\vec{v}| = \frac{v\,|\Delta\vec{r}|}{r}
+\]
+หารด้วย $\Delta t$:
+\[
+  |\vec{a}_{avg}| = \frac{|\Delta\vec{v}|}{\Delta t} = \frac{v}{r}\cdot\frac{|\Delta\vec{r}|}{\Delta t}
+\]
+เมื่อ $\Delta t \to 0$: $|\Delta\vec{r}|/\Delta t \to v$ และทิศของ $\Delta\vec{v}$ ชี้เข้าหาจุดศูนย์กลาง ดังนั้น:
+
+\begin{definebox}[ความเร่งสู่ศูนย์กลางและคาบ]
+\[ a_c = \frac{v^2}{r} \quad \text{(ชี้เข้าหาจุดศูนย์กลาง)} \qquad (4.14) \]
+\[ T = \frac{2\pi r}{v} \quad \text{(คาบ)} \qquad (4.15) \qquad
+   \omega = \frac{2\pi}{T} = \frac{v}{r} \quad \text{(ความเร็วเชิงมุม, rad/s)} \qquad (4.16) \]
+รวม Eq.~4.14 กับ Eq.~4.15: $\;v = r\omega\;$ และ $\;a_c = r\omega^2 = \dfrac{4\pi^2 r}{T^2}\qquad(4.17\text{--}4.18)$
+\end{definebox}
+
+\begin{pitfallbox}[วงกลมสม่ำเสมอ]
+$\vec{v}$ ชี้\textbf{สัมผัส}วงกลม (ตั้งฉากกับรัศมี) — $\vec{a}_c$ ชี้\textbf{เข้าหาจุดศูนย์กลาง} ทั้งสองตั้งฉากกันเสมอ
+
+``อัตราเร็วคงตัว'' $\neq$ ``ความเร็วคงตัว'' — ทิศทางเปลี่ยน จึงมีความเร่งอยู่เสมอ
+
+ขนาดของ $\vec{a}_c$ คงตัว แต่\textbf{ทิศทางของ $\vec{a}_c$ เปลี่ยนตลอดเวลา} (หันตามวัตถุที่เคลื่อนรอบวง)
+\end{pitfallbox}
+
+\begin{examplebox}[4.4 — วงกลมสม่ำเสมอ]
+รถยนต์แล่นในวงโค้งรัศมี $r = 200$ m ด้วยอัตราเร็วคงตัว $v = 25.0$ m/s
+
+\textbf{(ก)} หาความเร่งสู่ศูนย์กลาง \qquad \textbf{(ข)} หาคาบและความเร็วเชิงมุม
+
+\begin{solutionbox}
+\textbf{(ก)}
+\[ a_c = \frac{v^2}{r} = \frac{(25.0)^2}{200} = \frac{625}{200} = 3.13\ \text{m/s}^2 \]
+
+\textbf{(ข)}
+\[ T = \frac{2\pi r}{v} = \frac{2\pi(200)}{25.0} \approx 50.3\ \text{s} \qquad
+   \omega = \frac{v}{r} = \frac{25.0}{200} = 0.125\ \text{rad/s} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ความเร่งในแนวสัมผัสและรัศมี}
+% ══════════════════════════════════════════════════════════════════════════════
+
+เมื่อวัตถุเคลื่อนที่เป็นเส้นโค้งและ\textbf{อัตราเร็วเปลี่ยน} เวกเตอร์ความเร่งรวม $\vec{a}$
+สามารถแยกได้เป็นสองส่วนที่ตั้งฉากกัน ณ ทุกจุดของเส้นทาง:
+
+% --- Fig 4.16: at and ar at 3 points on curved path ---
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+  % curved path
+  \draw[thick, gray!50]
+    plot[smooth, tension=0.6]
+    coordinates {(-0.5,0.2) (0.5,0) (2.0,0.5) (3.5,1.8) (4.5,3.0)};
+
+  % Point A (x≈0.5, y≈0)
+  \fill[primaryblue] (0.5,0) circle (3pt) node[below, font=\scriptsize] {$A$};
+  \draw[->, very thick, pitfallred]   (0.5,0) -- (1.5,0)   node[right, font=\scriptsize] {$a_t$};
+  \draw[->, very thick, primaryblue]  (0.5,0) -- (0.5,1.0) node[left, font=\scriptsize] {$a_r$};
+  \draw[->, very thick, examplegold]  (0.5,0) -- (1.5,1.0) node[right, font=\scriptsize] {$\vec{a}$};
+
+  % Point B (x≈2.0, y≈0.5)
+  \fill[primaryblue] (2.0,0.5) circle (3pt) node[below, font=\scriptsize] {$B$};
+  \draw[->, very thick, pitfallred]   (2.0,0.5) -- (2.7,1.2) node[right, font=\scriptsize] {$a_t$};
+  \draw[->, very thick, primaryblue]  (2.0,0.5) -- (1.3,1.2) node[left, font=\scriptsize] {$a_r$};
+  \draw[->, very thick, examplegold]  (2.0,0.5) -- (2.0,1.9) node[above, font=\scriptsize] {$\vec{a}$};
+
+  % Point C (x≈3.5, y≈1.8)
+  \fill[primaryblue] (3.5,1.8) circle (3pt) node[right, font=\scriptsize] {$C$};
+  \draw[->, very thick, pitfallred]   (3.5,1.8) -- (3.9,2.6) node[right, font=\scriptsize] {$a_t$};
+  \draw[->, very thick, primaryblue]  (3.5,1.8) -- (2.7,2.2) node[left, font=\scriptsize] {$a_r$};
+  \draw[->, very thick, examplegold]  (3.5,1.8) -- (3.1,3.0) node[above, font=\scriptsize] {$\vec{a}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{definebox}[ความเร่งสัมผัส ($a_t$) และรัศมี ($a_r$)]
+\[ \vec{a} = \vec{a}_t + \vec{a}_r \qquad (4.19) \]
+\[ a_t = \left|\frac{dv}{dt}\right| \quad \text{(แนวสัมผัส — เปลี่ยน\textbf{ขนาด}ของความเร็ว)} \qquad (4.20) \]
+\[ a_r = -\frac{v^2}{r} \quad \text{(แนวรัศมี ชี้เข้าหาศูนย์กลาง — เปลี่ยน\textbf{ทิศ}ของความเร็ว)} \qquad (4.21) \]
+\[ |\vec{a}| = \sqrt{a_t^2 + a_r^2} \]
+กรณีพิเศษ: วงกลมสม่ำเสมอ — $a_t = 0$ จึงเหลือแค่ $a_r = a_c = v^2/r$
+\end{definebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{ความเร็วสัมพัทธ์}
+% ══════════════════════════════════════════════════════════════════════════════
+
+ความเร็วของวัตถุขึ้นอยู่กับ\textbf{กรอบอ้างอิง}ของผู้สังเกต ผู้สังเกตสองคนที่เคลื่อนที่สัมพัทธ์กัน
+จะวัดความเร็วของวัตถุชิ้นเดียวกันได้ต่างกัน แต่ทั้งสองถูกต้องในกรอบของตน
+
+\textbf{การสร้างสมการ:} ตั้งต้นที่เวลา $t=0$ จุดกำเนิดของกรอบ $S_A$ และ $S_B$ ตรงกัน
+ที่เวลา $t$ จุดกำเนิดของ $S_B$ อยู่ห่างจาก $S_A$ เป็น $\vec{v}_{BA}\,t$ ดังนั้น:
+
+% --- Reference frames diagram (Fig 4.20 equivalent) ---
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % frame SA
+  \draw[->, thick] (-0.2,0) -- (6,0) node[right, font=\small] {$x_A$};
+  \fill[black] (0,0) circle (2.5pt) node[below, font=\small] {$A$};
+  % frame SB (moving)
+  \fill[primaryblue] (2.0,0) circle (2.5pt) node[below, font=\small, color=primaryblue] {$B$};
+  \draw[->, thick, primaryblue] (2.0,0) -- (3.6,0)
+    node[below, font=\small, color=primaryblue] {$\vec{v}_{BA}$};
+  % particle P
+  \fill[pitfallred] (5,2.2) circle (3pt) node[right, font=\small] {$P$};
+  % r_PA
+  \draw[->, very thick, gray] (0,0) -- (5,2.2)
+    node[midway, above left, font=\small] {$\vec{r}_{PA}$};
+  % r_PB
+  \draw[->, very thick, primaryblue] (2.0,0) -- (5,2.2)
+    node[midway, above right, font=\small, color=primaryblue] {$\vec{r}_{PB}$};
+  % v_BA*t
+  \draw[dashed, gray!50] (0,0) -- (2,0);
+  \node[font=\scriptsize, gray] at (1.0,0.2) {$\vec{v}_{BA}\,t$};
+\end{tikzpicture}
+\end{center}
+
+จากรูปเห็นว่า:
+\[ \vec{r}_{PA} = \vec{r}_{PB} + \vec{v}_{BA}\,t \qquad (4.22) \]
+
+\textbf{หาสมการความเร็ว} โดยอนุพันธ์ Eq.~4.22 เทียบกับ $t$ ($\vec{v}_{BA}$ คงตัว):
+\[ \frac{d\vec{r}_{PA}}{dt} = \frac{d\vec{r}_{PB}}{dt} + \vec{v}_{BA} \]
+
+\begin{definebox}[สมการการแปลง Galilean (ความเร็วสัมพัทธ์)]
+\[ \vec{u}_{PA} = \vec{u}_{PB} + \vec{v}_{BA} \qquad (4.23) \]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $\vec{u}_{PA}$ = ความเร็วของวัตถุ $P$ วัดจากกรอบ $A$
+  \item $\vec{u}_{PB}$ = ความเร็วของวัตถุ $P$ วัดจากกรอบ $B$
+  \item $\vec{v}_{BA}$ = ความเร็วของกรอบ $B$ เทียบกับกรอบ $A$
+  \item สังเกต: subscript ด้านในของฝั่งขวา ($B, B$) ตัดกัน เหลือ subscript ด้านนอก ($P, A$)
+\end{itemize}
+\textbf{หมายเหตุ:} ผู้สังเกตทั้งสองวัดความเร่งได้เท่ากัน ($\vec{a}_{PA} = \vec{a}_{PB}$) เพราะ $\vec{v}_{BA}$ คงตัว
+\end{definebox}
+
+% --- River crossing diagram (Fig 4.21 equivalent) ---
+\begin{center}
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+  % River banks
+  \fill[gray!15] (-0.3,-0.3) rectangle (5.5,0);
+  \fill[gray!15] (-0.3,2.8) rectangle (5.5,3.1);
+  \node[font=\small, gray] at (0.5,-0.15) {ฝั่งใต้};
+  \node[font=\small, gray] at (0.5,2.95) {ฝั่งเหนือ};
+
+  % Panel (a): boat heads north, drifts east
+  \node[font=\small\bfseries, color=primaryblue] at (1.5,3.4) {(ก) หัวเรือชี้เหนือ};
+  \draw[->, very thick, primaryblue] (1.5,0) -- (1.5,2.5)
+    node[left, font=\small] {$\vec{v}_{br}$};
+  \draw[->, very thick, examplegold] (1.5,0) -- (2.75,0)
+    node[below, font=\small] {$\vec{v}_{rE}$};
+  \draw[->, very thick, pitfallred] (1.5,0) -- (2.75,2.5)
+    node[above right, font=\small, color=pitfallred] {$\vec{v}_{bE}$};
+  \draw[dashed, gray!50] (1.5,2.5) -- (2.75,2.5);
+  \draw[dashed, gray!50] (2.75,0) -- (2.75,2.5);
+
+  % Panel (b): boat aims upstream to go straight
+  \node[font=\small\bfseries, color=primaryblue] at (4.5,3.4) {(ข) ข้ามตรง};
+  \draw[->, very thick, primaryblue] (4.5,0) -- (3.75,2.5)
+    node[left, font=\small] {$\vec{v}_{br}$};
+  \draw[->, very thick, examplegold] (4.5,0) -- (5.25,0)
+    node[below, font=\small] {$\vec{v}_{rE}$};
+  \draw[->, very thick, pitfallred] (4.5,0) -- (4.5,2.5)
+    node[right, font=\small, color=pitfallred] {$\vec{v}_{bE}$};
+  \draw[dashed, gray!50] (3.75,2.5) -- (4.5,2.5);
+  \draw[dashed, gray!50] (5.25,0) -- (4.5,0);
+  \node[font=\small, gray] at (4.1,0.5) {$\phi$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}[4.5 — เรือข้ามแม่น้ำ]
+เรือว่ายในน้ำนิ่งได้ $v_{br} = 10.0$ km/h กระแสน้ำไหลไปทางตะวันออก $v_{rE} = 5.00$ km/h
+
+\textbf{(ก)} ถ้าหัวเรือชี้ตรงเหนือ หาความเร็วของเรือเทียบกับฝั่ง
+
+\textbf{(ข)} ถ้าต้องการให้เรือเดินทางตรงเหนือพอดี ต้องหันหัวเรือเท่าใด? ความเร็วจริงเป็นเท่าใด?
+
+\begin{solutionbox}
+\textbf{(ก)} หัวเรือชี้เหนือ:
+\[ \vec{v}_{bE} = \vec{v}_{br} + \vec{v}_{rE} = 10.0\jhat + 5.00\ihat\ \text{km/h} \]
+\[ |\vec{v}_{bE}| = \sqrt{10.0^2+5.00^2} = \sqrt{125} \approx 11.2\ \text{km/h} \]
+\[ \theta = \tan^{-1}\!\left(\frac{5.00}{10.0}\right) = 26.6°\ \text{ทางตะวันออกจากเหนือ} \]
+
+\textbf{(ข)} ต้องการ $\vec{v}_{bE}$ ชี้เหนือพอดี — หันหัวเรือเฉียงทางตะวันตก มุม $\phi$:
+\[ \sin\phi = \frac{v_{rE}}{v_{br}} = \frac{5.00}{10.0} = 0.500 \quad\Rightarrow\quad \phi = 30.0°\ \text{ทางตะวันตกจากเหนือ} \]
+\[ v_{bE} = \sqrt{v_{br}^2 - v_{rE}^2} = \sqrt{100-25.0} = \sqrt{75.0} \approx 8.66\ \text{km/h} \]
+\end{solutionbox}
+\end{examplebox}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  ส่วนที่ 2 — แบบฝึกหัดในคลาส
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}\\[0.6em]
+  {\fontsize{18}{24}\selectfont\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\\[0.3em]
+  {\normalsize\color{gray} In-Class Exercises}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}
+\end{center}
+\vspace{0.5cm}
+
+\begin{exercisebox}[E4.1 — เวกเตอร์ตำแหน่งและความเร็ว]
+ตำแหน่งของอนุภาคในระนาบ $xy$ คือ $\vec{r}(t) = (3.00t^2 - 2.00)\ihat + (4.00t - 1.00)\jhat$ m
+
+\textbf{(ก)} หาเวกเตอร์ความเร็ว $\vec{v}(t)$
+
+\textbf{(ข)} หาขนาดและทิศทางของความเร็วที่ $t = 2.00$ s
+
+\textbf{(ค)} หาเวกเตอร์ตำแหน่งที่ $t = 2.00$ s
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E4.2 — สมการการเคลื่อนที่ 2 มิติ]
+อนุภาคเริ่มที่ $(2.00,\ {-3.00})$ m ด้วย $\vec{v}_i = (4.00\ihat + 5.00\jhat)$ m/s
+มีความเร่งคงตัว $\vec{a} = (2.00\ihat - 1.00\jhat)$ m/s$^2$
+
+\textbf{(ก)} หาเวกเตอร์ตำแหน่งที่ $t = 3.00$ s
+
+\textbf{(ข)} หาเวกเตอร์ความเร็วที่ $t = 3.00$ s (ขนาดและทิศทาง)
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E4.3 — โปรเจกไทล์แนวระดับ]
+ปล่อยลูกบอลในแนวระดับจากความสูง $H = 30.0$ m ด้วยความเร็ว $v_{xi} = 20.0$ m/s
+
+\textbf{(ก)} ใช้เวลาเท่าใดถึงพื้น?
+
+\textbf{(ข)} ลูกบอลตกห่างจากจุดปล่อย (ในแนวระดับ) เท่าใด?
+
+\textbf{(ค)} ความเร็วก่อนกระทบพื้น (ขนาดและมุม)
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E4.4 — โปรเจกไทล์เฉียง]
+ยิงโปรเจกไทล์จากพื้นด้วย $v_i = 30.0$ m/s ที่มุม $\theta_i = 37.0°$
+(จุดยิงและจุดตกอยู่ระดับเดียวกัน)
+
+\textbf{(ก)} หาความสูงสูงสุด $h$ \qquad \textbf{(ข)} หาพิสัย $R$
+
+\textbf{(ค)} หาความเร็วที่ $t = 2.00$ s (ขนาดและทิศทาง)
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E4.5 — วงกลมสม่ำเสมอ]
+วัตถุผูกเชือกแล่นเป็นวงกลมรัศมี $r = 0.800$ m ในระนาบราบ ทำรอบครบ $T = 1.50$ s
+
+\textbf{(ก)} หาอัตราเร็ว $v$ ของวัตถุ
+
+\textbf{(ข)} หาความเร่งสู่ศูนย์กลาง $a_c$
+\end{exercisebox}
+\scratch
+
+\vspace{0.35cm}
+
+\begin{exercisebox}[E4.6 — ความเร็วสัมพัทธ์]
+เครื่องบินบินด้วยความเร็ว $v_{pa} = 250$ km/h เทียบกับอากาศ หันหน้าไปทางเหนือ
+ลมพัดไปทางตะวันออกด้วย $v_w = 60.0$ km/h
+
+\textbf{(ก)} หาความเร็วของเครื่องบินเทียบกับพื้นดิน (ขนาดและทิศทาง)
+
+\textbf{(ข)} นักบินต้องหันหัวเครื่องไปทางใดถ้าต้องการให้เส้นทางจริงชี้ตรงเหนือ?
+\end{exercisebox}
+\scratch
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  ส่วนที่ 3 — โจทย์บ้าน
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+\begin{center}
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}\\[0.6em]
+  {\fontsize{18}{24}\selectfont\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\\[0.3em]
+  {\normalsize\color{gray} Homework Problems}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.65\linewidth}{1.5pt}}
+\end{center}
+\vspace{0.5cm}
+
+\begin{problembox}[P4.1 — ความเร็วและความเร่งใน 2 มิติ]
+ตำแหน่งของวัตถุกำหนดโดย $x = (2.00t^3 - 3.00t)$ m และ $y = (1.50t^2 + 4.00)$ m
+
+\textbf{(ก)} หา $\vec{v}(t)$ และ $\vec{a}(t)$
+
+\textbf{(ข)} หาขนาดของความเร็วและความเร่งที่ $t = 2.00$ s
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P4.2 — ตำแหน่งและความเร็ว 2 มิติ]
+วัตถุเริ่มที่จุดกำเนิดด้วย $\vec{v}_i = (6.00\ihat - 3.00\jhat)$ m/s
+ความเร่งคงตัว $\vec{a} = (-1.00\ihat + 2.00\jhat)$ m/s$^2$
+
+หา (ก) ตำแหน่ง และ (ข) ความเร็ว ที่ $t = 4.00$ s พร้อมระบุขนาดและทิศทาง
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P4.3 — ยิงออกจากหน้าผา]
+ยิงโปรเจกไทล์ในแนวระดับจากหน้าผาสูง $h = 80.0$ m ด้วย $v_i = 30.0$ m/s
+
+\textbf{(ก)} เวลาที่ตกถึงพื้น \qquad
+\textbf{(ข)} ระยะห่างในแนวระดับจากฐานหน้าผา \qquad
+\textbf{(ค)} ความเร็วก่อนกระทบพื้น
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P4.4 — พิสัยและมุมยิง]
+ยิงลูกปืนด้วย $v_i = 300$ m/s (ละเลยแรงต้านอากาศ)
+
+\textbf{(ก)} หาพิสัยสูงสุดที่เป็นไปได้
+
+\textbf{(ข)} มุมยิง $30.0°$ และ $60.0°$ ให้พิสัยเท่ากันหรือไม่? อธิบายโดยใช้สูตร $R$
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P4.5 — วงกลมสม่ำเสมอ: รถบนทางโค้ง]
+รถยนต์แล่นผ่านทางโค้งมนรัศมี $r = 120$ m ความเร่งสู่ศูนย์กลางต้องไม่เกิน $0.500\,g$
+
+\textbf{(ก)} ความเร็วสูงสุดที่ปลอดภัย
+
+\textbf{(ข)} ถ้าเพิ่มความเร็วเป็น 2 เท่า ความเร่งสู่ศูนย์กลางเปลี่ยนอย่างไร?
+\end{problembox}
+\scratch[8]
+
+\vspace{0.35cm}
+
+\begin{problembox}[P4.6 — ความเร็วสัมพัทธ์: ข้ามแม่น้ำ]
+แม่น้ำกว้าง $d = 200$ m กระแสน้ำ $v_{rE} = 3.00$ m/s เรือว่ายในน้ำนิ่ง $v_{br} = 5.00$ m/s
+
+\textbf{(ก)} ถ้าหัวเรือตั้งฉากกับฝั่ง เรือจะลอยไปทางปลายน้ำเท่าใดเมื่อถึงฝั่งตรงข้าม?
+
+\textbf{(ข)} ถ้าต้องการข้ามตรง ต้องหันหัวเรือกี่องศา? ใช้เวลาเท่าใด?
+\end{problembox}
+\scratch[8]
+
+\vspace{0.7cm}
+
+% ── เฉลยตัวเลข ──────────────────────────────────────────────────────────────
+\begin{center}
+  \textcolor{primaryblue}{\rule{0.5\linewidth}{0.8pt}}\\[0.4em]
+  {\small\bfseries\color{primaryblue} เฉลยตัวเลข (Numerical Answers)}\\[0.4em]
+  \textcolor{primaryblue}{\rule{0.5\linewidth}{0.8pt}}
+\end{center}
+
+\vspace{0.4cm}
+
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}p{1.3cm}p{4.2cm}p{9.0cm}@{}}
+  \toprule
+  \textbf{ข้อ} & \textbf{หัวข้อ} & \textbf{เฉลย} \\
+  \midrule
+  P4.1 & ความเร็วและความเร่ง 2D &
+    $|\vec{v}|_{t=2} = \sqrt{21^2+6^2} \approx 21.8$ m/s;\quad
+    $|\vec{a}|_{t=2} = \sqrt{24^2+3^2} \approx 24.2$ m/s$^2$ \\
+  P4.2 & ตำแหน่งและความเร็ว &
+    $\vec{r} = (16.0\ihat + 4.00\jhat)$ m;\quad
+    $\vec{v} = (2.00\ihat + 5.00\jhat)$ m/s;\quad $|\vec{v}| \approx 5.39$ m/s \\
+  P4.3 & ยิงจากหน้าผา &
+    (ก) $t \approx 4.04$ s;\quad (ข) $x \approx 121$ m;\quad
+    (ค) $|\vec{v}| \approx 49.7$ m/s,\quad $52.8°$ ใต้แนวระดับ \\
+  P4.4 & พิสัยสูงสุด &
+    (ก) $R_{\max} = v_i^2/g \approx 9{,}180$ m ที่ $\theta = 45°$;\quad
+    (ข) ใช่ $\sin(2\times30°) = \sin(2\times60°) = \sin60°$ \\
+  P4.5 & รถบนทางโค้ง &
+    (ก) $v_{\max} = \sqrt{0.500\times9.80\times120} \approx 24.2$ m/s;\quad
+    (ข) เพิ่มขึ้น 4 เท่า \\
+  P4.6 & ข้ามแม่น้ำ &
+    (ก) $d' = 120$ m ทางปลายน้ำ;\quad
+    (ข) หันหัวเรือ $36.9°$ ทางต้นน้ำ, $t = 50.0$ s \\
+  \bottomrule
+\end{tabular}
+
+\end{document}

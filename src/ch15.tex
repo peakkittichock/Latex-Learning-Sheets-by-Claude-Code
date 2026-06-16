@@ -1,0 +1,359 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 15 — การสั่นแบบฮาร์มอนิก}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{15.\arabic{equation}}
+\renewcommand{\thesection}{15.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 15}\\[0.5em]
+  {\fontsize{20}{26}\selectfont\bfseries การสั่นแบบฮาร์มอนิก}\\[0.3em]
+  {\fontsize{13}{18}\selectfont\color{gray} Oscillatory Motion}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{15.1} & การเคลื่อนที่ฮาร์มอนิกอย่างง่าย (SHM) \\[4pt]
+      \textbf{15.2} & แบบจำลองอนุภาค SHM \\[4pt]
+      \textbf{15.3} & พลังงานของ SHM \\[4pt]
+      \textbf{15.4} & เปรียบเทียบ SHM กับการเคลื่อนที่วงกลม \\[4pt]
+      \textbf{15.5} & ลูกตุ้มนาฬิกา \\[4pt]
+      \textbf{15.6} & การสั่นแบบหน่วง \\[4pt]
+      \textbf{15.7} & การสั่นแบบถูกบังคับและการสั่นพ้อง \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+บทนี้ศึกษาการสั่นที่เกิดซ้ำเป็นคาบ โดยเฉพาะ\textbf{การสั่นแบบฮาร์มอนิกอย่างง่าย (SHM)}
+ซึ่งพบในสปริง ลูกตุ้ม คลื่น และระบบควอนตัม
+การสั่นอธิบายด้วยฟังก์ชันไซน์/โคไซน์ของเวลา
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{การเคลื่อนที่ฮาร์มอนิกอย่างง่าย}
+
+\begin{definebox}[SHM — สปริง-มวล]
+มวล $m$ ติดสปริงค่าคงที่ $k$ บนพื้นเรียบ แรงคืนรูป:
+\[ F = -kx \quad \text{(กฎฮุค — SHM)} \]
+สมการการเคลื่อนที่: $ma = -kx \implies \ddot{x} + \omega^2 x = 0$
+
+\textbf{ความถี่เชิงมุม:} $\omega = \sqrt{\dfrac{k}{m}}$ \quad \textbf{คาบ:} $T = 2\pi\sqrt{\dfrac{m}{k}}$
+
+\textbf{ความถี่:} $f = \dfrac{1}{T} = \dfrac{\omega}{2\pi}$
+\end{definebox}
+
+\section{แบบจำลองอนุภาค SHM}
+
+\begin{definebox}[สมการ SHM]
+ตำแหน่ง ความเร็ว และความเร่งเป็นฟังก์ชันของเวลา:
+\[ x(t) = A\cos(\omega t + \phi) \]
+\[ v(t) = -A\omega\sin(\omega t + \phi) \]
+\[ a(t) = -A\omega^2\cos(\omega t + \phi) = -\omega^2 x \]
+
+$A$ = แอมพลิจูด (m), $\phi$ = เฟสเริ่มต้น (rad)
+
+ความเร็วสูงสุด: $v_{max} = A\omega$ \quad (ที่ $x = 0$)
+
+ความเร่งสูงสุด: $a_{max} = A\omega^2$ \quad (ที่ $x = \pm A$)
+\end{definebox}
+
+\begin{examplebox}[15.1 — สปริง-มวล]
+มวล $m = 0.500$ kg ติดสปริง $k = 20.0$ N/m ดึงออก $A = 0.100$ m แล้วปล่อย
+จงหา (a) $\omega$ และ $T$ (b) $v_{max}$ (c) $a_{max}$
+
+\begin{solutionbox}
+(a) $\omega = \sqrt{k/m} = \sqrt{20.0/0.500} = \mathbf{6.32\ \text{rad/s}}$
+\quad $T = 2\pi/\omega = 2\pi/6.32 = \mathbf{0.993\ \text{s}}$
+
+(b) $v_{max} = A\omega = (0.100)(6.32) = \mathbf{0.632\ \text{m/s}}$
+
+(c) $a_{max} = A\omega^2 = (0.100)(6.32)^2 = (0.100)(40.0) = \mathbf{4.00\ \text{m/s}^2}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{พลังงานของ SHM}
+
+\begin{definebox}[พลังงาน SHM]
+พลังงานจลน์และพลังงานศักย์ยืดหยุ่น:
+\[ K = \tfrac{1}{2}mv^2 = \tfrac{1}{2}m\omega^2 A^2\sin^2(\omega t + \phi) = \tfrac{1}{2}k(A^2 - x^2) \]
+\[ U = \tfrac{1}{2}kx^2 = \tfrac{1}{2}kA^2\cos^2(\omega t + \phi) \]
+
+\textbf{พลังงานรวม} (คงที่):
+\[ E = K + U = \tfrac{1}{2}kA^2 \]
+
+ความเร็วที่ตำแหน่ง $x$: $v = \pm\omega\sqrt{A^2 - x^2}$
+\end{definebox}
+
+\begin{examplebox}[15.2 — พลังงาน SHM]
+สปริง $k = 50.0$ N/m, $m = 0.200$ kg, $A = 0.0500$ m
+จงหา (a) พลังงานรวม (b) ความเร็วเมื่อ $x = 0.0300$ m (c) ความเร็วสูงสุด
+
+\begin{solutionbox}
+(a) $E = \tfrac{1}{2}kA^2 = \tfrac{1}{2}(50.0)(0.0500)^2 = \mathbf{6.25\times10^{-2}\ \text{J}}$
+
+(b) $v = \omega\sqrt{A^2 - x^2} = \sqrt{k/m}\sqrt{A^2-x^2}$
+$v = \sqrt{50.0/0.200}\sqrt{(0.0500)^2-(0.0300)^2} = \sqrt{250}\sqrt{0.00160}$
+$v = 15.81 \times 0.0400 = \mathbf{0.632\ \text{m/s}}$
+
+(c) $v_{max} = A\sqrt{k/m} = 0.0500\sqrt{250} = \mathbf{0.791\ \text{m/s}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{เปรียบเทียบ SHM กับการเคลื่อนที่วงกลม}
+
+\begin{definebox}[อนุภาคอ้างอิง]
+อนุภาคที่เคลื่อนที่วงกลม รัศมี $A$ ด้วยความเร็วเชิงมุม $\omega$
+เงาบนแกน $x$ เคลื่อนที่แบบ SHM:
+\[ x(t) = A\cos(\omega t + \phi) \]
+ช่วยจำ: $\omega$ ของ SHM = ความเร็วเชิงมุมของอนุภาคอ้างอิง
+\end{definebox}
+
+\section{ลูกตุ้มนาฬิกา}
+
+\begin{definebox}[ลูกตุ้มอย่างง่าย (Simple Pendulum)]
+มวล $m$ แขวนด้วยเส้นด้ายยาว $L$ แกว่งมุมเล็ก ($\theta < 15°$):
+\[ T = 2\pi\sqrt{\frac{L}{g}} \]
+คาบไม่ขึ้นกับมวลและแอมพลิจูด (เมื่อมุมเล็ก)
+\end{definebox}
+
+\begin{definebox}[ลูกตุ้มกายภาพ (Physical Pendulum)]
+วัตถุแข็งเกร็งแกว่งรอบจุดหมุนที่ระยะ $d$ จากจุดศูนย์มวล:
+\[ T = 2\pi\sqrt{\frac{I}{mgd}} \]
+$I$ = โมเมนต์ความเฉื่อยรอบจุดหมุน
+\end{definebox}
+
+\begin{examplebox}[15.3 — ลูกตุ้มกำหนดค่า $g$]
+ลูกตุ้มอย่างง่ายยาว $L = 1.000$ m วัดคาบได้ $T = 2.006$ s
+จงหา $g$ ที่ตำแหน่งนั้น
+
+\begin{solutionbox}
+จาก $T = 2\pi\sqrt{L/g}$:
+\[ g = \frac{4\pi^2 L}{T^2} = \frac{4\pi^2(1.000)}{(2.006)^2} = \frac{39.48}{4.024} = \mathbf{9.812\ \text{m/s}^2} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{การสั่นแบบหน่วง}
+
+\begin{definebox}[Damped Oscillation]
+เมื่อมีแรงหน่วง $F_d = -bv$ (สัมประสิทธิ์ความหน่วง $b$):
+\[ x(t) = Ae^{-bt/2m}\cos(\omega_d t + \phi) \]
+\textbf{ความถี่เชิงมุมที่มีการหน่วง:}
+$\omega_d = \sqrt{\omega_0^2 - \left(\dfrac{b}{2m}\right)^2}$ \quad โดย $\omega_0 = \sqrt{k/m}$
+
+\textbf{พลังงาน:} $E(t) = \tfrac{1}{2}kA^2 e^{-bt/m}$ (ลดเป็นเอกซ์โปเนนเชียล)
+
+การหน่วงน้อย (underdamping): $b < 2m\omega_0$ ยังสั่นอยู่ แต่แอมพลิจูดลดลง
+\end{definebox}
+
+\begin{examplebox}[15.4 — การหน่วงน้อย]
+สปริง-มวล: $k = 8.00$ N/m, $m = 0.500$ kg, $b = 0.100$ kg/s, $A_0 = 0.200$ m
+จงหา (a) $\omega_d$ (b) เวลาที่แอมพลิจูดลดลงเหลือครึ่งหนึ่ง
+
+\begin{solutionbox}
+$\omega_0 = \sqrt{8.00/0.500} = 4.00$ rad/s
+
+(a) $\omega_d = \sqrt{16.0 - (0.100/(2\times0.500))^2} = \sqrt{16.0 - 0.0100} \approx \mathbf{3.999\ \text{rad/s}}$
+
+(b) แอมพลิจูด $= A_0 e^{-bt/2m}$; ครึ่งหนึ่งเมื่อ $e^{-bt/2m} = 0.500$
+\[ t = \frac{2m\ln 2}{b} = \frac{2(0.500)(0.693)}{0.100} = \mathbf{6.93\ \text{s}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\section{การสั่นแบบถูกบังคับและการสั่นพ้อง}
+
+\begin{definebox}[Forced Oscillation และ Resonance]
+เมื่อออกแรงบังคับ $F = F_0\cos(\omega t)$ แอมพลิจูดสภาวะคงตัว:
+\[ A = \frac{F_0/m}{\sqrt{(\omega^2 - \omega_0^2)^2 + (b\omega/m)^2}} \]
+\textbf{การสั่นพ้อง (Resonance):} เมื่อ $\omega \approx \omega_0$ แอมพลิจูดสูงสุด
+
+ตัวอย่าง: สะพาน Tacoma Narrows (1940), โพรงไมโครเวฟ
+\end{definebox}
+
+\begin{examplebox}[15.5 — การสั่นพ้อง]
+ระบบสปริง-มวล: $\omega_0 = 10.0$ rad/s, $b = 0.500$ kg/s, $m = 1.00$ kg
+$F_0 = 2.00$ N บังคับที่ $\omega = 10.0$ rad/s
+จงหาแอมพลิจูดสภาวะคงตัว
+
+\begin{solutionbox}
+ที่สั่นพ้อง $\omega = \omega_0$: $(\omega^2 - \omega_0^2) = 0$
+
+\[ A = \frac{F_0/m}{b\omega/m} = \frac{F_0}{b\omega} = \frac{2.00}{(0.500)(10.0)} = \mathbf{0.400\ \text{m}} \]
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[SHM]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item คาบ $T = 2\pi\sqrt{m/k}$ ไม่ขึ้นกับแอมพลิจูด (เมื่อเป็น SHM จริง)
+  \item $a_{max} = \omega^2 A$ ไม่ใช่ $\omega^2 v_{max}$
+  \item ลูกตุ้มคาบไม่ขึ้นกับมวล แต่ขึ้นกับ $L$ และ $g$
+  \item พลังงานรวม $E = \frac{1}{2}kA^2$ ขึ้นกับ $A^2$ ไม่ใช่ $A$
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E15.1]
+มวล $m = 0.350$ kg ติดสปริง $k = 25.0$ N/m ระบบอยู่ในสมดุล
+ดึง $x_0 = 0.0800$ m แล้วปล่อย จากหยุดนิ่ง
+จงหา (a) $T$ (b) $v_{max}$ (c) $a_{max}$ (d) ความเร็วเมื่อ $x = 0.0400$ m
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E15.2]
+สปริง-มวล: $k = 40.0$ N/m, $m = 1.00$ kg, $A = 0.0600$ m
+จงหา (a) พลังงานรวม (b) ความเร็วที่ $x = 0.0200$ m (c) ความเร็วสูงสุด
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E15.3]
+ลูกตุ้มยาว $L = 2.50$ m บนดาวเคราะห์ที่มี $g = 5.00$ m/s$^2$
+จงหาคาบการแกว่ง
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E15.4]
+สปริง-มวลมีค่า $b = 0.200$ kg/s, $m = 0.400$ kg, $k = 30.0$ N/m
+จงตรวจสอบว่าเป็นการหน่วงน้อย (underdamped) หรือไม่
+และหาเวลาที่แอมพลิจูดลดลงเหลือ $1/e$ เท่าของเดิม
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E15.5]
+ระบบสปริง-มวล $k = 100$ N/m, $m = 0.250$ kg
+ออกแรงบังคับ $F_0 = 5.00$ N ที่ความถี่ $f = 3.18$ Hz
+ระบบไม่มีการหน่วง จงหาแอมพลิจูดสภาวะคงตัว
+(ใช้ $\omega_0 = \sqrt{k/m}$ และ $\omega = 2\pi f$)
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E15.6]
+ดิสก์รัศมีสม่ำเสมอ $R = 0.300$ m, $m = 2.00$ kg แขวนที่ขอบแกว่งเป็นลูกตุ้มกายภาพ
+($I_{cm} = \tfrac{1}{2}mR^2$, ใช้ทฤษฎีแกนขนาน)
+จงหาคาบการแกว่ง
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P15.1]
+มวล $m = 0.600$ kg ติดสปริง เมื่อดึง $x = 0.0600$ m แล้วปล่อย
+วัดได้ $v_{max} = 0.450$ m/s
+จงหา (a) $k$ (b) $T$ (c) ความเร็วที่ $x = 0.0400$ m
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P15.2]
+มวล $m = 1.50$ kg แกว่งบนสปริงแนวตั้ง แอมพลิจูด $A = 0.0500$ m
+ที่จุดสูงสุด ความเร็ว = 0 และสปริงยืดออก $\Delta x = 0.200$ m
+จงหา (a) $k$ (b) พลังงานรวม (c) ความเร็วที่ตำแหน่งสมดุล
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P15.3]
+ลูกตุ้มนาฬิกามีคาบ $T_E = 1.000$ s ที่ผิวโลก ($g_E = 9.80$ m/s$^2$)
+นำลูกตุ้มไปดาวอังคาร ($g_M = 3.71$ m/s$^2$)
+จงหาคาบใหม่
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P15.4]
+ระบบ SHM: $m = 0.500$ kg, $k = 18.0$ N/m, $b = 0.0750$ kg/s
+(a) ตรวจสอบว่า underdamped หรือไม่
+(b) จงหาเวลาที่พลังงานรวมลดเหลือครึ่งหนึ่งของเดิม
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P15.5]
+รถ (ระบบกันสะเทือน) มวลรวม $m = 1200$ kg รองด้วยสปริง 4 ตัว
+ความถี่ธรรมชาติ $f_0 = 1.20$ Hz
+ถนนมีลอนคลื่น ระยะห่าง $d = 10.0$ m รถวิ่ง $v$
+จงหาความเร็วรถที่ทำให้เกิดการสั่นพ้อง
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P15.6]
+วัตถุ SHM มีสมการ $x(t) = (0.120\ \text{m})\cos(2.50t + \pi/4)$
+จงหา (a) $A$ (b) $\omega$ (c) $T$ (d) $f$ (e) $x$ และ $v$ ที่ $t = 0$
+(f) ความเร็วสูงสุด (g) ความเร่งสูงสุด
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P15.1: (a) $k = 30.4$ N/m \quad (b) $T = 0.884$ s \quad (c) $v = 0.335$ m/s \\
+P15.2: (a) $k = 73.5$ N/m \quad (b) $E = 9.19 \times 10^{-2}$ J \quad (c) $v_{max} = 0.350$ m/s \\
+P15.3: $T_M = 1.625$ s \\
+P15.4: (a) underdamped (b) $t_{1/2} \approx 9.24$ s \\
+P15.5: $v = f_0 \cdot d = 1.20 \times 10.0 = 12.0$ m/s \\
+P15.6: (a) $0.120$ m \quad (b) $2.50$ rad/s \quad (c) $2.51$ s \quad (d) $0.398$ Hz \quad
+(e) $x_0 = 0.0849$ m, $v_0 = -0.212$ m/s \quad (f) $0.300$ m/s \quad (g) $0.750$ m/s$^2$
+\end{tcolorbox}
+
+\end{document}

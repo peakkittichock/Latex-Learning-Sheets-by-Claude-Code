@@ -1,0 +1,323 @@
+%!TEX program = xelatex
+\documentclass[10pt, a4paper]{article}
+
+% ── Fonts & Thai ─────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+  BoldFont       = Sarabun SemiBold,
+  ItalicFont     = Sarabun Italic,
+  BoldItalicFont = Sarabun SemiBold Italic
+]
+
+% ── Layout ───────────────────────────────────────────────────────────────────
+\usepackage[top=1.5cm, bottom=1.5cm, left=1.8cm, right=1.8cm, headheight=15pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+% ── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[pages=all]{background}
+
+% ── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+
+% ── Boxes ────────────────────────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+
+% ── Lists & spacing ──────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{parskip}
+\setlength{\parskip}{2pt}
+
+% ── Headers ──────────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small ชีทสรุปสูตร — บทที่ 2–3}
+\fancyfoot[C]{\small\thepage}
+
+% ── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+% ── Box styles ───────────────────────────────────────────────────────────────
+\newtcolorbox{sumbox}[1][]{
+  enhanced, breakable,
+  colback=lightblue, colframe=primaryblue,
+  fonttitle=\small\bfseries\color{white},
+  colbacktitle=primaryblue,
+  title={#1},
+  top=3pt, bottom=3pt, left=6pt, right=6pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{sumboxgold}[1][]{
+  enhanced, breakable,
+  colback=lightgold, colframe=examplegold,
+  fonttitle=\small\bfseries\color{white},
+  colbacktitle=examplegold,
+  title={#1},
+  top=3pt, bottom=3pt, left=6pt, right=6pt,
+  boxrule=0.5pt
+}
+
+\newtcolorbox{sumboxred}[1][]{
+  enhanced, breakable,
+  colback=lightred, colframe=pitfallred,
+  fonttitle=\small\bfseries\color{white},
+  colbacktitle=pitfallred,
+  title={#1},
+  top=3pt, bottom=3pt, left=6pt, right=6pt,
+  boxrule=0.5pt
+}
+
+% ── Vector commands ───────────────────────────────────────────────────────────
+\newcommand{\ihat}{\hat{\imath}}
+\newcommand{\jhat}{\hat{\jmath}}
+\newcommand{\khat}{\hat{k}}
+
+\emergencystretch=2em
+
+% ── Watermark ────────────────────────────────────────────────────────────────
+\backgroundsetup{
+  scale=4, angle=45, opacity=0.08,
+  contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}
+}
+
+\begin{document}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PAGE 1 — บทที่ 2
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{center}
+  {\color{gray}\footnotesize ฟิสิกส์ P'Peak — Formula Summary Sheet}\\[2pt]
+  \textcolor{primaryblue}{\rule{0.9\linewidth}{1.5pt}}\\[3pt]
+  {\fontsize{18}{22}\selectfont\bfseries\color{primaryblue}%
+   บทที่ 2 — จลนศาสตร์แนวตรง}\\[2pt]
+  {\small\color{gray} Motion in One Dimension}\\[3pt]
+  \textcolor{primaryblue}{\rule{0.9\linewidth}{1.5pt}}
+\end{center}
+
+\vspace{0.2cm}
+
+\noindent\begin{minipage}[t]{0.478\textwidth}
+
+\begin{sumbox}[ตำแหน่ง การกระจัด และความเร็ว]
+\small
+\textbf{การกระจัด:}\quad $\Delta x = x_f - x_i$
+
+\medskip
+\textbf{ความเร็วเฉลี่ย:}
+\[ \bar{v}_x = \frac{\Delta x}{\Delta t} \]
+
+\textbf{อัตราเร็วเฉลี่ย} (ใช้ระยะทาง $d$):
+\[ \overline{\text{speed}} = \frac{d}{\Delta t} \]
+
+\textbf{ความเร็วขณะหนึ่ง:}
+\[ v_x = \frac{dx}{dt} \]
+
+หน่วย SI: m/s
+\end{sumbox}
+
+\vspace{0.15cm}
+
+\begin{sumbox}[ความเร่ง]
+\small
+\textbf{ความเร่งเฉลี่ย:}
+\[ \bar{a}_x = \frac{\Delta v_x}{\Delta t} \]
+
+\textbf{ความเร่งขณะหนึ่ง:}
+\[ a_x = \frac{dv_x}{dt} = \frac{d^2x}{dt^2} \]
+
+หน่วย SI: m/s$^2$
+\end{sumbox}
+
+\vspace{0.15cm}
+
+\begin{sumbox}[สมการจลนศาสตร์ ($a_x$ คงตัว)]
+\small
+\begin{align*}
+  v_{xf} &= v_{xi} + a_x t\\
+  x_f &= x_i + v_{xi}t + \tfrac{1}{2}a_x t^2\\
+  v_{xf}^2 &= v_{xi}^2 + 2a_x\,\Delta x\\
+  x_f &= x_i + \tfrac{1}{2}(v_{xi}+v_{xf})t\\
+  x_f &= x_i + v_{xf}t - \tfrac{1}{2}a_x t^2
+\end{align*}
+{\footnotesize เลือกสมการตามปริมาณที่โจทย์ให้มาและที่ต้องหา}
+\end{sumbox}
+
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.478\textwidth}
+
+\begin{sumboxgold}[ตกอิสระ ($a_y = -g$ ตลอดเวลา)]
+\small
+\[ g = 9.80\ \text{m/s}^2 \quad\text{(แกน }y\text{ ชี้ขึ้น)} \]
+\begin{align*}
+  v_{yf} &= v_{yi} - g\,t\\
+  y_f &= y_i + v_{yi}t - \tfrac{1}{2}g\,t^2\\
+  v_{yf}^2 &= v_{yi}^2 - 2g\,\Delta y\\
+  y_f &= y_i + \tfrac{1}{2}(v_{yi}+v_{yf})t
+\end{align*}
+แทน $a_x \to -g$ และ $x \to y$ ในสมการจลนศาสตร์
+\end{sumboxgold}
+
+\vspace{0.15cm}
+
+\begin{sumbox}[สมการจากแคลคูลัส ($a_x$ ไม่คงตัว)]
+\small
+\[ v_x(t) = v_{xi} + \int_0^t a_x\, dt \]
+\[ x(t) = x_i + \int_0^t v_x\, dt \]
+ใช้เมื่อ $a_x$ เป็นฟังก์ชันของ $t$
+\end{sumbox}
+
+\vspace{0.15cm}
+
+\begin{sumboxred}[ข้อควรระวัง]
+\small
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item สมการจลนศาสตร์ใช้ได้เฉพาะ $a$ คงตัว
+  \item ที่จุดสูงสุด: $v_y = 0$ แต่ $a_y = -g \neq 0$
+  \item อัตราเร็วเฉลี่ย ใช้ระยะทาง ไม่ใช่ $|\Delta x|$
+  \item $a_x$ ไม่คงตัว ต้องอินทิเกรตโดยตรง
+\end{itemize}
+\end{sumboxred}
+
+\end{minipage}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  PAGE 2 — บทที่ 3
+% ══════════════════════════════════════════════════════════════════════════════
+\newpage
+
+\begin{center}
+  {\color{gray}\footnotesize ฟิสิกส์ P'Peak — Formula Summary Sheet}\\[2pt]
+  \textcolor{primaryblue}{\rule{0.9\linewidth}{1.5pt}}\\[3pt]
+  {\fontsize{18}{22}\selectfont\bfseries\color{primaryblue} บทที่ 3 — เวกเตอร์}\\[2pt]
+  {\small\color{gray} Vectors}\\[3pt]
+  \textcolor{primaryblue}{\rule{0.9\linewidth}{1.5pt}}
+\end{center}
+
+\vspace{0.2cm}
+
+\noindent\begin{minipage}[t]{0.478\textwidth}
+
+\begin{sumbox}[ระบบพิกัด: Polar $\leftrightarrow$ Cartesian]
+\small
+\textbf{Polar $\to$ Cartesian:}
+\[ x = r\cos\theta \qquad y = r\sin\theta \]
+
+\textbf{Cartesian $\to$ Polar:}
+\[ r = \sqrt{x^2 + y^2} \qquad
+   \theta = \tan^{-1}\!\left(\frac{y}{x}\right) \]
+
+ตรวจ quadrant ด้วยเครื่องหมายของ $x$ และ $y$ เสมอ
+\end{sumbox}
+
+\vspace{0.15cm}
+
+\begin{sumbox}[สมบัติเวกเตอร์]
+\small
+\begin{itemize}[noitemsep, leftmargin=0.8em, label={}]
+  \item สลับที่: $\vec{A}+\vec{B} = \vec{B}+\vec{A}$
+  \item เปลี่ยนหมู่: $(\vec{A}+\vec{B})+\vec{C} = \vec{A}+(\vec{B}+\vec{C})$
+  \item ตรงข้าม: $-\vec{A}$ มีขนาดเท่า $|\vec{A}|$ แต่ทิศตรงข้าม
+  \item ลบ: $\vec{A}-\vec{B} = \vec{A}+(-\vec{B})$
+\end{itemize}
+\end{sumbox}
+
+\vspace{0.15cm}
+
+\begin{sumbox}[หน่วยเวกเตอร์ $\ihat,\,\jhat,\,\khat$]
+\small
+\[ \vec{A} = A_x\ihat + A_y\jhat + A_z\khat \]
+\[ |\vec{A}| = \sqrt{A_x^2 + A_y^2 + A_z^2} \]
+\[ \hat{A} = \frac{\vec{A}}{|\vec{A}|} \quad\text{(เวกเตอร์หน่วย)} \]
+
+จากมุม: $A_x = |\vec{A}|\cos\theta$, \quad $A_y = |\vec{A}|\sin\theta$
+
+จากองค์ประกอบ: $\theta = \tan^{-1}(A_y / A_x)$
+\end{sumbox}
+
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.478\textwidth}
+
+\begin{sumbox}[การบวกเวกเตอร์ด้วยองค์ประกอบ]
+\small
+ถ้า $\vec{R} = \vec{A} + \vec{B}$:
+\[ R_x = A_x + B_x \qquad R_y = A_y + B_y \]
+\[ |\vec{R}| = \sqrt{R_x^2 + R_y^2} \]
+\[ \theta_R = \tan^{-1}(R_y / R_x) \]
+
+รวม $n$ เวกเตอร์: $R_x = \sum_i A_{ix}$, \quad $R_y = \sum_i A_{iy}$
+
+\medskip
+\textbf{ขั้นตอน:} แยกองค์ประกอบ $\to$ บวก $\to$ รวมกลับ
+\end{sumbox}
+
+\vspace{0.15cm}
+
+\begin{sumbox}[การคูณด้วยสเกลาร์]
+\small
+\[ k\vec{A} = kA_x\ihat + kA_y\jhat + kA_z\khat \]
+\[ |k\vec{A}| = |k|\cdot|\vec{A}| \]
+
+$k > 0$: ทิศเดิม \qquad $k < 0$: ทิศตรงข้าม
+\end{sumbox}
+
+\vspace{0.15cm}
+
+\begin{sumboxred}[ข้อควรระวัง]
+\small
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item $\tan^{-1}$ ให้ค่าใน $(-90°, 90°)$ — ตรวจ quadrant เอง
+  \item $|\vec{A}+\vec{B}| \leq |\vec{A}|+|\vec{B}|$ เสมอ
+  \item เวกเตอร์มีทิศ: $|\vec{A}| = 5$ ไม่บอกว่าชี้ไปทางไหน
+\end{itemize}
+\end{sumboxred}
+
+\vspace{0.2cm}
+
+{\small\bfseries\color{primaryblue} ตารางตรีโกณมิติที่ใช้บ่อย}\\[-3pt]
+\textcolor{primaryblue}{\rule{\linewidth}{0.5pt}}
+
+\vspace{0.1cm}
+
+\footnotesize
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}crrr@{}}
+  \toprule
+  $\theta$ & $\sin\theta$ & $\cos\theta$ & $\tan\theta$ \\
+  \midrule
+  $0°$   & $0$     & $1$     & $0$ \\
+  $30°$  & $0.500$ & $0.866$ & $0.577$ \\
+  $45°$  & $0.707$ & $0.707$ & $1.000$ \\
+  $60°$  & $0.866$ & $0.500$ & $1.732$ \\
+  $90°$  & $1$     & $0$     & $\infty$ \\
+  \midrule
+  $120°$ & $0.866$ & $-0.500$ & $-1.732$ \\
+  $135°$ & $0.707$ & $-0.707$ & $-1.000$ \\
+  $150°$ & $0.500$ & $-0.866$ & $-0.577$ \\
+  \bottomrule
+\end{tabular}
+
+\end{minipage}
+
+\end{document}

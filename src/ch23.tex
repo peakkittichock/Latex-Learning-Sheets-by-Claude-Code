@@ -1,0 +1,368 @@
+%!TEX program = xelatex
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[BoldFont=Sarabun SemiBold, ItalicFont=Sarabun Italic, BoldItalicFont=Sarabun SemiBold Italic]
+
+\usepackage[top=2cm, bottom=2cm, left=2.5cm, right=2.5cm, headheight=18.1pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage[pages=all]{background}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable, skins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage{parskip}
+\setlength{\parskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small ฟิสิกส์ P'Peak}
+\fancyhead[R]{\small บทที่ 23 — สนามไฟฟ้า}
+\fancyfoot[C]{\small\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryblue}}{\thesection}{0.6em}{}[\vspace{-4pt}\color{primaryblue}\rule{\linewidth}{0.8pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\definecolor{primaryblue}{RGB}{30, 80, 160}
+\definecolor{sectionblue}{RGB}{52, 120, 200}
+\definecolor{examplegold}{RGB}{170, 110, 0}
+\definecolor{pitfallred}{RGB}{160, 30, 30}
+\definecolor{lightblue}{RGB}{230, 242, 255}
+\definecolor{lightgold}{RGB}{255, 248, 220}
+\definecolor{lightred}{RGB}{255, 235, 235}
+
+\newtcolorbox{definebox}[1][]{enhanced,breakable,colback=lightblue,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={#1},top=6pt,bottom=6pt,left=8pt,right=8pt,boxrule=0.6pt}
+\newtcolorbox{pitfallbox}[1][]{enhanced,breakable,colback=lightred,colframe=pitfallred,fonttitle=\bfseries\small\color{white},colbacktitle=pitfallred,title={ข้อควรระวัง\ifx\relax#1\relax\else: \ #1\fi},top=5pt,bottom=5pt,left=8pt,right=8pt,boxrule=0.5pt}
+\newtcolorbox{examplebox}[1][]{enhanced,breakable,colback=lightgold!60,colframe=examplegold,fonttitle=\bfseries\color{examplegold},attach boxed title to top left={yshift=-2mm,xshift=6mm},boxed title style={colback=white,colframe=examplegold,boxrule=0.5pt},title={ตัวอย่าง \ifx\relax#1\relax\else#1\fi},top=8pt,bottom=5pt,boxrule=0.6pt}
+\newtcolorbox{solutionbox}{enhanced,breakable,colback=white,colframe=examplegold!40,title={\bfseries\color{examplegold} วิธีทำ},top=5pt,bottom=5pt,left=8pt,boxrule=0.5pt}
+\newtcolorbox{keybox}{enhanced,colback=primaryblue!8,colframe=primaryblue!30,top=4pt,bottom=4pt,left=8pt,right=8pt,boxrule=0.4pt}
+\newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=sectionblue,fonttitle=\bfseries\color{white},colbacktitle=sectionblue,title={แบบฝึกหัด\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+\newtcolorbox{problembox}[1][]{enhanced,breakable,colback=white,colframe=primaryblue,fonttitle=\bfseries\color{white},colbacktitle=primaryblue,title={โจทย์\ifx\relax#1\relax\else\ #1\fi},top=6pt,bottom=6pt,left=10pt,right=10pt,boxrule=0.6pt}
+
+\newcommand{\scratch}[1][6]{\vskip 5pt\foreach \i in {1,...,#1}{\vskip 0.65cm{\color{gray!35}\hrule height 0.25pt}}\vskip 6pt}
+
+\emergencystretch=2em
+\renewcommand{\theequation}{23.\arabic{equation}}
+\renewcommand{\thesection}{23.\arabic{section}}
+
+\backgroundsetup{scale=4,angle=45,opacity=0.12,contents={\fontspec{Sarabun}\color{black} Physic P'Peak Tutor}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{2cm}
+  {\large\color{gray} ฟิสิกส์ P'Peak}\\[0.6em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}\\[1em]
+  {\fontsize{32}{40}\selectfont\bfseries\color{primaryblue} บทที่ 23}\\[0.5em]
+  {\fontsize{16}{22}\selectfont\bfseries สนามไฟฟ้า}\\[0.3em]
+  {\fontsize{12}{17}\selectfont\color{gray} Electric Fields}\\[1em]
+  \textcolor{primaryblue}{\rule{0.75\linewidth}{2pt}}
+  \vspace{2cm}
+  \begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,width=0.76\linewidth,boxrule=0.7pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+    {\bfseries\color{primaryblue} หัวข้อในบทนี้}\\[10pt]
+    \begin{tabular}{@{}cl}
+      \textbf{23.1} & สมบัติของประจุไฟฟ้า \\[4pt]
+      \textbf{23.2} & การเหนี่ยวนำประจุ \\[4pt]
+      \textbf{23.3} & กฎของคูลอมบ์ \\[4pt]
+      \textbf{23.4} & สนามไฟฟ้า \\[4pt]
+      \textbf{23.5} & สนามไฟฟ้าจากการกระจายประจุต่อเนื่อง \\[4pt]
+      \textbf{23.6} & เส้นสนามไฟฟ้า \\[4pt]
+      \textbf{23.7} & อนุภาคประจุในสนามไฟฟ้า \\
+    \end{tabular}
+  \end{tcolorbox}
+\end{center}
+\newpage
+
+\begin{tcolorbox}[enhanced,breakable,colback=primaryblue!10,colframe=primaryblue,title={\bfseries\color{white} บทนำ},colbacktitle=primaryblue,top=6pt,bottom=6pt]
+ไฟฟ้าสถิตเป็นพื้นฐานของเคมี วัสดุศาสตร์ และอิเล็กทรอนิกส์
+\textbf{สนามไฟฟ้า} เป็นแนวคิดสำคัญที่บอกถึงแรงที่ประจุทดสอบจะได้รับ โดยไม่ต้องอ้างอิงประจุทดสอบโดยตรง
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\setcounter{section}{0}
+
+\section{สมบัติของประจุไฟฟ้า}
+
+\begin{definebox}[สมบัติของประจุไฟฟ้า]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ประจุมีสองชนิด: \textbf{บวก} (+) และ \textbf{ลบ} ($-$) — ประจุชนิดเดียวกันผลัก ต่างชนิดดูด
+  \item ประจุเป็น \textbf{ปริมาณอนุรักษ์} (conserved) — ประจุรวมในระบบโดดเดี่ยวคงที่
+  \item ประจุเป็น \textbf{ปริมาณควอนไทซ์}: $q = ne$ เมื่อ $n = 0, \pm1, \pm2, \ldots$
+  \item ประจุพื้นฐาน: $e = 1.602\times10^{-19}$ C
+  \item มวลอิเล็กตรอน: $m_e = 9.109\times10^{-31}$ kg; มวลโปรตอน: $m_p = 1.673\times10^{-27}$ kg
+\end{itemize}
+\end{definebox}
+
+\section{การเหนี่ยวนำประจุ}
+
+\begin{definebox}[ตัวนำและฉนวน]
+\textbf{ตัวนำ (Conductor):} อิเล็กตรอนเคลื่อนที่ได้อิสระ เช่น โลหะ
+
+\textbf{ฉนวน (Insulator):} อิเล็กตรอนยึดติดกับอะตอม เช่น ยาง แก้ว
+
+\textbf{การเหนี่ยวนำ (Induction):} ประจุถูกแยกในตัวนำเมื่อนำวัตถุประจุเข้าใกล้
+โดยไม่มีการสัมผัส — ประจุรวมในตัวนำยังคงเป็นศูนย์
+\end{definebox}
+
+\section{กฎของคูลอมบ์}
+
+\begin{definebox}[กฎของคูลอมบ์ (Coulomb's Law)]
+แรงระหว่างประจุจุด $q_1$ และ $q_2$ ที่ระยะ $r$:
+\[ \vec{F}_{12} = k_e \frac{q_1 q_2}{r^2}\hat{r}_{12} \]
+
+$k_e = \dfrac{1}{4\pi\epsilon_0} = 8.988\times10^9\ \text{N}\cdot\text{m}^2/\text{C}^2$
+
+$\epsilon_0 = 8.854\times10^{-12}\ \text{C}^2/(\text{N}\cdot\text{m}^2)$ — สภาพยอมของสุญญากาศ
+
+ขนาด: $F = k_e\dfrac{|q_1||q_2|}{r^2}$ (แรงดูดหรือผลักตามเครื่องหมายประจุ)
+
+\textbf{หลักการซ้อนทับ:} $\vec{F}_{total} = \sum_i \vec{F}_i$ (รวมเวกเตอร์)
+\end{definebox}
+
+\begin{examplebox}[23.1 — แรงระหว่างประจุสามตัว]
+ประจุ $q_1 = +6.00\ \mu$C ที่จุดกำเนิด, $q_2 = -2.00\ \mu$C ที่ $x = 0.300$ m,
+$q_3 = +5.00\ \mu$C ที่ $x = 0$ m, $y = 0.400$ m
+จงหาแรงลัพธ์บน $q_3$
+
+\begin{solutionbox}
+\textbf{แรงจาก $q_1$ บน $q_3$} (ระยะ $r_{13} = 0.400$ m, ผลัก $+\hat{j}$):
+\[ F_{13} = k_e\frac{|q_1||q_3|}{r_{13}^2} = (8.988\times10^9)\frac{(6.00\times10^{-6})(5.00\times10^{-6})}{(0.400)^2} = 1.685\ \text{N} \]
+
+\textbf{แรงจาก $q_2$ บน $q_3$} (ระยะ $r_{23} = \sqrt{0.3^2+0.4^2} = 0.500$ m, ดูด):
+
+$\hat{r}_{23\to3} = (-0.300\hat{i}+0.400\hat{j})/0.500$
+
+\[ F_{23} = (8.988\times10^9)\frac{(2.00\times10^{-6})(5.00\times10^{-6})}{(0.500)^2} = 0.3595\ \text{N} \]
+
+$\vec{F}_{23} = 0.3595(-0.600\hat{i}+0.800\hat{j}) = -0.216\hat{i}+0.288\hat{j}$ N
+
+\textbf{ลัพธ์:}
+$\vec{F}_{total} = -0.216\hat{i}+(1.685+0.288)\hat{j} = \mathbf{-0.216\hat{i}+1.97\hat{j}\ \text{N}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{สนามไฟฟ้า}
+
+\begin{definebox}[สนามไฟฟ้า (Electric Field)]
+\textbf{นิยาม:} สนามไฟฟ้า ณ จุดหนึ่งคือแรงต่อหนึ่งหน่วยประจุทดสอบบวก:
+\[ \vec{E} \equiv \frac{\vec{F}}{q_0} \quad \Rightarrow \quad \vec{F} = q\vec{E} \]
+
+\textbf{สนามไฟฟ้าจากประจุจุด $q$:}
+\[ \vec{E} = k_e\frac{q}{r^2}\hat{r} \]
+ทิศออกจาก $q$ ถ้า $q > 0$; เข้าหา $q$ ถ้า $q < 0$
+
+\textbf{หลักการซ้อนทับ:} $\vec{E}_{total} = \sum_i \vec{E}_i$
+\end{definebox}
+
+\begin{examplebox}[23.2 — สนามไฟฟ้าจากสองประจุ]
+$q_1 = +3.00\ \mu$C ที่ $(0, 0.300\ \text{m})$; $q_2 = -3.00\ \mu$C ที่ $(0, -0.300\ \text{m})$
+จงหา $\vec{E}$ ที่จุด $P = (0.400\ \text{m},\ 0)$
+
+\begin{solutionbox}
+ระยะจากแต่ละประจุถึง $P$: $r = \sqrt{0.4^2+0.3^2} = 0.500$ m
+
+$E = k_e|q|/r^2 = (8.988\times10^9)(3.00\times10^{-6})/(0.500)^2 = 1.079\times10^5$ N/C
+
+จาก $q_1$ (+): ทิศ $+x$ component $= E\cos\theta = 1.079\times10^5(0.800) = 8.632\times10^4$ N/C,
+$y$ component $= -E\sin\theta = -1.079\times10^5(0.600) = -6.474\times10^4$ N/C
+
+จาก $q_2$ ($-$): ทิศเข้าหา $q_2$: $x$ comp $= 8.632\times10^4$, $y$ comp $= -6.474\times10^4$ N/C
+
+(สังเกต: $y$-components เสริมกัน ไม่หักล้าง)
+
+$\vec{E} = \mathbf{1.727\times10^5\hat{i} - 1.295\times10^5\hat{j}\ \text{N/C}}$
+\end{solutionbox}
+\end{examplebox}
+
+\section{สนามไฟฟ้าจากการกระจายประจุต่อเนื่อง}
+
+\begin{definebox}[การกระจายประจุต่อเนื่อง]
+สำหรับการกระจายประจุต่อเนื่อง:
+\[ d\vec{E} = k_e\frac{dq}{r^2}\hat{r} \quad \Rightarrow \quad \vec{E} = k_e\int\frac{dq}{r^2}\hat{r} \]
+
+\textbf{ประเภทความหนาแน่นประจุ:}
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item เชิงเส้น: $\lambda = dq/d\ell$ [C/m] $\to$ $dq = \lambda\,d\ell$
+  \item พื้นที่: $\sigma = dq/dA$ [C/m$^2$] $\to$ $dq = \sigma\,dA$
+  \item ปริมาตร: $\rho = dq/dV$ [C/m$^3$] $\to$ $dq = \rho\,dV$
+\end{itemize}
+\end{definebox}
+
+\begin{examplebox}[23.3 — สนามจากแท่งประจุยาวสม่ำเสมอ]
+แท่งประจุยาว $L$ มีประจุรวม $Q$ อยู่แนวแกน $x$ จาก $x=0$ ถึง $x=L$
+จงหา $\vec{E}$ ที่จุด $P$ บนแกน $x$ ที่ $x = a$ (โดย $a > L$)
+
+\begin{solutionbox}
+$\lambda = Q/L$, $dq = \lambda\,dx$, ระยะจาก element ถึง $P$: $r = a - x$
+
+\[ E_x = k_e\int_0^L \frac{\lambda\,dx}{(a-x)^2} = k_e\lambda\left[\frac{1}{a-x}\right]_0^L = k_e\lambda\left(\frac{1}{a-L}-\frac{1}{a}\right) \]
+
+\[ \boxed{E_x = \frac{k_eQ}{a(a-L)}} \]
+
+เมื่อ $a \gg L$: $E_x \approx k_eQ/a^2$ (ประพฤติเหมือนประจุจุด)
+\end{solutionbox}
+\end{examplebox}
+
+\section{เส้นสนามไฟฟ้า}
+
+\begin{definebox}[เส้นสนามไฟฟ้า (Electric Field Lines)]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item ทิศสัมผัสกับเส้นสนามแสดงทิศของ $\vec{E}$; ความหนาแน่นเส้นแสดงขนาด $E$
+  \item ออกจากประจุบวก เข้าสู่ประจุลบ
+  \item เส้นสนามไม่ตัดกัน
+  \item จำนวนเส้นสัดส่วนกับขนาดประจุ
+\end{itemize}
+\end{definebox}
+
+\section{อนุภาคประจุในสนามไฟฟ้า}
+
+\begin{definebox}[อนุภาคในสนามไฟฟ้าสม่ำเสมอ]
+อิเล็กตรอน (ประจุ $-e$, มวล $m_e$) ในสนาม $\vec{E}$:
+\[ \vec{F} = q\vec{E} = -e\vec{E} \quad \Rightarrow \quad \vec{a} = \frac{\vec{F}}{m_e} = \frac{-e\vec{E}}{m_e} \]
+
+ในสนามสม่ำเสมอ — การเคลื่อนที่เหมือน projectile:
+ทิศ $\|$ สนาม: $a = eE/m$; ทิศ $\perp$ สนาม: $a = 0$
+\end{definebox}
+
+\begin{examplebox}[23.4 — อิเล็กตรอนระหว่างแผ่นคู่ขนาน]
+อิเล็กตรอนเข้าระหว่างแผ่นคู่ขนานในแนวนอน ด้วยความเร็ว $v_0 = 3.00\times10^6$ m/s
+สนาม $E = 200$ N/C (ลงล่าง) ระยะห่างแผ่น $d = 0.0200$ m ยาวแผ่น $L = 0.100$ m
+จงหา (a) ความเร่ง (b) การเคลื่อนที่แนวดิ่งเมื่อออกจากแผ่น
+
+\begin{solutionbox}
+(a) $a = eE/m_e = (1.602\times10^{-19})(200)/(9.109\times10^{-31}) = \mathbf{3.516\times10^{13}\ \text{m/s}^2}$ (ขึ้นบน)
+
+(b) เวลาผ่านแผ่น: $t = L/v_0 = 0.100/(3.00\times10^6) = 3.33\times10^{-8}$ s
+
+$y = \tfrac{1}{2}at^2 = \tfrac{1}{2}(3.516\times10^{13})(3.33\times10^{-8})^2 = \mathbf{1.95\times10^{-2}\ \text{m} = 1.95\ \text{cm}}$
+\end{solutionbox}
+\end{examplebox}
+
+\begin{examplebox}[23.5 — สนามไฟฟ้าจากวงแหวนประจุ]
+วงแหวนรัศมี $a$ มีประจุรวม $Q$ กระจายสม่ำเสมอ
+จงหา $\vec{E}$ บนแกนวงแหวนที่ระยะ $x$ จากศูนย์กลาง
+
+\begin{solutionbox}
+ทุก element $dq$ อยู่ห่าง $r = \sqrt{x^2+a^2}$ จากจุด $P$ บนแกน
+
+$dE_x = k_e\,dq\cdot\dfrac{x}{(x^2+a^2)^{3/2}}$ (component ตามแกน; $\perp$ หักล้างกัน)
+
+\[ E_x = \frac{k_e x}{(x^2+a^2)^{3/2}}\int dq = \boxed{\frac{k_e Q x}{(x^2+a^2)^{3/2}}} \]
+
+ที่ $x = 0$: $E = 0$ (สมมาตร); ที่ $x \gg a$: $E \approx k_eQ/x^2$ (ประจุจุด)
+\end{solutionbox}
+\end{examplebox}
+
+\begin{pitfallbox}[สนามไฟฟ้า]
+\begin{itemize}[noitemsep, leftmargin=1.2em]
+  \item แรงบน $q > 0$ ทิศเดียวกับ $\vec{E}$; บน $q < 0$ ทิศตรงข้าม
+  \item $\vec{E}$ ที่จุดหนึ่งเป็นสมบัติของบริเวณนั้น ไม่ขึ้นกับประจุทดสอบ
+  \item เมื่อรวม $\vec{E}$ จากหลายประจุ ต้องรวมเวกเตอร์ — ไม่ใช่สเกลาร์
+\end{itemize}
+\end{pitfallbox}
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 2 — แบบฝึกหัดในคลาส}\end{center}
+
+\begin{exercisebox}[E23.1]
+ประจุ $q_1 = +5.00\ \mu$C และ $q_2 = -3.00\ \mu$C อยู่ห่างกัน $r = 0.200$ m
+จงหา (a) ขนาดแรงที่กระทำต่อกัน (b) ทิศของแรงที่กระทำบน $q_2$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E23.2]
+ประจุสามตัวบนแนวเส้นตรง: $q_1 = +4.00\ \mu$C ที่ $x = 0$;
+$q_2 = -2.00\ \mu$C ที่ $x = 0.200$ m; $q_3 = +3.00\ \mu$C ที่ $x = 0.400$ m
+จงหาแรงลัพธ์บน $q_2$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E23.3]
+จงหาสนามไฟฟ้า $\vec{E}$ ที่จุด $P = (0, 0.300\ \text{m})$
+เมื่อมีประจุ $q_1 = +2.00\ \mu$C ที่ $(-0.200\ \text{m}, 0)$ และ $q_2 = +2.00\ \mu$C ที่ $(0.200\ \text{m}, 0)$
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E23.4]
+โปรตอนอยู่ในสนามไฟฟ้าสม่ำเสมอ $E = 5.00\times10^4$ N/C
+จงหา (a) แรงบนโปรตอน (b) ความเร่ง
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E23.5]
+ลวดตรงยาว $L = 0.500$ m มีประจุรวม $Q = +8.00\ \mu$C กระจายสม่ำเสมอ
+จงหา $E$ บนแกนลวดที่ระยะ $a = 1.00$ m จากปลายลวด
+\end{exercisebox}
+\scratch
+
+\begin{exercisebox}[E23.6]
+วงแหวนรัศมี $a = 0.100$ m มีประจุรวม $Q = +5.00\ \mu$C
+จงหา $E$ บนแกนที่ระยะ $x = 0.200$ m และที่ $x = 0$ m
+\end{exercisebox}
+\scratch
+
+\newpage
+\begin{center}{\large\bfseries\color{primaryblue} ส่วนที่ 3 — โจทย์บ้าน}\end{center}
+
+\begin{problembox}[P23.1]
+ประจุ $q_1 = +7.00\ \mu$C อยู่ที่ $(-0.300\ \text{m}, 0)$ และ $q_2 = -5.00\ \mu$C อยู่ที่ $(0.300\ \text{m}, 0)$
+จงหาแรงลัพธ์บนประจุ $q_3 = +4.00\ \mu$C ที่ $(0, 0.400\ \text{m})$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P23.2]
+ลูกบอลมวล $m = 1.00$ g ห้อยด้วยเชือกในสนามไฟฟ้า $E = 1000$ N/C แนวนอน
+ลูกบอลมีประจุ $q = +2.00\ \mu$C จงหา (a) แรงไฟฟ้า (b) มุมเอียงของเชือก (c) แรงดึงเชือก
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P23.3]
+ประจุเท่ากัน $q$ สี่ตัวอยู่ที่มุมของสี่เหลี่ยมจัตุรัสด้านยาว $a$
+จงหาสนามไฟฟ้าที่ศูนย์กลางของสี่เหลี่ยม และอธิบายผลลัพธ์
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P23.4]
+อิเล็กตรอนยิงเข้าระหว่างแผ่นคู่ขนานในแนวนอนด้วย $v_0 = 5.00\times10^6$ m/s
+แผ่นยาว $L = 0.200$ m ห่างกัน $d = 0.0400$ m สนาม $E = 500$ N/C (ขึ้นบน)
+จงหา (a) ความเร่ง (b) ตำแหน่ง $y$ เมื่อออกจากแผ่น (c) $v_y$ เมื่อออกจากแผ่น
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P23.5]
+วงแหวนรัศมี $a = 0.0600$ m มีประจุรวม $Q = +4.00\ \mu$C
+(a) จงหา $x$ ที่ $E_x$ บนแกนมีค่ามากที่สุด (b) คำนวณค่า $E_{max}$
+\end{problembox}
+\scratch[8]
+
+\begin{problembox}[P23.6]
+แผ่นดิสก์รัศมี $R = 0.0500$ m มีความหนาแน่นพื้นที่ประจุ $\sigma = +8.00\ \mu$C/m$^2$
+สนามไฟฟ้าบนแกนที่ระยะ $x$: $E = \dfrac{\sigma}{2\epsilon_0}\left(1-\dfrac{x}{\sqrt{x^2+R^2}}\right)$
+จงหา $E$ ที่ (a) $x = 0.100$ m (b) $x = 0.010$ m (c) ขีดจำกัด $x \to 0$
+\end{problembox}
+\scratch[8]
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=lightblue,colframe=primaryblue,boxrule=0.5pt,top=4pt,bottom=4pt]
+\small\textbf{เฉลยตัวเลข:}
+P23.1: $F_{13} = 1.56$ N ($+\hat{j}$); $F_{23} = 0.719$ N; $\vec{F}_{total} \approx -0.302\hat{i}+1.85\hat{j}$ N \\
+P23.2: (a) $F_E = 2.00\times10^{-3}$ N (b) $\theta = \arctan(F_E/mg) = 11.5°$ (c) $T = mg/\cos\theta = 9.99\times10^{-3}$ N \\
+P23.3: $\vec{E} = 0$ ที่ศูนย์กลาง (สมมาตร — $E$ จากแต่ละมุมหักล้างกันหมด) \\
+P23.4: (a) $a = 8.79\times10^{13}$ m/s$^2$ (b) $y = 7.06\times10^{-2}$ m = 7.06 cm (c) $v_y = 3.52\times10^6$ m/s \\
+P23.5: (a) $x = a/\sqrt{2} = 0.0424$ m (b) $E_{max} = k_eQ/(3\sqrt{3}/2 \cdot a^2) \approx 7.22\times10^6$ N/C \\
+P23.6: (a) $3.93\times10^5$ N/C (b) $4.18\times10^5$ N/C (c) $E \to \sigma/(2\epsilon_0) = 4.52\times10^5$ N/C
+\end{tcolorbox}
+
+\end{document}
